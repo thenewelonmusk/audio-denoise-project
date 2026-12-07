@@ -825,6 +825,16 @@ button.daw-sample-chip-btn:hover {
     }
 }
 
+/* Prevent Gradio pending-state opacity fade & flicker on high-frequency live monitors */
+.daw-stream-stage .html-container,
+.daw-stream-stage .html-container.pending {
+    opacity: 1 !important;
+    transition: none !important;
+}
+.daw-stream-stage .audio-meter-fill {
+    transition: width 120ms linear;
+}
+
 .daw-stream-stage-header {
     display: flex !important;
     justify-content: space-between !important;

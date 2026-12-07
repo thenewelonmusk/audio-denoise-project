@@ -9,7 +9,7 @@ imageio-ffmpeg>=0.4.9
 pydub>=0.25.1
 
 # Layer 1: Audio Signal Processing & Spectrogram Visualization
-numpy>=1.24.0
+numpy>=1.26.0,<2.0.0
 scipy>=1.10.0
 soundfile>=0.12.1
 matplotlib>=3.7.0
