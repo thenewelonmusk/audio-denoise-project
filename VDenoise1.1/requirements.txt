@@ -17,11 +17,12 @@ matplotlib>=3.7.0
 # Layer 2: Deep Learning Inference & DeepFilterNet2 Core
 torch>=2.0.0
 torchaudio>=2.0.0
-requests>=2.28.0
-appdirs>=1.4.4
+# Upper bounds match deepfilternet==0.5.6 metadata to prevent pip resolver conflicts.
+requests>=2.28.0,<3.0.0
+appdirs>=1.4.4,<2.0.0
 loguru>=0.6.0
 sympy>=1.11.0
-packaging>=21.0
+packaging>=23.0,<24.0
 
 # Quality Assurance & Test Verification
 pytest>=7.0.0
