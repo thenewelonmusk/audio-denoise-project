@@ -52,6 +52,16 @@ from src.theme import (
     DAW_CUSTOM_CSS,
     get_daw_theme,
 )
+from src.webrtc_stream import (
+    get_active_webrtc_snapshot,
+    get_webrtc_mic_js_on_load,
+    get_webrtc_mic_panel_html,
+    get_webrtc_monitor_html,
+    get_webrtc_monitor_js_on_load,
+    launch_app_with_webrtc,
+    reset_active_webrtc_sessions,
+    update_active_webrtc_config,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -883,6 +893,7 @@ def on_engine_change(engine_name: str) -> Tuple[str, Any, str]:
     3. Update streaming telemetry banner to reflect the new engine.
     """
     canonical = engine_name.strip().lower() if engine_name else DEFAULT_ENGINE
+    update_active_webrtc_config(engine_name=canonical)
     info_html = get_engine_info_html(canonical)
     try:
         engine = EngineRegistry.get_engine(canonical)
@@ -1354,6 +1365,7 @@ def reset_stream_session_for_ui(
     new_state, _ = reset_stream_session(engine_name=engine_name)
     resolved_engine = engine_name if engine_name else os.environ.get("DENOISE_ENGINE", None)
     engine = EngineRegistry.get_engine(resolved_engine)
+    reset_active_webrtc_sessions(engine_name=engine.name)
     mode = "dry" if str(stream_mode).strip().lower() == "dry" else "wet"
     mix_val = int(max(0, min(100, round(float(mix_pct)))))
 
@@ -1382,7 +1394,13 @@ def on_stream_controls_change(
     canonical = (engine_name or DEFAULT_ENGINE).strip().lower()
     mode = "dry" if str(stream_mode).strip().lower() == "dry" else "wet"
     mix_val = int(max(0, min(100, round(float(mix_pct)))))
+    update_active_webrtc_config(engine_name=canonical, stream_mode=mode, mix_pct=mix_val)
     has_live = bool(ui_metrics and int(ui_metrics.get("chunk_count", 0)) > 0)
+    if not has_live:
+        snap = get_active_webrtc_snapshot()
+        if snap and snap.get("active") and int(snap.get("metrics", {}).get("chunk_count", 0)) > 0:
+            ui_metrics = snap["metrics"]
+            has_live = True
 
     if mode == "dry":
         banner_text = (
@@ -1473,6 +1491,7 @@ def create_app() -> gr.Blocks:
         if any(val == DEFAULT_ENGINE for _, val in initial_choices)
         else (initial_choices[0][1] if initial_choices else DEFAULT_ENGINE)
     )
+    update_active_webrtc_config(engine_name=initial_engine, stream_mode="wet", mix_pct=100)
 
     with gr.Blocks(title="ACOUSTIC STUDIO // AI AUDIO DENOISER") as demo:
         # 1. Header Banner Rack
@@ -1525,6 +1544,7 @@ def create_app() -> gr.Blocks:
         # Shared streaming session state (engine filter state + live UI metrics)
         stream_state = gr.State(None)
         stream_ui_metrics = gr.State(None)
+        webrtc_was_live = gr.State(False)
 
         def toggle_engine_rack(is_visible: bool):
             return gr.update(visible=not is_visible), not is_visible
@@ -1579,12 +1599,10 @@ def create_app() -> gr.Blocks:
                         )
 
                     with gr.Tab("Live Streaming", id="stream_mode") as stream_tab:
-                        mic_input = gr.Audio(
-                            label="Microphone Luồng Vào (Live Stream In)",
-                            sources=["microphone"],
-                            streaming=True,
-                            type="numpy",
-                            elem_classes=["daw-audio-panel", "daw-audio-stream-panel"],
+                        webrtc_mic_panel = gr.HTML(
+                            value=get_webrtc_mic_panel_html(),
+                            js_on_load=get_webrtc_mic_js_on_load(),
+                            elem_classes=["daw-webrtc-panel"],
                         )
                         with gr.Group(elem_classes=["daw-live-channel-strip"]):
                             gr.HTML(
@@ -1616,6 +1634,18 @@ def create_app() -> gr.Blocks:
                             variant="secondary",
                             elem_classes=["daw-process-btn"],
                         )
+                        with gr.Accordion(
+                            "Chế độ dự phòng (HTTP Chunk)",
+                            open=False,
+                            elem_classes=["daw-fallback-accordion"],
+                        ):
+                            mic_input = gr.Audio(
+                                label="Microphone Luồng Vào (HTTP Fallback)",
+                                sources=["microphone"],
+                                streaming=True,
+                                type="numpy",
+                                elem_classes=["daw-audio-panel", "daw-audio-stream-panel"],
+                            )
 
                 # Persistent AI Engine Selector shared by both File Mode and Live Streaming
                 with gr.Group(elem_classes=["daw-rail-engine-card"]):
@@ -1703,13 +1733,24 @@ def create_app() -> gr.Blocks:
                     </div>
                     """)
 
-                    live_output = gr.Audio(
-                        label="Âm thanh Đã Khử Nhiễu (Live Output)",
-                        streaming=True,
-                        autoplay=True,
-                        interactive=False,
-                        elem_classes=["daw-audio-panel", "daw-audio-stream-panel", "daw-output-deck", "daw-compare-after"],
+                    webrtc_monitor_panel = gr.HTML(
+                        value=get_webrtc_monitor_html(),
+                        js_on_load=get_webrtc_monitor_js_on_load(),
+                        elem_classes=["daw-webrtc-monitor-panel"],
                     )
+
+                    with gr.Accordion(
+                        "Đầu ra dự phòng (HTTP Chunk)",
+                        open=False,
+                        elem_classes=["daw-fallback-accordion"],
+                    ):
+                        live_output = gr.Audio(
+                            label="Âm thanh Đã Khử Nhiễu (Live Output)",
+                            streaming=True,
+                            autoplay=True,
+                            interactive=False,
+                            elem_classes=["daw-audio-panel", "daw-audio-stream-panel", "daw-output-deck", "daw-compare-after"],
+                        )
 
                     stream_signal_chain = gr.HTML(value=get_stream_signal_chain_html(initial_engine))
 
@@ -1776,7 +1817,95 @@ def create_app() -> gr.Blocks:
                 stream_signal_chain,
                 stream_stage_badge,
             ],
-            stream_every=0.2,
+            stream_every=0.5,
+            show_progress="hidden",
+        )
+
+        def _poll_webrtc_telemetry(
+            eng: str,
+            mode: str,
+            mix: float,
+            was_live: bool,
+        ):
+            snap = get_active_webrtc_snapshot()
+            canonical = (eng or DEFAULT_ENGINE).strip().lower()
+            clean_mode = "dry" if str(mode).strip().lower() == "dry" else "wet"
+            mix_val = int(max(0, min(100, round(float(mix)))))
+
+            if snap and snap.get("active"):
+                metrics = snap.get("metrics") or {}
+                chunk_cnt = int(metrics.get("chunk_count", 0))
+                buf_ms = float(metrics.get("buffer_ms", 0.0))
+                if chunk_cnt > 0:
+                    if clean_mode == "dry":
+                        banner = (
+                            f"● WEBRTC BYPASS (ÂM GỐC): Truyền phát trực tiếp 48 kHz qua RTP "
+                            f"(Buffer {buf_ms:.0f}ms) để đối chiếu A/B."
+                        )
+                        badge_mode = "bypass"
+                        status_text = "BYPASS"
+                        status_cls = "status-warn"
+                    else:
+                        banner = (
+                            f"● WEBRTC LIVE ({canonical.upper()} · MIX {mix_val}%): "
+                            f"Độ trễ khối {float(metrics.get('ema_latency_ms', 0.0)):.1f}ms · "
+                            f"Suy giảm -{float(metrics.get('attenuation_db', 0.0)):.1f} dB · "
+                            f"Buffer {buf_ms:.0f}ms"
+                        )
+                        badge_mode = "live"
+                        status_text = "LIVE"
+                        status_cls = "status-good"
+                    return (
+                        format_stream_telemetry_html(
+                            engine_name=canonical,
+                            status_text=status_text,
+                            status_class=status_cls,
+                            banner_text=banner,
+                            metrics=metrics,
+                            stream_mode=clean_mode,
+                            mix_pct=mix_val,
+                        ),
+                        format_stream_vu_bridge_html(
+                            metrics=metrics,
+                            stream_mode=clean_mode,
+                            mix_pct=mix_val,
+                        ),
+                        get_stream_signal_chain_html(
+                            engine_name=canonical,
+                            metrics=metrics,
+                            stream_mode=clean_mode,
+                            mix_pct=mix_val,
+                        ),
+                        get_stream_stage_badge_html(
+                            mode=badge_mode,
+                            engine_name=canonical,
+                            mix_pct=mix_val,
+                        ),
+                        True,
+                    )
+                return gr.skip(), gr.skip(), gr.skip(), gr.skip(), True
+
+            if was_live:
+                return (
+                    get_initial_stream_telemetry_html(canonical, stream_mode=clean_mode, mix_pct=mix_val),
+                    get_initial_stream_vu_bridge_html(stream_mode=clean_mode, mix_pct=mix_val),
+                    get_stream_signal_chain_html(canonical, metrics=None, stream_mode=clean_mode, mix_pct=mix_val),
+                    get_stream_stage_badge_html("standby", engine_name=canonical, mix_pct=mix_val),
+                    False,
+                )
+            return gr.skip(), gr.skip(), gr.skip(), gr.skip(), gr.skip()
+
+        webrtc_telemetry_timer = gr.Timer(value=0.3, active=True)
+        webrtc_telemetry_timer.tick(
+            fn=_poll_webrtc_telemetry,
+            inputs=[selected_engine, stream_mode_radio, stream_mix_slider, webrtc_was_live],
+            outputs=[
+                stream_telemetry,
+                stream_vu_bridge,
+                stream_signal_chain,
+                stream_stage_badge,
+                webrtc_was_live,
+            ],
             show_progress="hidden",
         )
 
@@ -1860,6 +1989,6 @@ if __name__ == "__main__":
             f"ffmpeg={cleanup_summary['ffmpeg_cache']}, prep={cleanup_summary['prep_cache']}, "
             f"temp_root={cleanup_summary['temp_root']})."
         )
-    demo.launch(theme=theme, css=css)
+    launch_app_with_webrtc(demo, theme=theme, css=css)
 else:
     demo = create_app()

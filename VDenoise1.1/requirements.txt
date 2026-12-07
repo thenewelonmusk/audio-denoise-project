@@ -3,8 +3,11 @@
 # Core Requirements & Dependencies
 # ==============================================================================
 
-# Layer 3: Presentation & Web UI
+# Layer 3: Presentation & Web UI + WebRTC Real-Time Transport
 gradio>=5.0.0
+aiortc>=1.9.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
 imageio-ffmpeg>=0.4.9
 pydub>=0.25.1
 
