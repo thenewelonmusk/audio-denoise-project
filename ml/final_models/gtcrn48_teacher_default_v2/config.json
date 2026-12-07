@@ -1,0 +1,19 @@
+{
+  "phase": "train",
+  "sr": 48000,
+  "distill": false,
+  "seg_hours": 6.0,
+  "student": "gtcrn48",
+  "targets": "teacher",
+  "loss": "default",
+  "pesq_weight": 0.5,
+  "width": 12,
+  "hidden": 196,
+  "patience": 12,
+  "run_name": "gtcrn48_teacher_default_v2",
+  "batch": 16,
+  "lr": 0.0002,
+  "epochs": 400,
+  "max_hours": 5.0,
+  "dtln_weights": ""
+}
