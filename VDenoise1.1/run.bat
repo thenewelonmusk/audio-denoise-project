@@ -73,7 +73,7 @@ if not errorlevel 1 goto :venv_fully_ready
 :try_venv_pip
 REM Uu tien 3: Kiem tra neu .venv ton tai va co san module pip
 if not exist ".venv\Scripts\python.exe" goto :make_new_venv
-".venv\Scripts\python.exe" -c "import sys, pip" >nul 2>&1
+".venv\Scripts\python.exe" -c "import sys, pip, ssl" >nul 2>&1
 if not errorlevel 1 (
     set "PY_EXEC=.venv\Scripts\python.exe"
     goto :venv_ready
@@ -86,7 +86,7 @@ if exist ".venv" rmdir /s /q .venv >nul 2>&1
 "%SYS_PYTHON%" -m venv .venv >nul 2>&1
 
 if not exist ".venv\Scripts\python.exe" goto :fallback_sys
-".venv\Scripts\python.exe" -c "import sys, pip" >nul 2>&1
+".venv\Scripts\python.exe" -c "import sys, pip, ssl" >nul 2>&1
 if not errorlevel 1 (
     set "PY_EXEC=.venv\Scripts\python.exe"
     goto :venv_ready
@@ -94,7 +94,7 @@ if not errorlevel 1 (
 
 :fallback_sys
 REM Neu tao .venv khong co pip (vi du do Anaconda), fallback ve dung truc tiep SYS_PYTHON
-echo [INFO] Moi truong .venv khong kha dung hoac thieu pip. Chuyen sang dung Python he thong.
+echo [INFO] Moi truong .venv khong kha dung hoac thieu pip/ssl. Chuyen sang dung Python he thong.
 set "PY_EXEC=%SYS_PYTHON%"
 goto :install_packages
 
@@ -131,7 +131,7 @@ echo (Qua trinh nay chi dien ra lan dau tien, co the mat vai phut tuy toc do man
 echo ==============================================================================
 echo.
 echo [1/3] Dang cap nhat cong cu pip...
-"%PY_EXEC%" -m pip install --upgrade pip >nul 2>&1
+"%PY_EXEC%" -m pip install --upgrade pip --disable-pip-version-check --timeout 30
 
 echo [2/3] Dang cai dat cac goi tu requirements.txt...
 "%PY_EXEC%" -m pip install -r requirements.txt

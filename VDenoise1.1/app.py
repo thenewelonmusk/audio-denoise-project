@@ -1628,6 +1628,7 @@ def create_app() -> gr.Blocks:
                         label="Âm thanh Đã Khử Nhiễu (Live Output)",
                         streaming=True,
                         autoplay=True,
+                        interactive=False,
                         elem_classes=["daw-audio-panel", "daw-audio-stream-panel", "daw-output-deck", "daw-compare-after"],
                     )
 
@@ -1651,11 +1652,13 @@ def create_app() -> gr.Blocks:
             fn=lambda: (gr.update(visible=True), gr.update(visible=False)),
             inputs=None,
             outputs=[file_stage, stream_stage],
+            show_progress="hidden",
         )
         stream_tab.select(
             fn=lambda: (gr.update(visible=False), gr.update(visible=True)),
             inputs=None,
             outputs=[file_stage, stream_stage],
+            show_progress="hidden",
         )
 
         spec_layout_toggle.change(
@@ -1695,6 +1698,7 @@ def create_app() -> gr.Blocks:
                 stream_stage_badge,
             ],
             stream_every=0.2,
+            show_progress="hidden",
         )
 
         reset_btn.click(
@@ -1708,17 +1712,20 @@ def create_app() -> gr.Blocks:
                 stream_signal_chain,
                 stream_stage_badge,
             ],
+            show_progress="hidden",
         )
 
         stream_mode_radio.change(
             fn=on_stream_controls_change,
             inputs=[selected_engine, stream_mode_radio, stream_mix_slider, stream_ui_metrics],
             outputs=[stream_telemetry, stream_vu_bridge, stream_signal_chain, stream_stage_badge],
+            show_progress="hidden",
         )
         stream_mix_slider.change(
             fn=on_stream_controls_change,
             inputs=[selected_engine, stream_mode_radio, stream_mix_slider, stream_ui_metrics],
             outputs=[stream_telemetry, stream_vu_bridge, stream_signal_chain, stream_stage_badge],
+            show_progress="hidden",
         )
 
         def _sync_stream_stage_on_engine_change(eng: str, mode: str, mix: float):
@@ -1740,6 +1747,7 @@ def create_app() -> gr.Blocks:
             fn=on_engine_change,
             inputs=[selected_engine],
             outputs=[engine_info_box, stream_state, stream_telemetry],
+            show_progress="hidden",
         )
         selected_engine.change(
             fn=_sync_stream_stage_on_engine_change,
@@ -1751,6 +1759,7 @@ def create_app() -> gr.Blocks:
                 stream_signal_chain,
                 stream_stage_badge,
             ],
+            show_progress="hidden",
         )
 
     return demo

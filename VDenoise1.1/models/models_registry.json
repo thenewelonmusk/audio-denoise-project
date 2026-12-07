@@ -38,5 +38,56 @@
     "sample_rate": "48 kHz (Khuyên dùng)",
     "status": "Hoạt động (Active / Fine-Tuned)",
     "description": "Mô hình DeepFilterNet3 tinh chỉnh trên dữ liệu tiếng Việt VIVOS + UrbanSound8K (SI-SDR 17.51 → 23.37 dB). Khử sạch tạp âm đời sống và bảo toàn âm sắc, thanh điệu tiếng Việt."
+  },
+  "dfn3.py": {
+    "engine_id": "dfn3",
+    "class_name": "DFN3Engine",
+    "display_name": "DeepFilterNet3 (DFN3)",
+    "aliases": [
+      "deepfilternet3",
+      "df3"
+    ],
+    "type": "Mạng Nơ-ron Lọc Âm Thanh Phổ Phức (Full-Band 48kHz)",
+    "sample_rate": "48 kHz (Khuyên dùng)",
+    "status": "Hoạt động (Active / Local)",
+    "description": "Mô hình DeepFilterNet3 toàn dải 48kHz tải từ checkpoint cục bộ ml/models/dfn3. Khử nhiễu mạnh trên miền phổ phức STFT & ERB, bảo toàn chi tiết giọng nói."
+  },
+  "dtln_v2.py": {
+    "engine_id": "dtln_v2",
+    "class_name": "DTLNV2Engine",
+    "display_name": "DTLN v2 (Dual-Signal LSTM 16kHz)",
+    "aliases": [
+      "dtln"
+    ],
+    "type": "Mạng LSTM Hai Tầng Lọc Phổ Thời Gian Thực (16kHz Native)",
+    "sample_rate": "16 kHz (Resample 48 kHz)",
+    "status": "Hoạt động (Active / Local)",
+    "description": "Mô hình DTLN v2 siêu nhẹ (~0.5M tham số) dùng hai tầng LSTM nhân quả trên miền STFT 16kHz (ml/models/dtln_v2), tối ưu độ trễ thấp trên CPU."
+  },
+  "gtcrn48_v2.py": {
+    "engine_id": "gtcrn48_v2",
+    "class_name": "GTCRN48V2Engine",
+    "display_name": "GTCRN-48 v2 (Full-Band 48kHz)",
+    "aliases": [
+      "gtcrn48",
+      "gtcrn_48"
+    ],
+    "type": "Mạng U-Net Tích Chập Nhân Tử (2+1)D + GRU (Full-Band 48kHz)",
+    "sample_rate": "48 kHz (Khuyên dùng)",
+    "status": "Hoạt động (Active / Local)",
+    "description": "Mô hình GTCRN-48 v2 toàn dải 48kHz (72 băng ERB, FFT 2048) dùng U-Net (2+1)D kết hợp GRU (ml/models/gtcrn48_v2), gọn nhẹ (~800 KB) và chạy nhanh trên CPU."
+  },
+  "gtcrn_distilled_v2.py": {
+    "engine_id": "gtcrn_distilled_v2",
+    "class_name": "GTCRNDistilledV2Engine",
+    "display_name": "GTCRN Distilled v2 (Tiny 16kHz)",
+    "aliases": [
+      "gtcrn_distilled",
+      "gtcrn_tiny"
+    ],
+    "type": "Mạng U-Net Chưng Cất (2+1)D + GRU Siêu Nhẹ (16kHz Native)",
+    "sample_rate": "16 kHz (Resample 48 kHz)",
+    "status": "Hoạt động (Active / Local)",
+    "description": "Mô hình GTCRN Tiny chưng cất v2 (~800 KB, 56 băng ERB, 16kHz native) từ ml/models/gtcrn_distilled_v2, tối ưu tốc độ suy luận thời gian thực trên CPU."
   }
 }
