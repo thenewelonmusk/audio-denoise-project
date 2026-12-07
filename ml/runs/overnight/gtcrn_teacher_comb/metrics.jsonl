@@ -1,0 +1,2 @@
+{"epoch": 0, "train_loss": NaN, "eval_si_sdr_noisy": 11.508, "eval_si_sdr_enh": NaN, "epoch_min": 1.83}
+{"epoch": 1, "train_loss": NaN, "eval_si_sdr_noisy": 11.508, "eval_si_sdr_enh": NaN, "epoch_min": 1.82}

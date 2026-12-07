@@ -1,0 +1,10 @@
+{
+  "run": "bwe_clean_default",
+  "student": "bwe",
+  "targets": "clean",
+  "loss": "default",
+  "params_K": 98.5,
+  "epochs_done": 31,
+  "best_eval_si_sdr": 16.937,
+  "hours_trained": 0.44
+}

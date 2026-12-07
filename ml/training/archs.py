@@ -23,6 +23,10 @@ Contract details:
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
+
+from training.ssm import BidirMambaLayer
+import training.archs_tiny as _archs_tiny
 
 REGISTRY: dict[str, type[nn.Module]] = {}
 ARCH_NATIVE_SR: dict[str, int] = {}  # arch name -> native sample rate (default 48000)
@@ -40,6 +44,9 @@ def build(name: str, **config) -> nn.Module:
     if name not in REGISTRY:
         raise KeyError(f"Unknown arch '{name}'. Registered: {sorted(REGISTRY)}")
     return REGISTRY[name](**config)
+
+
+_archs_tiny.register_all(register)   # registers gtcrn_tiny, dtln
 
 
 @register("tiny_unet")
@@ -115,3 +122,43 @@ class StftMaskNet(nn.Module):
         if return_aux:
             return est, {"mask": mask, "n_fft": self.n_fft, "hop": self.hop}
         return est
+
+
+@register("mamba_denoiser")
+class MambaDenoiser(nn.Module):
+    """Selective-SSM (Mamba-style) denoiser: conv frontend at 125 fps frames,
+    stacked bidirectional Mamba layers, transposed-conv head.
+
+    The recurrent path is a pure-PyTorch exact parallel selective scan
+    (training/ssm.py) — no mamba-ssm dependency, runs on Windows/CPU too. On a
+    Linux box the official mamba-ssm kernels can drop in for speed. First
+    spectral-domain-free sequence model in the registry: tests whether a
+    linear-time sequence model (vs tiny_unet's convolutions) denoises better
+    at similar size. Also the natural host for Memory-Caching-style segment
+    checkpoints (see ml/papers/) since its SSM state is queryable.
+    """
+
+    def __init__(self, d_model: int = 64, n_layers: int = 4, d_state: int = 16,
+                 stride: int = 384):
+        super().__init__()
+        self.stride = stride
+        # frontend: frame t must SEE the whole input block [t*stride, t*stride+stride]
+        # (kernel >= stride) and align exactly with the head's block writes, else
+        # the model is blind to most of the waveform (SI-SDR collapses). F.pad
+        # right by stride gives frame t = x[t*s : t*s + s + 1], no gaps.
+        self.enc = nn.Sequential(
+            nn.Conv1d(1, d_model, stride + 1, stride=stride),
+            nn.PReLU(),
+        )
+        self.layers = nn.ModuleList(
+            [BidirMambaLayer(d_model, d_state=d_state) for _ in range(n_layers)])
+        self.head = nn.ConvTranspose1d(d_model, 1, stride, stride)
+
+    def forward(self, x):
+        T = x.shape[-1]
+        h = self.enc(F.pad(x.unsqueeze(1), (0, self.stride)))   # [B, D, ceil(T/s)]
+        h = h.transpose(1, 2)                                   # [B, T', D]
+        for layer in self.layers:
+            h = layer(h)
+        y = self.head(h.transpose(1, 2))                  # [B, 1, T'*stride]
+        return y[..., :T].squeeze(1)

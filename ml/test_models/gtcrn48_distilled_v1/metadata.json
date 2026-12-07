@@ -1,0 +1,12 @@
+{
+  "name": "gtcrn48_distilled_v1",
+  "version": "0.1.0",
+  "arch": "gtcrn_48",
+  "native_sr": 48000,
+  "channels": 1,
+  "config": {},
+  "license": "internal",
+  "created": "2026-11-27T10:30:37+00:00",
+  "training_run": "runs\\overnight\\gtcrn48_teacher_default",
+  "notes": "state was trained with training/train.py; see training_run/config.json for the full invocation"
+}

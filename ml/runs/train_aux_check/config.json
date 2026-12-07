@@ -1,0 +1,16 @@
+{
+  "arch": "stft_mask_net",
+  "arch_kwargs": "{}",
+  "loss": "irm_mask",
+  "loss_kwargs": "{}",
+  "data": "data/eval/paired",
+  "teacher_dir": null,
+  "init_from": null,
+  "epochs": 1,
+  "segment_seconds": 2.0,
+  "batch": 1,
+  "grad_accum": 4,
+  "lr": 0.0003,
+  "seed": 42,
+  "out": "runs/train_aux_check"
+}

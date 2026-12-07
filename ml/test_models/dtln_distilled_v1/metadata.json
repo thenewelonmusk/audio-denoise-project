@@ -1,0 +1,12 @@
+{
+  "name": "dtln_distilled_v1",
+  "version": "0.1.0",
+  "arch": "dtln",
+  "native_sr": 16000,
+  "channels": 1,
+  "config": {},
+  "license": "internal",
+  "created": "2026-11-27T02:18:18+00:00",
+  "training_run": "C:\\myspace\\study\\ai\\audio-denoise-project\\ml\\runs\\overnight\\dtln_teacher_default",
+  "notes": "state was trained with training/train.py; see training_run/config.json for the full invocation"
+}

@@ -102,6 +102,28 @@ def mrstft_only(est: torch.Tensor, target: torch.Tensor, **kwargs) -> torch.Tens
     return mrstft_loss(est, target)
 
 
+@register_loss("pesq")
+def pesq_only(est: torch.Tensor, target: torch.Tensor, factor: float = 1.0,
+              sample_rate: int = 48000) -> torch.Tensor:
+    """torch-pesq objective (lower = better, range [0, inf)). Differentiable
+    PESQ proxy - optimizes perceptual quality directly. Note: heavier than the
+    mrstft loss (internal resample + bark-scale spectrogram)."""
+    from torch_pesq import PesqLoss
+    loss = PesqLoss(factor=factor, sample_rate=sample_rate)(
+        target.float(), est.float())
+    return loss.mean() if loss.dim() > 0 else loss
+
+
+@register_loss("default_plus_pesq")
+def default_plus_pesq(est: torch.Tensor, target: torch.Tensor,
+                      si_sdr_weight: float = 1.0, stft_weight: float = 0.3,
+                      pesq_weight: float = 0.5) -> torch.Tensor:
+    """Combined: si_sdr + mrstft + pesq proxy (E3 experiment loss)."""
+    return (si_sdr_weight * si_sdr_loss(est, target)
+            + stft_weight * mrstft_loss(est, target)
+            + pesq_weight * pesq_only(est, target))
+
+
 @register_aux_loss("stages")
 def stages_loss(est: torch.Tensor, target: torch.Tensor, aux: dict | None = None,
                 stage_weights: dict | None = None) -> torch.Tensor:

@@ -1,0 +1,14 @@
+{
+  "name": "dtln_v2",
+  "version": "0.1.0",
+  "arch": "dtln",
+  "native_sr": 16000,
+  "channels": 1,
+  "config": {
+    "hidden": 196
+  },
+  "license": "internal",
+  "created": "2026-12-07T06:13:03+00:00",
+  "training_run": "C:\\myspace\\study\\ai\\audio-denoise-project\\ml\\runs\\overnight_v2\\dtln_clean_default_v2",
+  "notes": "V2 run with penalty-only loss (audit fix); best ckpt from metrics.jsonl"
+}

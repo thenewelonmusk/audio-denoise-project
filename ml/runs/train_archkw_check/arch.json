@@ -1,0 +1,9 @@
+{
+  "arch": "stft_mask_net",
+  "native_sr": 48000,
+  "config": {
+    "n_fft": 1024,
+    "hop": 256,
+    "width": 16
+  }
+}

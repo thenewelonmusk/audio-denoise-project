@@ -1,0 +1,137 @@
+{
+  "eval_pairs|noisy": {
+    "si_sdr": 6.49,
+    "stoi": 0.9944,
+    "pesq": 3.772
+  },
+  "eval_pairs|DFN3 teacher": {
+    "si_sdr": 21.38,
+    "stoi": 0.9901,
+    "pesq": 3.805
+  },
+  "eval_pairs|E2 v2": {
+    "si_sdr": 21.95,
+    "stoi": 0.9901,
+    "pesq": 3.854
+  },
+  "eval_pairs|E4 v2": {
+    "si_sdr": 22.19,
+    "stoi": 0.9909,
+    "pesq": 3.912
+  },
+  "eval_pairs|E7 v2": {
+    "si_sdr": 19.56,
+    "stoi": 0.9895,
+    "pesq": 3.846
+  },
+  "eval_pairs|D v2": {
+    "si_sdr": 21.08,
+    "stoi": 0.9852,
+    "pesq": 3.577
+  },
+  "eval_pairs|E6 v2": {
+    "si_sdr": 18.95,
+    "stoi": 0.9937,
+    "pesq": 3.723
+  },
+  "eval_pairs|E4 v1-weights*": {
+    "si_sdr": 23.36,
+    "stoi": 0.9892,
+    "pesq": 3.922
+  },
+  "eval_eng|noisy": {
+    "si_sdr": 6.5,
+    "stoi": 0.9839,
+    "pesq": 3.998
+  },
+  "eval_eng|DFN3 teacher": {
+    "si_sdr": 19.96,
+    "stoi": 0.9619,
+    "pesq": 3.313
+  },
+  "eval_eng|E2 v2": {
+    "si_sdr": 20.14,
+    "stoi": 0.9648,
+    "pesq": 3.494
+  },
+  "eval_eng|E4 v2": {
+    "si_sdr": 22.1,
+    "stoi": 0.9759,
+    "pesq": 3.883
+  },
+  "eval_eng|E7 v2": {
+    "si_sdr": 18.55,
+    "stoi": 0.9677,
+    "pesq": 3.79
+  },
+  "eval_eng|D v2": {
+    "si_sdr": 20.74,
+    "stoi": 0.9684,
+    "pesq": 3.233
+  },
+  "eval_eng|E6 v2": {
+    "si_sdr": 20.03,
+    "stoi": 0.9826,
+    "pesq": 3.889
+  },
+  "eval_eng|E4 v1-weights*": {
+    "si_sdr": 18.18,
+    "stoi": 0.9443,
+    "pesq": 3.24
+  },
+  "eval48|noisy": {
+    "si_sdr": 6.51,
+    "stoi": 0.9936,
+    "pesq": 3.584
+  },
+  "eval48|DFN3 teacher": {
+    "si_sdr": 20.97,
+    "stoi": 0.9737,
+    "pesq": 3.701
+  },
+  "eval48|E2 v2": {
+    "si_sdr": 20.16,
+    "stoi": 0.9839,
+    "pesq": 3.662
+  },
+  "eval48|E4 v2": {
+    "si_sdr": 20.56,
+    "stoi": 0.9818,
+    "pesq": 3.672
+  },
+  "eval48|E7 v2": {
+    "si_sdr": 18.86,
+    "stoi": 0.9822,
+    "pesq": 3.618
+  },
+  "eval48|D v2": {
+    "si_sdr": 20.99,
+    "stoi": 0.9831,
+    "pesq": 3.501
+  },
+  "eval48|E6 v2": {
+    "si_sdr": 19.18,
+    "stoi": 0.9924,
+    "pesq": 3.538
+  },
+  "eval48|E4 v1-weights*": {
+    "si_sdr": 22.36,
+    "stoi": 0.9882,
+    "pesq": 3.815
+  },
+  "('eval_pairs', 'DFN3 ft_vivos_v2')": {
+    "si_sdr": 10.05,
+    "stoi": 0.9794,
+    "pesq": 2.682
+  },
+  "('eval_eng', 'DFN3 ft_vivos_v2')": {
+    "si_sdr": 18.21,
+    "stoi": 0.9833,
+    "pesq": 4.146
+  },
+  "('eval48', 'DFN3 ft_vivos_v2')": {
+    "si_sdr": 19.54,
+    "stoi": 0.9947,
+    "pesq": 3.976
+  }
+}

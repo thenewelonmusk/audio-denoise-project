@@ -1,0 +1,530 @@
+2026-11-09 18:35:54 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-09 18:35:54 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-09 18:35:54 | INFO     | DF | Git commit: 69019c2, branch: master
+2026-11-09 18:35:54 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-09 18:35:54 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-09 18:35:54 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-09 18:35:55 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-09 18:35:56 | INFO     | DF | Running on device cuda:0
+2026-11-09 18:35:56 | INFO     | DF | Model loaded
+2026-11-09 18:36:07 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-09 18:36:07 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-09 18:36:07 | INFO     | DF | Git commit: 69019c2, branch: master
+2026-11-09 18:36:07 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-09 18:36:07 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-09 18:36:07 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-09 18:36:09 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-09 18:36:09 | INFO     | DF | Running on device cuda:0
+2026-11-09 18:36:09 | INFO     | DF | Model loaded
+2026-11-09 18:53:06 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-09 18:53:06 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-09 18:53:06 | INFO     | DF | Git commit: 69019c2, branch: master
+2026-11-09 18:53:06 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-09 18:53:06 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-09 18:53:06 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-09 18:53:08 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-09 18:53:08 | INFO     | DF | Running on device cuda:0
+2026-11-09 18:53:08 | INFO     | DF | Model loaded
+2026-11-09 21:37:24 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-09 21:37:24 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-09 21:37:24 | INFO     | DF | Git commit: 69019c2, branch: master
+2026-11-09 21:37:24 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-09 21:37:24 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-09 21:37:24 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-09 21:37:25 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-09 21:37:26 | INFO     | DF | Running on device cuda:0
+2026-11-09 21:37:26 | INFO     | DF | Model loaded
+2026-11-12 19:56:57 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-12 19:56:57 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-12 19:56:57 | INFO     | DF | Git commit: 4bacfca, branch: app'n'model-developments
+2026-11-12 19:56:57 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-12 19:56:57 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-12 19:56:57 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-12 19:56:58 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-12 19:56:58 | INFO     | DF | Running on device cuda:0
+2026-11-12 19:56:58 | INFO     | DF | Model loaded
+2026-11-12 20:43:52 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-12 20:43:52 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-12 20:43:52 | INFO     | DF | Git commit: 4bacfca, branch: app'n'model-developments
+2026-11-12 20:43:52 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-12 20:43:52 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-12 20:43:52 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-12 20:43:52 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-12 20:43:52 | INFO     | DF | Running on device cuda:0
+2026-11-12 20:43:52 | INFO     | DF | Model loaded
+2026-11-12 20:45:00 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-12 20:45:00 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-12 20:45:00 | INFO     | DF | Git commit: 4bacfca, branch: app'n'model-developments
+2026-11-12 20:45:00 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-12 20:45:00 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-12 20:45:00 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-12 20:45:00 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-12 20:45:00 | INFO     | DF | Running on device cuda:0
+2026-11-12 20:45:00 | INFO     | DF | Model loaded
+2026-11-12 22:46:00 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-12 22:46:00 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-12 22:46:01 | INFO     | DF | Git commit: 4bacfca, branch: app'n'model-developments
+2026-11-12 22:46:01 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-12 22:46:01 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-12 22:46:01 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-12 22:46:01 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-12 22:46:01 | INFO     | DF | Running on device cuda:0
+2026-11-12 22:46:01 | INFO     | DF | Model loaded
+2026-11-12 22:46:43 | INFO     | DF | Loading model settings of dfn3_ft_vivos_v1
+2026-11-12 22:46:43 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-12 22:46:43 | INFO     | DF | Found checkpoint models/dfn3_ft_vivos_v1\checkpoints\model_7.ckpt.best with epoch 7
+2026-11-12 22:46:43 | INFO     | DF | Running on device cuda:0
+2026-11-12 22:46:43 | INFO     | DF | Model loaded
+2026-11-12 22:55:37 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-12 22:55:37 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-12 22:55:38 | INFO     | DF | Git commit: 4bacfca, branch: app'n'model-developments
+2026-11-12 22:55:38 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-12 22:55:38 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-12 22:55:38 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-12 22:55:38 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-12 22:55:38 | INFO     | DF | Running on device cuda:0
+2026-11-12 22:55:38 | INFO     | DF | Model loaded
+2026-11-12 22:56:17 | INFO     | DF | Loading model settings of dfn3_ft_vivos_v1
+2026-11-12 22:56:17 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-12 22:56:17 | INFO     | DF | Found checkpoint models/dfn3_ft_vivos_v1\checkpoints\model_7.ckpt.best with epoch 7
+2026-11-12 22:56:17 | INFO     | DF | Running on device cuda:0
+2026-11-12 22:56:17 | INFO     | DF | Model loaded
+2026-11-12 22:57:12 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-12 22:57:12 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-12 22:57:12 | INFO     | DF | Git commit: 4bacfca, branch: app'n'model-developments
+2026-11-12 22:57:12 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-12 22:57:12 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-12 22:57:12 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-12 22:57:12 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-12 22:57:12 | INFO     | DF | Running on device cuda:0
+2026-11-12 22:57:12 | INFO     | DF | Model loaded
+2026-11-12 22:57:49 | INFO     | DF | Loading model settings of dfn3_ft_vivos_v1
+2026-11-12 22:57:49 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-12 22:57:49 | INFO     | DF | Found checkpoint models/dfn3_ft_vivos_v1\checkpoints\model_7.ckpt.best with epoch 7
+2026-11-12 22:57:49 | INFO     | DF | Running on device cuda:0
+2026-11-12 22:57:49 | INFO     | DF | Model loaded
+2026-11-13 16:05:14 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-13 16:05:14 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-13 16:05:14 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-13 16:05:14 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-13 16:05:14 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-13 16:05:14 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-13 16:05:16 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-13 16:05:16 | INFO     | DF | Running on device cuda:0
+2026-11-13 16:05:16 | INFO     | DF | Model loaded
+2026-11-13 16:16:56 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-13 16:16:56 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-13 16:16:56 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-13 16:16:56 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-13 16:16:56 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-13 16:16:56 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-13 16:16:57 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-13 16:16:57 | INFO     | DF | Running on device cuda:0
+2026-11-13 16:16:57 | INFO     | DF | Model loaded
+2026-11-17 16:53:51 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-17 16:53:51 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-17 16:53:51 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-17 16:53:51 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 16:53:51 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 16:53:51 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 16:53:53 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 16:53:53 | INFO     | DF | Running on device cuda:0
+2026-11-17 16:53:53 | INFO     | DF | Model loaded
+2026-11-17 16:55:46 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-17 16:55:46 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-17 16:55:46 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-17 16:55:46 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 16:55:46 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 16:55:46 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 16:55:48 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 16:55:48 | INFO     | DF | Running on device cuda:0
+2026-11-17 16:55:48 | INFO     | DF | Model loaded
+2026-11-17 16:58:42 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-17 16:58:42 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-17 16:58:42 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-17 16:58:42 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 16:58:42 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 16:58:42 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 16:58:44 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 16:58:44 | INFO     | DF | Running on device cuda:0
+2026-11-17 16:58:44 | INFO     | DF | Model loaded
+2026-11-17 17:24:43 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-17 17:24:43 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-17 17:24:43 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-17 17:24:43 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:24:43 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:24:43 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:24:44 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:24:44 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:24:44 | INFO     | DF | Model loaded
+2026-11-17 17:24:45 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:24:45 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:24:45 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:24:45 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:24:45 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:24:45 | INFO     | DF | Model loaded
+2026-11-17 17:24:55 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-17 17:24:55 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-17 17:24:55 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-17 17:24:55 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-17 17:24:55 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-17 17:24:55 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:24:55 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:24:55 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-17 17:24:55 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:24:55 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:24:55 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:24:55 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:24:56 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:24:56 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:24:56 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:24:56 | INFO     | DF | Model loaded
+2026-11-17 17:24:56 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:24:56 | INFO     | DF | Model loaded
+2026-11-17 17:24:56 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:24:56 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:24:56 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:24:56 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:24:56 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:24:56 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:24:56 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:24:56 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:24:56 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:24:56 | INFO     | DF | Model loaded
+2026-11-17 17:24:56 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:24:56 | INFO     | DF | Model loaded
+2026-11-17 17:31:46 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-17 17:31:46 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-17 17:31:46 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-17 17:31:46 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:31:46 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:31:46 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:31:47 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:31:47 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:31:47 | INFO     | DF | Model loaded
+2026-11-17 17:31:47 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:31:47 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:31:47 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:31:47 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:31:47 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:31:47 | INFO     | DF | Model loaded
+2026-11-17 17:31:56 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-17 17:31:56 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-17 17:31:56 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-17 17:31:56 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-17 17:31:56 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-17 17:31:56 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:31:56 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:31:56 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:31:56 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-17 17:31:56 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:31:56 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:31:56 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:31:56 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:31:56 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:31:56 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:31:56 | INFO     | DF | Model loaded
+2026-11-17 17:31:56 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:31:56 | INFO     | DF | Model loaded
+2026-11-17 17:36:37 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-17 17:36:37 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-17 17:36:37 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-17 17:36:37 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:36:37 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:36:37 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:36:38 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:36:38 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:36:38 | INFO     | DF | Model loaded
+2026-11-17 17:36:38 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:36:38 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:36:38 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:36:38 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:36:38 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:36:38 | INFO     | DF | Model loaded
+2026-11-17 17:46:35 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-17 17:46:35 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-17 17:46:35 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-17 17:46:35 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:46:35 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:46:35 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:46:35 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:46:36 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:46:36 | INFO     | DF | Model loaded
+2026-11-17 17:46:36 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-17 17:46:36 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-17 17:46:36 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-17 17:46:36 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-17 17:46:36 | INFO     | DF | Running on device cuda:0
+2026-11-17 17:46:36 | INFO     | DF | Model loaded
+2026-11-22 22:41:03 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-22 22:41:03 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-22 22:41:03 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-22 22:41:03 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-22 22:41:03 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-22 22:41:04 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-22 22:41:05 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-22 22:41:05 | INFO     | DF | Running on device cuda:0
+2026-11-22 22:41:05 | INFO     | DF | Model loaded
+2026-11-27 19:56:44 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 19:56:44 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 19:56:44 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 19:56:44 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 19:56:44 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 19:56:44 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 19:56:45 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 19:56:45 | INFO     | DF | Running on device cuda:0
+2026-11-27 19:56:45 | INFO     | DF | Model loaded
+2026-11-27 20:25:29 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 20:25:29 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 20:25:30 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 20:25:30 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 20:25:30 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 20:25:30 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 20:25:30 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 20:25:30 | INFO     | DF | Running on device cuda:0
+2026-11-27 20:25:30 | INFO     | DF | Model loaded
+2026-11-27 20:27:25 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 20:27:25 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 20:27:25 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 20:27:25 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 20:27:25 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 20:27:25 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 20:27:25 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 20:27:25 | INFO     | DF | Running on device cuda:0
+2026-11-27 20:27:25 | INFO     | DF | Model loaded
+2026-11-27 20:28:08 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 20:28:08 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 20:28:08 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 20:28:08 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 20:28:08 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 20:28:08 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 20:28:09 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 20:28:09 | INFO     | DF | Running on device cuda:0
+2026-11-27 20:28:09 | INFO     | DF | Model loaded
+2026-11-27 20:30:07 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 20:30:07 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 20:30:07 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 20:30:07 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 20:30:07 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 20:30:07 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 20:30:08 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 20:30:08 | INFO     | DF | Running on device cuda:0
+2026-11-27 20:30:08 | INFO     | DF | Model loaded
+2026-11-27 20:33:03 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 20:33:03 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 20:33:03 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 20:33:03 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 20:33:03 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 20:33:03 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 20:33:04 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 20:33:04 | INFO     | DF | Running on device cuda:0
+2026-11-27 20:33:04 | INFO     | DF | Model loaded
+2026-11-27 20:50:57 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 20:50:57 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 20:50:57 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 20:50:57 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 20:50:57 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 20:50:57 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 20:50:57 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 20:50:57 | INFO     | DF | Running on device cuda:0
+2026-11-27 20:50:57 | INFO     | DF | Model loaded
+2026-11-27 20:51:54 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 20:51:54 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 20:51:54 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 20:51:54 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 20:51:54 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 20:51:54 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 20:51:54 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 20:51:54 | INFO     | DF | Running on device cuda:0
+2026-11-27 20:51:54 | INFO     | DF | Model loaded
+2026-11-27 20:57:45 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 20:57:45 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 20:57:46 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 20:57:46 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 20:57:46 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 20:57:46 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 20:57:46 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 20:57:46 | INFO     | DF | Running on device cuda:0
+2026-11-27 20:57:46 | INFO     | DF | Model loaded
+2026-11-27 22:11:52 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 22:11:52 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 22:11:52 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 22:11:52 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 22:11:52 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 22:11:52 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 22:11:52 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 22:11:52 | INFO     | DF | Running on device cuda:0
+2026-11-27 22:11:52 | INFO     | DF | Model loaded
+2026-11-27 22:25:47 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 22:25:47 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 22:25:47 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 22:25:47 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 22:25:47 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 22:25:47 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 22:25:47 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 22:25:47 | INFO     | DF | Running on device cuda:0
+2026-11-27 22:25:47 | INFO     | DF | Model loaded
+2026-11-27 22:36:35 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 22:36:35 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 22:36:35 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 22:36:35 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 22:36:35 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 22:36:35 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 22:36:35 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 22:36:35 | INFO     | DF | Running on device cuda:0
+2026-11-27 22:36:35 | INFO     | DF | Model loaded
+2026-11-27 22:38:48 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 22:38:48 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 22:38:48 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 22:38:48 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 22:38:48 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 22:38:48 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 22:38:48 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 22:38:48 | INFO     | DF | Running on device cuda:0
+2026-11-27 22:38:48 | INFO     | DF | Model loaded
+2026-11-27 22:52:19 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-11-27 22:52:19 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-11-27 22:52:19 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-11-27 22:52:19 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-11-27 22:52:19 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-11-27 22:52:19 | INFO     | DF | Initializing model `deepfilternet3`
+2026-11-27 22:52:19 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-11-27 22:52:19 | INFO     | DF | Running on device cuda:0
+2026-11-27 22:52:19 | INFO     | DF | Model loaded
+2026-12-02 00:47:26 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-02 00:47:26 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-02 00:47:27 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-02 00:47:27 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-02 00:47:27 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-02 00:47:27 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-02 00:47:27 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-02 00:47:27 | INFO     | DF | Running on device cuda:0
+2026-12-02 00:47:27 | INFO     | DF | Model loaded
+2026-12-02 00:50:14 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-02 00:50:14 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-02 00:50:14 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-02 00:50:14 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-02 00:50:14 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-02 00:50:14 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-02 00:50:14 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-02 00:50:14 | INFO     | DF | Running on device cuda:0
+2026-12-02 00:50:14 | INFO     | DF | Model loaded
+2026-12-02 00:54:38 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-02 00:54:38 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-02 00:54:39 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-02 00:54:39 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-02 00:54:39 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-02 00:54:39 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-02 00:54:40 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-02 00:54:40 | INFO     | DF | Running on device cuda:0
+2026-12-02 00:54:40 | INFO     | DF | Model loaded
+2026-12-02 00:55:43 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-02 00:55:43 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-02 00:55:43 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-02 00:55:43 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-02 00:55:43 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-02 00:55:43 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-02 00:55:45 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-02 00:55:45 | INFO     | DF | Running on device cuda:0
+2026-12-02 00:55:45 | INFO     | DF | Model loaded
+2026-12-02 12:23:46 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-02 12:23:46 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-02 12:24:24 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-02 12:24:24 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-02 12:24:24 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-02 12:24:24 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-02 12:24:24 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-02 12:24:24 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-02 12:24:24 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-02 12:24:25 | INFO     | DF | Running on device cuda:0
+2026-12-02 12:24:25 | INFO     | DF | Model loaded
+2026-12-02 12:25:49 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-02 12:25:49 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-02 12:25:49 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-02 12:25:49 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-02 12:25:49 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-02 12:25:49 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-02 12:25:51 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-02 12:25:51 | INFO     | DF | Running on device cuda:0
+2026-12-02 12:25:51 | INFO     | DF | Model loaded
+2026-12-02 12:28:05 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-02 12:28:05 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-02 12:28:06 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-02 12:28:06 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-02 12:28:06 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-02 12:28:06 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-02 12:28:07 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-02 12:28:07 | INFO     | DF | Running on device cuda:0
+2026-12-02 12:28:07 | INFO     | DF | Model loaded
+2026-12-02 12:28:54 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-02 12:28:54 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-02 12:28:54 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-02 12:28:54 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-02 12:28:54 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-02 12:28:54 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-02 12:28:55 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-02 12:28:55 | INFO     | DF | Running on device cuda:0
+2026-12-02 12:28:55 | INFO     | DF | Model loaded
+2026-12-02 12:31:02 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-02 12:31:02 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-02 12:31:02 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-02 12:31:02 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-02 12:31:02 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-02 12:31:02 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-02 12:31:04 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-02 12:31:04 | INFO     | DF | Running on device cuda:0
+2026-12-02 12:31:04 | INFO     | DF | Model loaded
+2026-12-02 12:37:41 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-02 12:37:41 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-02 12:37:41 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-02 12:37:41 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-02 12:37:41 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-02 12:37:41 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-02 12:37:42 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-02 12:37:42 | INFO     | DF | Running on device cuda:0
+2026-12-02 12:37:42 | INFO     | DF | Model loaded
+2026-12-07 03:52:06 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-07 03:52:06 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-07 03:52:06 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-07 03:52:06 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-07 03:52:06 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-07 03:52:06 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-07 03:52:08 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-07 03:52:08 | INFO     | DF | Running on device cuda:0
+2026-12-07 03:52:08 | INFO     | DF | Model loaded
+2026-12-07 03:56:42 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-07 03:56:42 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-07 03:56:42 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-07 03:56:42 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-07 03:56:42 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-07 03:56:42 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-07 03:56:43 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-07 03:56:43 | INFO     | DF | Running on device cuda:0
+2026-12-07 03:56:43 | INFO     | DF | Model loaded
+2026-12-07 03:59:31 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-07 03:59:31 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-07 03:59:31 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-07 03:59:31 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-07 03:59:31 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-07 03:59:31 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-07 03:59:33 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-07 03:59:33 | INFO     | DF | Running on device cuda:0
+2026-12-07 03:59:33 | INFO     | DF | Model loaded
+2026-12-07 04:29:15 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-07 04:29:15 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-07 04:29:16 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-07 04:29:16 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-07 04:29:16 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-07 04:29:16 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-07 04:29:17 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-07 04:29:17 | INFO     | DF | Running on device cuda:0
+2026-12-07 04:29:17 | INFO     | DF | Model loaded
+2026-12-07 12:02:02 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-07 12:02:02 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-07 12:02:02 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-07 12:02:02 | INFO     | DF | Loading model settings of DeepFilterNet3
+2026-12-07 12:02:02 | INFO     | DF | Using DeepFilterNet3 model at C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3
+2026-12-07 12:02:02 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-07 12:02:04 | INFO     | DF | Found checkpoint C:\Users\brate\AppData\Local\DeepFilterNet\DeepFilterNet\Cache\DeepFilterNet3\checkpoints\model_120.ckpt.best with epoch 120
+2026-12-07 12:02:04 | INFO     | DF | Running on device cuda:0
+2026-12-07 12:02:04 | INFO     | DF | Model loaded

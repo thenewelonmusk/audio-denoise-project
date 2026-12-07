@@ -1,0 +1,12 @@
+{
+  "name": "tiny_smoke",
+  "version": "0.1.0",
+  "arch": "tiny_unet",
+  "native_sr": 48000,
+  "channels": 1,
+  "config": {},
+  "license": "internal",
+  "created": "2026-11-09T11:53:02+00:00",
+  "training_run": "C:\\myspace\\study\\ai\\audio-denoise-project\\ml\\runs\\train_tiny_unet_121958",
+  "notes": "config shows the train.py invocation; adjust arch kwargs here if needed"
+}
