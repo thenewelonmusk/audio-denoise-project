@@ -1,0 +1,41 @@
+{
+  "dataset_hash": "311ca878f7ac604f",
+  "num_pairs": 20,
+  "protocol": "v3-notebook (VIVOS test + full UrbanSound8K)",
+  "results": {
+    "dfn3": {
+      "run_name": "dfn3",
+      "module": "adapters.dfnet",
+      "args": {
+        "model": "DeepFilterNet3"
+      },
+      "dataset_hash": "311ca878f7ac604f",
+      "manifest_version": "v3-notebook",
+      "metric_version": "v0.1",
+      "metrics": {
+        "si_sdr": 14.9887,
+        "stoi": 0.9032,
+        "pesq_torch_loss": 1.9848,
+        "rtf": 0.0692
+      },
+      "date": "2026-11-22T16:12:20+00:00"
+    },
+    "dfn3_ft": {
+      "run_name": "dfn3_ft",
+      "module": "adapters.dfnet",
+      "args": {
+        "model": "/kaggle/input/models/brate8981/deepfilternet/pytorch/dfn3/1/dfn3_ft_vivos_v2/dfn3_ft_vivos_v2"
+      },
+      "dataset_hash": "311ca878f7ac604f",
+      "manifest_version": "v3-notebook",
+      "metric_version": "v0.1",
+      "metrics": {
+        "si_sdr": 11.2364,
+        "stoi": 0.8764,
+        "pesq_torch_loss": 2.7381,
+        "rtf": 0.0126
+      },
+      "date": "2026-11-22T16:12:20+00:00"
+    }
+  }
+}

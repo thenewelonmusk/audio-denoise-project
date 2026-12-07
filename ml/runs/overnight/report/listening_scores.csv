@@ -1,0 +1,16 @@
+pair,system_key,system_label,blind_name,score
+pair09_snr-5dB,dtln_distilled_v1,"DTLN-distilled (E7)",System A,5
+pair09_snr-5dB,noisy,"Noisy input",System B,1
+pair09_snr-5dB,gtcrn48_distilled_v1,"GTCRN48-distilled (D)",System C,3
+pair09_snr-5dB,dfn3_teacher,"DFN3 teacher",System D,4
+pair09_snr-5dB,dtln_v1,"DTLN-scratch (E4)",System E,5
+pair18_snr+0dB,dtln_v1,"DTLN-scratch (E4)",System A,5
+pair18_snr+0dB,gtcrn48_distilled_v1,"GTCRN48-distilled (D)",System B,3
+pair18_snr+0dB,dfn3_teacher,"DFN3 teacher",System C,5
+pair18_snr+0dB,dtln_distilled_v1,"DTLN-distilled (E7)",System D,5
+pair18_snr+0dB,noisy,"Noisy input",System E,1
+pair07_snr+5dB,gtcrn48_distilled_v1,"GTCRN48-distilled (D)",System A,4
+pair07_snr+5dB,dtln_v1,"DTLN-scratch (E4)",System B,5
+pair07_snr+5dB,noisy,"Noisy input",System C,1
+pair07_snr+5dB,dfn3_teacher,"DFN3 teacher",System D,5
+pair07_snr+5dB,dtln_distilled_v1,"DTLN-distilled (E7)",System E,5

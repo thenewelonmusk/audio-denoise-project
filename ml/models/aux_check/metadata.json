@@ -1,0 +1,12 @@
+{
+  "name": "aux_check",
+  "version": "0.1.0",
+  "arch": "stft_mask_net",
+  "native_sr": 48000,
+  "channels": 1,
+  "config": {},
+  "license": "internal",
+  "created": "2026-11-09T16:14:28+00:00",
+  "training_run": "runs\\train_aux_check",
+  "notes": "state was trained with training/train.py; see training_run/config.json for the full invocation"
+}

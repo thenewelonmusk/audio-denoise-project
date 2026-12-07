@@ -1,0 +1,4941 @@
+{
+  "summary": {
+    "eval_pairs|noisy": {
+      "si_sdr": 6.49,
+      "stoi": 0.9944,
+      "pesq": 3.772
+    },
+    "eval_pairs|DFN3 teacher": {
+      "si_sdr": 21.38,
+      "stoi": 0.9901,
+      "pesq": 3.805
+    },
+    "eval_pairs|E2 v2": {
+      "si_sdr": 21.95,
+      "stoi": 0.9901,
+      "pesq": 3.854
+    },
+    "eval_pairs|E4 v2": {
+      "si_sdr": 22.19,
+      "stoi": 0.9909,
+      "pesq": 3.912
+    },
+    "eval_pairs|E7 v2": {
+      "si_sdr": 19.56,
+      "stoi": 0.9895,
+      "pesq": 3.846
+    },
+    "eval_pairs|D v2": {
+      "si_sdr": 21.08,
+      "stoi": 0.9852,
+      "pesq": 3.577
+    },
+    "eval_pairs|E6 v2": {
+      "si_sdr": 18.95,
+      "stoi": 0.9937,
+      "pesq": 3.723
+    },
+    "eval_pairs|E4 v1-weights*": {
+      "si_sdr": 23.36,
+      "stoi": 0.9892,
+      "pesq": 3.922
+    },
+    "eval_eng|noisy": {
+      "si_sdr": 6.5,
+      "stoi": 0.9839,
+      "pesq": 3.998
+    },
+    "eval_eng|DFN3 teacher": {
+      "si_sdr": 19.96,
+      "stoi": 0.9619,
+      "pesq": 3.313
+    },
+    "eval_eng|E2 v2": {
+      "si_sdr": 20.14,
+      "stoi": 0.9648,
+      "pesq": 3.494
+    },
+    "eval_eng|E4 v2": {
+      "si_sdr": 22.1,
+      "stoi": 0.9759,
+      "pesq": 3.883
+    },
+    "eval_eng|E7 v2": {
+      "si_sdr": 18.55,
+      "stoi": 0.9677,
+      "pesq": 3.79
+    },
+    "eval_eng|D v2": {
+      "si_sdr": 20.74,
+      "stoi": 0.9684,
+      "pesq": 3.233
+    },
+    "eval_eng|E6 v2": {
+      "si_sdr": 20.03,
+      "stoi": 0.9826,
+      "pesq": 3.889
+    },
+    "eval_eng|E4 v1-weights*": {
+      "si_sdr": 18.18,
+      "stoi": 0.9443,
+      "pesq": 3.24
+    },
+    "eval48|noisy": {
+      "si_sdr": 6.51,
+      "stoi": 0.9936,
+      "pesq": 3.584
+    },
+    "eval48|DFN3 teacher": {
+      "si_sdr": 20.97,
+      "stoi": 0.9737,
+      "pesq": 3.701
+    },
+    "eval48|E2 v2": {
+      "si_sdr": 20.16,
+      "stoi": 0.9839,
+      "pesq": 3.662
+    },
+    "eval48|E4 v2": {
+      "si_sdr": 20.56,
+      "stoi": 0.9818,
+      "pesq": 3.672
+    },
+    "eval48|E7 v2": {
+      "si_sdr": 18.86,
+      "stoi": 0.9822,
+      "pesq": 3.618
+    },
+    "eval48|D v2": {
+      "si_sdr": 20.99,
+      "stoi": 0.9831,
+      "pesq": 3.501
+    },
+    "eval48|E6 v2": {
+      "si_sdr": 19.18,
+      "stoi": 0.9924,
+      "pesq": 3.538
+    },
+    "eval48|E4 v1-weights*": {
+      "si_sdr": 22.36,
+      "stoi": 0.9882,
+      "pesq": 3.815
+    },
+    "('eval_pairs', 'DFN3 ft_vivos_v2')": {
+      "si_sdr": 10.05,
+      "stoi": 0.9794,
+      "pesq": 2.682
+    },
+    "('eval_eng', 'DFN3 ft_vivos_v2')": {
+      "si_sdr": 18.21,
+      "stoi": 0.9833,
+      "pesq": 4.146
+    },
+    "('eval48', 'DFN3 ft_vivos_v2')": {
+      "si_sdr": 19.54,
+      "stoi": 0.9947,
+      "pesq": 3.976
+    }
+  },
+  "per_pair": [
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 0,
+      "si_sdr": -5.4,
+      "stoi": 0.9984,
+      "pesq": 3.3121607303619385
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 0,
+      "si_sdr": 7.522,
+      "stoi": 0.9926,
+      "pesq": 3.5352487564086914
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 0,
+      "si_sdr": 7.333,
+      "stoi": 0.9875,
+      "pesq": 3.3355014324188232
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 0,
+      "si_sdr": 7.407,
+      "stoi": 0.9885,
+      "pesq": 3.7795960903167725
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 0,
+      "si_sdr": 7.214,
+      "stoi": 0.9869,
+      "pesq": 3.7765402793884277
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 0,
+      "si_sdr": 7.465,
+      "stoi": 0.9892,
+      "pesq": 2.806500196456909
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 0,
+      "si_sdr": 7.306,
+      "stoi": 0.9966,
+      "pesq": 2.861647844314575
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 0,
+      "si_sdr": 7.787,
+      "stoi": 0.9971,
+      "pesq": 3.4745142459869385
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 1,
+      "si_sdr": 0.025,
+      "stoi": 0.9853,
+      "pesq": 2.6437532901763916
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 1,
+      "si_sdr": 17.465,
+      "stoi": 0.9786,
+      "pesq": 3.036945104598999
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 1,
+      "si_sdr": 17.632,
+      "stoi": 0.9791,
+      "pesq": 3.3426995277404785
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 1,
+      "si_sdr": 17.456,
+      "stoi": 0.9718,
+      "pesq": 2.9083244800567627
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 1,
+      "si_sdr": 17.355,
+      "stoi": 0.9757,
+      "pesq": 3.1549594402313232
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 1,
+      "si_sdr": 17.894,
+      "stoi": 0.9766,
+      "pesq": 2.7160933017730713
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 1,
+      "si_sdr": 16.722,
+      "stoi": 0.9847,
+      "pesq": 2.6471400260925293
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 1,
+      "si_sdr": 18.314,
+      "stoi": 0.9844,
+      "pesq": 3.2499873638153076
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 2,
+      "si_sdr": 5.012,
+      "stoi": 0.9998,
+      "pesq": 3.983121871948242
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 2,
+      "si_sdr": 23.334,
+      "stoi": 0.9986,
+      "pesq": 4.16256046295166
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 2,
+      "si_sdr": 21.915,
+      "stoi": 0.9989,
+      "pesq": 3.813850164413452
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 2,
+      "si_sdr": 22.51,
+      "stoi": 0.9984,
+      "pesq": 3.022632360458374
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 2,
+      "si_sdr": 20.89,
+      "stoi": 0.9976,
+      "pesq": 3.8202805519104004
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 2,
+      "si_sdr": 20.966,
+      "stoi": 0.9981,
+      "pesq": 3.0183334350585938
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 2,
+      "si_sdr": 20.56,
+      "stoi": 0.9991,
+      "pesq": 3.962568759918213
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 2,
+      "si_sdr": 25.634,
+      "stoi": 0.9994,
+      "pesq": 4.1042799949646
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 3,
+      "si_sdr": 10.007,
+      "stoi": 0.9999,
+      "pesq": 3.763432502746582
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 3,
+      "si_sdr": 22.084,
+      "stoi": 0.9997,
+      "pesq": 3.75176739692688
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 3,
+      "si_sdr": 30.619,
+      "stoi": 0.9997,
+      "pesq": 4.0045552253723145
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 3,
+      "si_sdr": 31.371,
+      "stoi": 0.9996,
+      "pesq": 3.9606051445007324
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 3,
+      "si_sdr": 26.312,
+      "stoi": 0.9986,
+      "pesq": 3.8512914180755615
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 3,
+      "si_sdr": 26.99,
+      "stoi": 0.9998,
+      "pesq": 3.8926234245300293
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 3,
+      "si_sdr": 26.56,
+      "stoi": 0.9991,
+      "pesq": 3.773653268814087
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 3,
+      "si_sdr": 32.633,
+      "stoi": 0.9999,
+      "pesq": 3.9804861545562744
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 4,
+      "si_sdr": 15.016,
+      "stoi": 0.999,
+      "pesq": 4.419188499450684
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 4,
+      "si_sdr": 23.064,
+      "stoi": 0.9837,
+      "pesq": 3.8096706867218018
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 4,
+      "si_sdr": 23.403,
+      "stoi": 0.9911,
+      "pesq": 4.298971652984619
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 4,
+      "si_sdr": 24.64,
+      "stoi": 0.9984,
+      "pesq": 4.492495059967041
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 4,
+      "si_sdr": 21.219,
+      "stoi": 0.9885,
+      "pesq": 4.160690784454346
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 4,
+      "si_sdr": 17.931,
+      "stoi": 0.9948,
+      "pesq": 4.46491813659668
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 4,
+      "si_sdr": 21.847,
+      "stoi": 0.9977,
+      "pesq": 4.341390609741211
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 4,
+      "si_sdr": 24.21,
+      "stoi": 0.9977,
+      "pesq": 4.445405006408691
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 5,
+      "si_sdr": 20.007,
+      "stoi": 1.0,
+      "pesq": 4.594107151031494
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 5,
+      "si_sdr": 23.718,
+      "stoi": 0.9975,
+      "pesq": 4.50816535949707
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 5,
+      "si_sdr": 24.448,
+      "stoi": 0.9997,
+      "pesq": 4.600152969360352
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 5,
+      "si_sdr": 30.183,
+      "stoi": 0.9998,
+      "pesq": 4.602771282196045
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 5,
+      "si_sdr": 24.469,
+      "stoi": 0.9991,
+      "pesq": 4.536414623260498
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 5,
+      "si_sdr": 21.592,
+      "stoi": 0.9999,
+      "pesq": 4.61193323135376
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 5,
+      "si_sdr": 23.509,
+      "stoi": 0.9991,
+      "pesq": 4.525614261627197
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 5,
+      "si_sdr": 20.763,
+      "stoi": 1.0,
+      "pesq": 4.617963790893555
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 6,
+      "si_sdr": -5.01,
+      "stoi": 0.9987,
+      "pesq": 3.2275073528289795
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 6,
+      "si_sdr": 19.979,
+      "stoi": 0.9981,
+      "pesq": 2.935638904571533
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 6,
+      "si_sdr": 21.401,
+      "stoi": 0.9963,
+      "pesq": 3.1118736267089844
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 6,
+      "si_sdr": 21.433,
+      "stoi": 0.9952,
+      "pesq": 3.3995919227600098
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 6,
+      "si_sdr": 16.722,
+      "stoi": 0.9946,
+      "pesq": 3.3012232780456543
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 6,
+      "si_sdr": 21.536,
+      "stoi": 0.9937,
+      "pesq": 3.193556547164917
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 6,
+      "si_sdr": 15.241,
+      "stoi": 0.9979,
+      "pesq": 3.225825071334839
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 6,
+      "si_sdr": 22.625,
+      "stoi": 0.9961,
+      "pesq": 3.1379547119140625
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 7,
+      "si_sdr": 0.007,
+      "stoi": 0.995,
+      "pesq": 2.468353509902954
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 7,
+      "si_sdr": 24.438,
+      "stoi": 0.9959,
+      "pesq": 3.3498857021331787
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 7,
+      "si_sdr": 24.874,
+      "stoi": 0.9947,
+      "pesq": 3.265346050262451
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 7,
+      "si_sdr": 22.819,
+      "stoi": 0.9937,
+      "pesq": 3.1192755699157715
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 7,
+      "si_sdr": 22.685,
+      "stoi": 0.9922,
+      "pesq": 2.8536767959594727
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 7,
+      "si_sdr": 23.378,
+      "stoi": 0.9876,
+      "pesq": 3.007091999053955
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 7,
+      "si_sdr": 19.062,
+      "stoi": 0.9945,
+      "pesq": 2.607621669769287
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 7,
+      "si_sdr": 25.552,
+      "stoi": 0.9951,
+      "pesq": 2.9467904567718506
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 8,
+      "si_sdr": 5.005,
+      "stoi": 0.9998,
+      "pesq": 4.208166599273682
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 8,
+      "si_sdr": 32.4,
+      "stoi": 0.9995,
+      "pesq": 4.202961444854736
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 8,
+      "si_sdr": 28.925,
+      "stoi": 0.9987,
+      "pesq": 3.8483424186706543
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 8,
+      "si_sdr": 26.531,
+      "stoi": 0.9982,
+      "pesq": 4.2836127281188965
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 8,
+      "si_sdr": 25.012,
+      "stoi": 0.9976,
+      "pesq": 4.199921131134033
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 8,
+      "si_sdr": 22.412,
+      "stoi": 0.9814,
+      "pesq": 3.752598762512207
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 8,
+      "si_sdr": 22.926,
+      "stoi": 0.9991,
+      "pesq": 4.131352424621582
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 8,
+      "si_sdr": 32.093,
+      "stoi": 0.9996,
+      "pesq": 4.264127254486084
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 9,
+      "si_sdr": 10.008,
+      "stoi": 1.0,
+      "pesq": 4.497926235198975
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 9,
+      "si_sdr": 24.281,
+      "stoi": 0.9994,
+      "pesq": 4.409122943878174
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 9,
+      "si_sdr": 19.916,
+      "stoi": 0.9997,
+      "pesq": 4.375321865081787
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 9,
+      "si_sdr": 23.835,
+      "stoi": 0.9994,
+      "pesq": 4.482846736907959
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 9,
+      "si_sdr": 16.08,
+      "stoi": 0.9988,
+      "pesq": 4.509343147277832
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 9,
+      "si_sdr": 18.982,
+      "stoi": 0.9936,
+      "pesq": 4.400341033935547
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 9,
+      "si_sdr": 22.158,
+      "stoi": 0.9991,
+      "pesq": 4.413215637207031
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 9,
+      "si_sdr": 26.628,
+      "stoi": 0.9998,
+      "pesq": 4.529694080352783
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 10,
+      "si_sdr": 14.996,
+      "stoi": 1.0,
+      "pesq": 4.576355934143066
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 10,
+      "si_sdr": 19.695,
+      "stoi": 0.9983,
+      "pesq": 3.982466697692871
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 10,
+      "si_sdr": 17.842,
+      "stoi": 0.9997,
+      "pesq": 4.495686054229736
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 10,
+      "si_sdr": 16.797,
+      "stoi": 0.9983,
+      "pesq": 4.484985828399658
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 10,
+      "si_sdr": 16.381,
+      "stoi": 0.9929,
+      "pesq": 4.246830940246582
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 10,
+      "si_sdr": 20.346,
+      "stoi": 0.999,
+      "pesq": 4.431283950805664
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 10,
+      "si_sdr": 16.212,
+      "stoi": 0.9987,
+      "pesq": 4.417754650115967
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 10,
+      "si_sdr": 15.553,
+      "stoi": 1.0,
+      "pesq": 4.587038040161133
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 11,
+      "si_sdr": 20.015,
+      "stoi": 1.0,
+      "pesq": 4.607705116271973
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 11,
+      "si_sdr": 14.889,
+      "stoi": 0.981,
+      "pesq": 4.09185266494751
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 11,
+      "si_sdr": 19.504,
+      "stoi": 0.9989,
+      "pesq": 4.527122497558594
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 11,
+      "si_sdr": 20.292,
+      "stoi": 0.9999,
+      "pesq": 4.607625484466553
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 11,
+      "si_sdr": 18.868,
+      "stoi": 0.9988,
+      "pesq": 4.576028347015381
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 11,
+      "si_sdr": 20.494,
+      "stoi": 0.9999,
+      "pesq": 4.580775737762451
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 11,
+      "si_sdr": 8.799,
+      "stoi": 0.9989,
+      "pesq": 4.44706916809082
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 11,
+      "si_sdr": 20.1,
+      "stoi": 1.0,
+      "pesq": 4.609816551208496
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 12,
+      "si_sdr": -4.997,
+      "stoi": 0.9912,
+      "pesq": 3.3323092460632324
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 12,
+      "si_sdr": 23.692,
+      "stoi": 0.9909,
+      "pesq": 3.672858238220215
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 12,
+      "si_sdr": 20.484,
+      "stoi": 0.9848,
+      "pesq": 3.620137929916382
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 12,
+      "si_sdr": 18.212,
+      "stoi": 0.9829,
+      "pesq": 3.9290387630462646
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 12,
+      "si_sdr": 16.951,
+      "stoi": 0.9835,
+      "pesq": 3.8642897605895996
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 12,
+      "si_sdr": 23.116,
+      "stoi": 0.9881,
+      "pesq": 3.19875168800354
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 12,
+      "si_sdr": 16.128,
+      "stoi": 0.9911,
+      "pesq": 3.4159231185913086
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 12,
+      "si_sdr": 23.762,
+      "stoi": 0.99,
+      "pesq": 3.4976141452789307
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 13,
+      "si_sdr": 0.006,
+      "stoi": 0.934,
+      "pesq": 2.8052620887756348
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 13,
+      "si_sdr": 19.911,
+      "stoi": 0.9454,
+      "pesq": 3.3399672508239746
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 13,
+      "si_sdr": 20.896,
+      "stoi": 0.9398,
+      "pesq": 3.4107236862182617
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 13,
+      "si_sdr": 21.37,
+      "stoi": 0.9292,
+      "pesq": 3.2161431312561035
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 13,
+      "si_sdr": 18.496,
+      "stoi": 0.9384,
+      "pesq": 3.19465970993042
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 13,
+      "si_sdr": 21.796,
+      "stoi": 0.9263,
+      "pesq": 2.6822121143341064
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 13,
+      "si_sdr": 19.094,
+      "stoi": 0.9368,
+      "pesq": 2.847080945968628
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 13,
+      "si_sdr": 22.593,
+      "stoi": 0.9341,
+      "pesq": 3.3503293991088867
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 14,
+      "si_sdr": 4.992,
+      "stoi": 0.998,
+      "pesq": 3.0949535369873047
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 14,
+      "si_sdr": 24.874,
+      "stoi": 0.998,
+      "pesq": 4.005679130554199
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 14,
+      "si_sdr": 22.048,
+      "stoi": 0.9974,
+      "pesq": 3.709397315979004
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 14,
+      "si_sdr": 23.668,
+      "stoi": 0.9971,
+      "pesq": 3.5796210765838623
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 14,
+      "si_sdr": 22.183,
+      "stoi": 0.9969,
+      "pesq": 3.3857333660125732
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 14,
+      "si_sdr": 24.116,
+      "stoi": 0.9965,
+      "pesq": 3.2040467262268066
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 14,
+      "si_sdr": 22.19,
+      "stoi": 0.9972,
+      "pesq": 3.2382187843322754
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 14,
+      "si_sdr": 24.139,
+      "stoi": 0.998,
+      "pesq": 3.629326820373535
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 15,
+      "si_sdr": 10.021,
+      "stoi": 0.9966,
+      "pesq": 4.109954357147217
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 15,
+      "si_sdr": 22.448,
+      "stoi": 0.9869,
+      "pesq": 3.988719940185547
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 15,
+      "si_sdr": 23.753,
+      "stoi": 0.99,
+      "pesq": 4.13912296295166
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 15,
+      "si_sdr": 23.361,
+      "stoi": 0.9938,
+      "pesq": 4.240801811218262
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 15,
+      "si_sdr": 20.075,
+      "stoi": 0.985,
+      "pesq": 3.946309804916382
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 15,
+      "si_sdr": 22.73,
+      "stoi": 0.9776,
+      "pesq": 3.874727964401245
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 15,
+      "si_sdr": 22.856,
+      "stoi": 0.9957,
+      "pesq": 4.076277732849121
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 15,
+      "si_sdr": 23.406,
+      "stoi": 0.9944,
+      "pesq": 4.322048187255859
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 16,
+      "si_sdr": 15.022,
+      "stoi": 0.9986,
+      "pesq": 4.611590385437012
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 16,
+      "si_sdr": 14.767,
+      "stoi": 0.9664,
+      "pesq": 3.8872551918029785
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 16,
+      "si_sdr": 18.658,
+      "stoi": 0.9598,
+      "pesq": 3.719409704208374
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 16,
+      "si_sdr": 14.708,
+      "stoi": 0.9844,
+      "pesq": 4.390951156616211
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 16,
+      "si_sdr": 14.117,
+      "stoi": 0.9807,
+      "pesq": 4.14669942855835
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 16,
+      "si_sdr": 20.579,
+      "stoi": 0.9251,
+      "pesq": 3.2423062324523926
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 16,
+      "si_sdr": 14.706,
+      "stoi": 0.9965,
+      "pesq": 4.444860935211182
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 16,
+      "si_sdr": 23.189,
+      "stoi": 0.9073,
+      "pesq": 4.233098030090332
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 17,
+      "si_sdr": 20.009,
+      "stoi": 1.0,
+      "pesq": 4.25591516494751
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 17,
+      "si_sdr": 23.471,
+      "stoi": 0.9982,
+      "pesq": 3.89035701751709
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 17,
+      "si_sdr": 30.28,
+      "stoi": 0.9995,
+      "pesq": 4.233765125274658
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 17,
+      "si_sdr": 33.131,
+      "stoi": 0.9998,
+      "pesq": 4.342689514160156
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 17,
+      "si_sdr": 26.163,
+      "stoi": 0.9996,
+      "pesq": 4.144540786743164
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 17,
+      "si_sdr": 24.643,
+      "stoi": 0.9995,
+      "pesq": 4.26969051361084
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 17,
+      "si_sdr": 26.672,
+      "stoi": 0.9991,
+      "pesq": 4.223681449890137
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 17,
+      "si_sdr": 34.518,
+      "stoi": 0.9999,
+      "pesq": 4.348042011260986
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 18,
+      "si_sdr": -4.998,
+      "stoi": 0.9981,
+      "pesq": 3.626458168029785
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 18,
+      "si_sdr": 23.61,
+      "stoi": 0.9974,
+      "pesq": 4.150063991546631
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 18,
+      "si_sdr": 21.035,
+      "stoi": 0.9904,
+      "pesq": 3.9855599403381348
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 18,
+      "si_sdr": 21.145,
+      "stoi": 0.9934,
+      "pesq": 4.051982402801514
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 18,
+      "si_sdr": 17.652,
+      "stoi": 0.9898,
+      "pesq": 3.8461105823516846
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 18,
+      "si_sdr": 20.359,
+      "stoi": 0.9808,
+      "pesq": 3.1554641723632812
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 18,
+      "si_sdr": 16.909,
+      "stoi": 0.9971,
+      "pesq": 3.5911972522735596
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 18,
+      "si_sdr": 19.683,
+      "stoi": 0.996,
+      "pesq": 3.813173294067383
+    },
+    {
+      "set": "eval_pairs",
+      "model": "noisy",
+      "pair": 19,
+      "si_sdr": -0.042,
+      "stoi": 0.9954,
+      "pesq": 3.294705390930176
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 teacher",
+      "pair": 19,
+      "si_sdr": 21.971,
+      "stoi": 0.9968,
+      "pesq": 3.3825581073760986
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E2 v2",
+      "pair": 19,
+      "si_sdr": 23.949,
+      "stoi": 0.996,
+      "pesq": 3.236211061477661
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v2",
+      "pair": 19,
+      "si_sdr": 22.932,
+      "stoi": 0.9956,
+      "pesq": 3.3408191204071045
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E7 v2",
+      "pair": 19,
+      "si_sdr": 22.373,
+      "stoi": 0.9955,
+      "pesq": 3.4042880535125732
+    },
+    {
+      "set": "eval_pairs",
+      "model": "D v2",
+      "pair": 19,
+      "si_sdr": 24.278,
+      "stoi": 0.9959,
+      "pesq": 3.0393176078796387
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E6 v2",
+      "pair": 19,
+      "si_sdr": 19.615,
+      "stoi": 0.9952,
+      "pesq": 3.2712881565093994
+    },
+    {
+      "set": "eval_pairs",
+      "model": "E4 v1-weights*",
+      "pair": 19,
+      "si_sdr": 23.923,
+      "stoi": 0.996,
+      "pesq": 3.306859016418457
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 0,
+      "si_sdr": -5.009,
+      "stoi": 0.9988,
+      "pesq": 3.379871368408203
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 0,
+      "si_sdr": 23.011,
+      "stoi": 0.9973,
+      "pesq": 3.7754666805267334
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 0,
+      "si_sdr": 21.77,
+      "stoi": 0.9938,
+      "pesq": 3.695086717605591
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 0,
+      "si_sdr": 21.354,
+      "stoi": 0.9919,
+      "pesq": 3.7645516395568848
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 0,
+      "si_sdr": 17.978,
+      "stoi": 0.9923,
+      "pesq": 3.6336402893066406
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 0,
+      "si_sdr": 24.777,
+      "stoi": 0.9926,
+      "pesq": 3.3500916957855225
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 0,
+      "si_sdr": 17.128,
+      "stoi": 0.9977,
+      "pesq": 3.333484172821045
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 0,
+      "si_sdr": 23.017,
+      "stoi": 0.9972,
+      "pesq": 3.811927080154419
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 1,
+      "si_sdr": -0.006,
+      "stoi": 0.9988,
+      "pesq": 4.430654525756836
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 1,
+      "si_sdr": 17.373,
+      "stoi": 0.9769,
+      "pesq": 2.8448541164398193
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 1,
+      "si_sdr": 17.972,
+      "stoi": 0.9838,
+      "pesq": 3.6613314151763916
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 1,
+      "si_sdr": 20.038,
+      "stoi": 0.995,
+      "pesq": 3.9572641849517822
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 1,
+      "si_sdr": 18.194,
+      "stoi": 0.9887,
+      "pesq": 4.049464702606201
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 1,
+      "si_sdr": 18.828,
+      "stoi": 0.9843,
+      "pesq": 3.247941255569458
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 1,
+      "si_sdr": 19.617,
+      "stoi": 0.9977,
+      "pesq": 4.007445335388184
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 1,
+      "si_sdr": 17.307,
+      "stoi": 0.9858,
+      "pesq": 2.9895732402801514
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 2,
+      "si_sdr": 4.998,
+      "stoi": 0.9964,
+      "pesq": 4.325933456420898
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 2,
+      "si_sdr": 10.52,
+      "stoi": 0.8798,
+      "pesq": 1.6128844022750854
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 2,
+      "si_sdr": 11.722,
+      "stoi": 0.9538,
+      "pesq": 2.5128235816955566
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 2,
+      "si_sdr": 15.662,
+      "stoi": 0.9912,
+      "pesq": 3.648010492324829
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 2,
+      "si_sdr": 11.446,
+      "stoi": 0.9547,
+      "pesq": 3.0387823581695557
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 2,
+      "si_sdr": 12.602,
+      "stoi": 0.9583,
+      "pesq": 2.1801671981811523
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 2,
+      "si_sdr": 16.718,
+      "stoi": 0.9957,
+      "pesq": 3.929933786392212
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 2,
+      "si_sdr": 11.809,
+      "stoi": 0.9376,
+      "pesq": 2.3857293128967285
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 3,
+      "si_sdr": 10.002,
+      "stoi": 0.9924,
+      "pesq": 4.409093856811523
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 3,
+      "si_sdr": 25.102,
+      "stoi": 0.9841,
+      "pesq": 3.828026294708252
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 3,
+      "si_sdr": 24.822,
+      "stoi": 0.9729,
+      "pesq": 3.9578359127044678
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 3,
+      "si_sdr": 26.792,
+      "stoi": 0.9924,
+      "pesq": 4.144423961639404
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 3,
+      "si_sdr": 19.62,
+      "stoi": 0.9678,
+      "pesq": 3.9717605113983154
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 3,
+      "si_sdr": 23.418,
+      "stoi": 0.984,
+      "pesq": 3.8420262336730957
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 3,
+      "si_sdr": 22.935,
+      "stoi": 0.9922,
+      "pesq": 4.203387260437012
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 3,
+      "si_sdr": 16.473,
+      "stoi": 0.9409,
+      "pesq": 3.208888053894043
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 4,
+      "si_sdr": 14.999,
+      "stoi": 0.9987,
+      "pesq": 4.477335453033447
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 4,
+      "si_sdr": 28.19,
+      "stoi": 0.9925,
+      "pesq": 3.6565113067626953
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 4,
+      "si_sdr": 25.304,
+      "stoi": 0.9954,
+      "pesq": 4.225840091705322
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 4,
+      "si_sdr": 30.155,
+      "stoi": 0.9983,
+      "pesq": 4.44369649887085
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 4,
+      "si_sdr": 21.555,
+      "stoi": 0.9967,
+      "pesq": 4.3644843101501465
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 4,
+      "si_sdr": 26.459,
+      "stoi": 0.9944,
+      "pesq": 3.5735957622528076
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 4,
+      "si_sdr": 25.016,
+      "stoi": 0.9979,
+      "pesq": 4.51762056350708
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 4,
+      "si_sdr": 27.669,
+      "stoi": 0.9961,
+      "pesq": 4.052361488342285
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 5,
+      "si_sdr": 20.004,
+      "stoi": 0.9999,
+      "pesq": 4.581867694854736
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 5,
+      "si_sdr": 22.393,
+      "stoi": 0.997,
+      "pesq": 4.4751787185668945
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 5,
+      "si_sdr": 21.89,
+      "stoi": 0.9954,
+      "pesq": 4.34917688369751
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 5,
+      "si_sdr": 20.87,
+      "stoi": 0.9998,
+      "pesq": 4.593896865844727
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 5,
+      "si_sdr": 21.609,
+      "stoi": 0.9948,
+      "pesq": 4.3705830574035645
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 5,
+      "si_sdr": 21.29,
+      "stoi": 0.9978,
+      "pesq": 4.445846080780029
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 5,
+      "si_sdr": 19.123,
+      "stoi": 0.9985,
+      "pesq": 4.419191837310791
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 5,
+      "si_sdr": 20.175,
+      "stoi": 0.9994,
+      "pesq": 4.585278034210205
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 6,
+      "si_sdr": -5.016,
+      "stoi": 0.9868,
+      "pesq": 3.2210922241210938
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 6,
+      "si_sdr": 21.689,
+      "stoi": 0.9882,
+      "pesq": 3.452899217605591
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 6,
+      "si_sdr": 20.277,
+      "stoi": 0.9812,
+      "pesq": 3.5388824939727783
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 6,
+      "si_sdr": 18.872,
+      "stoi": 0.9826,
+      "pesq": 3.655068874359131
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 6,
+      "si_sdr": 16.615,
+      "stoi": 0.9745,
+      "pesq": 3.434042453765869
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 6,
+      "si_sdr": 20.593,
+      "stoi": 0.975,
+      "pesq": 2.8551783561706543
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 6,
+      "si_sdr": 16.178,
+      "stoi": 0.9863,
+      "pesq": 3.388537645339966
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 6,
+      "si_sdr": 21.071,
+      "stoi": 0.9681,
+      "pesq": 3.0668370723724365
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 7,
+      "si_sdr": 0.027,
+      "stoi": 0.9724,
+      "pesq": 2.932251453399658
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 7,
+      "si_sdr": 14.067,
+      "stoi": 0.9604,
+      "pesq": 3.3704280853271484
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 7,
+      "si_sdr": 14.089,
+      "stoi": 0.9483,
+      "pesq": 3.4047932624816895
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 7,
+      "si_sdr": 12.655,
+      "stoi": 0.9384,
+      "pesq": 3.048447847366333
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 7,
+      "si_sdr": 12.484,
+      "stoi": 0.9534,
+      "pesq": 3.3173584938049316
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 7,
+      "si_sdr": 14.995,
+      "stoi": 0.9661,
+      "pesq": 2.7809290885925293
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 7,
+      "si_sdr": 13.909,
+      "stoi": 0.9674,
+      "pesq": 2.7837178707122803
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 7,
+      "si_sdr": 10.189,
+      "stoi": 0.9696,
+      "pesq": 3.234837055206299
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 8,
+      "si_sdr": 5.013,
+      "stoi": 0.9996,
+      "pesq": 4.139293670654297
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 8,
+      "si_sdr": 18.692,
+      "stoi": 0.9982,
+      "pesq": 4.002243518829346
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 8,
+      "si_sdr": 17.488,
+      "stoi": 0.9972,
+      "pesq": 3.900390148162842
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 8,
+      "si_sdr": 17.29,
+      "stoi": 0.9962,
+      "pesq": 4.201358318328857
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 8,
+      "si_sdr": 16.478,
+      "stoi": 0.9916,
+      "pesq": 4.044065952301025
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 8,
+      "si_sdr": 18.104,
+      "stoi": 0.9984,
+      "pesq": 3.4816248416900635
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 8,
+      "si_sdr": 16.778,
+      "stoi": 0.9984,
+      "pesq": 3.924135684967041
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 8,
+      "si_sdr": 18.695,
+      "stoi": 0.9984,
+      "pesq": 4.025295734405518
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 9,
+      "si_sdr": 10.0,
+      "stoi": 0.9964,
+      "pesq": 4.53303861618042
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 9,
+      "si_sdr": 23.835,
+      "stoi": 0.9896,
+      "pesq": 3.6892528533935547
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 9,
+      "si_sdr": 25.115,
+      "stoi": 0.9223,
+      "pesq": 2.988805055618286
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 9,
+      "si_sdr": 24.772,
+      "stoi": 0.9804,
+      "pesq": 4.13007926940918
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 9,
+      "si_sdr": 20.74,
+      "stoi": 0.9572,
+      "pesq": 3.9995710849761963
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 9,
+      "si_sdr": 22.543,
+      "stoi": 0.963,
+      "pesq": 2.3854353427886963
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 9,
+      "si_sdr": 25.305,
+      "stoi": 0.995,
+      "pesq": 4.300520896911621
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 9,
+      "si_sdr": 5.551,
+      "stoi": 0.6617,
+      "pesq": 1.7147507667541504
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 10,
+      "si_sdr": 15.001,
+      "stoi": 0.9999,
+      "pesq": 4.542755603790283
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 10,
+      "si_sdr": 25.131,
+      "stoi": 0.9948,
+      "pesq": 4.120522499084473
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 10,
+      "si_sdr": 28.267,
+      "stoi": 0.9972,
+      "pesq": 4.196106910705566
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 10,
+      "si_sdr": 28.578,
+      "stoi": 0.9987,
+      "pesq": 4.459229946136475
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 10,
+      "si_sdr": 24.003,
+      "stoi": 0.9977,
+      "pesq": 4.476245403289795
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 10,
+      "si_sdr": 28.499,
+      "stoi": 0.9963,
+      "pesq": 3.7741451263427734
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 10,
+      "si_sdr": 26.292,
+      "stoi": 0.9992,
+      "pesq": 4.520328521728516
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 10,
+      "si_sdr": 27.871,
+      "stoi": 0.9977,
+      "pesq": 4.457022666931152
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 11,
+      "si_sdr": 20.002,
+      "stoi": 1.0,
+      "pesq": 4.584863662719727
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 11,
+      "si_sdr": 28.355,
+      "stoi": 0.998,
+      "pesq": 3.266252040863037
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 11,
+      "si_sdr": 26.343,
+      "stoi": 0.9988,
+      "pesq": 3.5513405799865723
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 11,
+      "si_sdr": 31.013,
+      "stoi": 0.9998,
+      "pesq": 4.540316581726074
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 11,
+      "si_sdr": 25.225,
+      "stoi": 0.9986,
+      "pesq": 4.250725269317627
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 11,
+      "si_sdr": 23.856,
+      "stoi": 0.9991,
+      "pesq": 3.968256950378418
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 11,
+      "si_sdr": 25.715,
+      "stoi": 0.9992,
+      "pesq": 4.577281951904297
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 11,
+      "si_sdr": 33.92,
+      "stoi": 0.9995,
+      "pesq": 4.4165472984313965
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 12,
+      "si_sdr": -5.009,
+      "stoi": 0.9891,
+      "pesq": 2.2649388313293457
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 12,
+      "si_sdr": 21.37,
+      "stoi": 0.989,
+      "pesq": 3.4432499408721924
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 12,
+      "si_sdr": 21.523,
+      "stoi": 0.9892,
+      "pesq": 3.0092055797576904
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 12,
+      "si_sdr": 21.279,
+      "stoi": 0.9884,
+      "pesq": 2.795654296875
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 12,
+      "si_sdr": 18.754,
+      "stoi": 0.9877,
+      "pesq": 2.8454599380493164
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 12,
+      "si_sdr": 22.451,
+      "stoi": 0.9905,
+      "pesq": 2.747546911239624
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 12,
+      "si_sdr": 15.944,
+      "stoi": 0.9887,
+      "pesq": 2.5454416275024414
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 12,
+      "si_sdr": 22.012,
+      "stoi": 0.9905,
+      "pesq": 2.9350571632385254
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 13,
+      "si_sdr": -0.001,
+      "stoi": 0.9966,
+      "pesq": 4.34684419631958
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 13,
+      "si_sdr": 14.484,
+      "stoi": 0.9099,
+      "pesq": 2.48337459564209
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 13,
+      "si_sdr": 17.159,
+      "stoi": 0.96,
+      "pesq": 3.780318021774292
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 13,
+      "si_sdr": 22.761,
+      "stoi": 0.9929,
+      "pesq": 4.369147300720215
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 13,
+      "si_sdr": 17.995,
+      "stoi": 0.9734,
+      "pesq": 4.217865467071533
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 13,
+      "si_sdr": 18.912,
+      "stoi": 0.9757,
+      "pesq": 3.281431198120117
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 13,
+      "si_sdr": 20.251,
+      "stoi": 0.9953,
+      "pesq": 4.314637660980225
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 13,
+      "si_sdr": 12.928,
+      "stoi": 0.9446,
+      "pesq": 2.8623106479644775
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 14,
+      "si_sdr": 4.971,
+      "stoi": 0.7806,
+      "pesq": 2.597903251647949
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 14,
+      "si_sdr": 7.006,
+      "stoi": 0.7214,
+      "pesq": 1.5379352569580078
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 14,
+      "si_sdr": 7.056,
+      "stoi": 0.7403,
+      "pesq": 1.7488138675689697
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 14,
+      "si_sdr": 7.054,
+      "stoi": 0.7281,
+      "pesq": 1.888397455215454
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 14,
+      "si_sdr": 7.136,
+      "stoi": 0.7462,
+      "pesq": 2.182159662246704
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 14,
+      "si_sdr": 7.65,
+      "stoi": 0.6969,
+      "pesq": 1.281735897064209
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 14,
+      "si_sdr": 10.526,
+      "stoi": 0.7761,
+      "pesq": 2.56807279586792
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 14,
+      "si_sdr": 7.276,
+      "stoi": 0.7257,
+      "pesq": 1.760029911994934
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 15,
+      "si_sdr": 9.997,
+      "stoi": 0.9995,
+      "pesq": 4.613181114196777
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 15,
+      "si_sdr": 15.393,
+      "stoi": 0.9514,
+      "pesq": 2.703082323074341
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 15,
+      "si_sdr": 19.305,
+      "stoi": 0.9468,
+      "pesq": 2.8681559562683105
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 15,
+      "si_sdr": 23.195,
+      "stoi": 0.9867,
+      "pesq": 4.074179172515869
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 15,
+      "si_sdr": 18.942,
+      "stoi": 0.9474,
+      "pesq": 3.727604866027832
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 15,
+      "si_sdr": 19.827,
+      "stoi": 0.9456,
+      "pesq": 2.8390703201293945
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 15,
+      "si_sdr": 24.535,
+      "stoi": 0.9987,
+      "pesq": 4.528092861175537
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 15,
+      "si_sdr": 8.416,
+      "stoi": 0.8677,
+      "pesq": 1.726811170578003
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 16,
+      "si_sdr": 15.0,
+      "stoi": 0.9998,
+      "pesq": 4.595141410827637
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 16,
+      "si_sdr": 23.258,
+      "stoi": 0.9937,
+      "pesq": 3.951307535171509
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 16,
+      "si_sdr": 19.911,
+      "stoi": 0.9922,
+      "pesq": 4.0799784660339355
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 16,
+      "si_sdr": 31.31,
+      "stoi": 0.9996,
+      "pesq": 4.524835109710693
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 16,
+      "si_sdr": 23.256,
+      "stoi": 0.9956,
+      "pesq": 4.381837844848633
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 16,
+      "si_sdr": 23.182,
+      "stoi": 0.9919,
+      "pesq": 4.041143417358398
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 16,
+      "si_sdr": 25.974,
+      "stoi": 0.9992,
+      "pesq": 4.542323112487793
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 16,
+      "si_sdr": 15.866,
+      "stoi": 0.9695,
+      "pesq": 2.8661768436431885
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 17,
+      "si_sdr": 20.002,
+      "stoi": 1.0,
+      "pesq": 4.5512375831604
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 17,
+      "si_sdr": 28.373,
+      "stoi": 0.9994,
+      "pesq": 4.501281261444092
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 17,
+      "si_sdr": 27.686,
+      "stoi": 0.9994,
+      "pesq": 4.4640703201293945
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 17,
+      "si_sdr": 28.484,
+      "stoi": 0.9998,
+      "pesq": 4.515936851501465
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 17,
+      "si_sdr": 25.103,
+      "stoi": 0.9993,
+      "pesq": 4.519891738891602
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 17,
+      "si_sdr": 20.582,
+      "stoi": 1.0,
+      "pesq": 4.548933506011963
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 17,
+      "si_sdr": 23.269,
+      "stoi": 0.9992,
+      "pesq": 4.239029884338379
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 17,
+      "si_sdr": 31.316,
+      "stoi": 1.0,
+      "pesq": 4.492683410644531
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 18,
+      "si_sdr": -5.028,
+      "stoi": 0.9805,
+      "pesq": 3.2951557636260986
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 18,
+      "si_sdr": 15.651,
+      "stoi": 0.9649,
+      "pesq": 2.6431822776794434
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 18,
+      "si_sdr": 13.437,
+      "stoi": 0.9592,
+      "pesq": 2.7386693954467773
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 18,
+      "si_sdr": 16.571,
+      "stoi": 0.9753,
+      "pesq": 3.3586504459381104
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 18,
+      "si_sdr": 15.07,
+      "stoi": 0.9668,
+      "pesq": 3.308441638946533
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 18,
+      "si_sdr": 18.48,
+      "stoi": 0.9713,
+      "pesq": 2.742696523666382
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 18,
+      "si_sdr": 15.562,
+      "stoi": 0.9786,
+      "pesq": 3.169907808303833
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 18,
+      "si_sdr": 16.315,
+      "stoi": 0.9616,
+      "pesq": 2.5013389587402344
+    },
+    {
+      "set": "eval_eng",
+      "model": "noisy",
+      "pair": 19,
+      "si_sdr": 0.0,
+      "stoi": 0.9914,
+      "pesq": 4.129678726196289
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 teacher",
+      "pair": 19,
+      "si_sdr": 15.3,
+      "stoi": 0.9515,
+      "pesq": 2.8936798572540283
+    },
+    {
+      "set": "eval_eng",
+      "model": "E2 v2",
+      "pair": 19,
+      "si_sdr": 21.753,
+      "stoi": 0.9696,
+      "pesq": 3.2057693004608154
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v2",
+      "pair": 19,
+      "si_sdr": 23.252,
+      "stoi": 0.9818,
+      "pesq": 3.545330762863159
+    },
+    {
+      "set": "eval_eng",
+      "model": "E7 v2",
+      "pair": 19,
+      "si_sdr": 18.743,
+      "stoi": 0.9702,
+      "pesq": 3.6651382446289062
+    },
+    {
+      "set": "eval_eng",
+      "model": "D v2",
+      "pair": 19,
+      "si_sdr": 27.736,
+      "stoi": 0.9858,
+      "pesq": 3.296640157699585
+    },
+    {
+      "set": "eval_eng",
+      "model": "E6 v2",
+      "pair": 19,
+      "si_sdr": 19.841,
+      "stoi": 0.9908,
+      "pesq": 3.9702844619750977
+    },
+    {
+      "set": "eval_eng",
+      "model": "E4 v1-weights*",
+      "pair": 19,
+      "si_sdr": 15.778,
+      "stoi": 0.9748,
+      "pesq": 3.709970235824585
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 0,
+      "si_sdr": -4.935,
+      "stoi": 0.9839,
+      "pesq": 2.32546329498291
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 0,
+      "si_sdr": 15.963,
+      "stoi": 0.9842,
+      "pesq": 3.5612668991088867
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 0,
+      "si_sdr": 15.927,
+      "stoi": 0.9814,
+      "pesq": 3.059223175048828
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 0,
+      "si_sdr": 16.279,
+      "stoi": 0.982,
+      "pesq": 2.864123582839966
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 0,
+      "si_sdr": 15.098,
+      "stoi": 0.9829,
+      "pesq": 2.869004964828491
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 0,
+      "si_sdr": 16.863,
+      "stoi": 0.9856,
+      "pesq": 2.641179323196411
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 0,
+      "si_sdr": 14.053,
+      "stoi": 0.9825,
+      "pesq": 2.215728998184204
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 0,
+      "si_sdr": 16.878,
+      "stoi": 0.9866,
+      "pesq": 3.0312693119049072
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 1,
+      "si_sdr": -0.138,
+      "stoi": 0.9945,
+      "pesq": 3.548058032989502
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 1,
+      "si_sdr": 11.815,
+      "stoi": 0.9689,
+      "pesq": 2.8409781455993652
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 1,
+      "si_sdr": 12.259,
+      "stoi": 0.9837,
+      "pesq": 3.695707321166992
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 1,
+      "si_sdr": 12.347,
+      "stoi": 0.9853,
+      "pesq": 3.8819172382354736
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 1,
+      "si_sdr": 11.655,
+      "stoi": 0.9819,
+      "pesq": 3.5187129974365234
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 1,
+      "si_sdr": 12.582,
+      "stoi": 0.9872,
+      "pesq": 3.345644950866699
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 1,
+      "si_sdr": 12.623,
+      "stoi": 0.9928,
+      "pesq": 3.3008193969726562
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 1,
+      "si_sdr": 9.441,
+      "stoi": 0.9843,
+      "pesq": 3.6701910495758057
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 2,
+      "si_sdr": 5.092,
+      "stoi": 0.9997,
+      "pesq": 4.385212421417236
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 2,
+      "si_sdr": 11.558,
+      "stoi": 0.9808,
+      "pesq": 3.3292815685272217
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 2,
+      "si_sdr": 12.118,
+      "stoi": 0.9924,
+      "pesq": 3.4887630939483643
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 2,
+      "si_sdr": 11.519,
+      "stoi": 0.994,
+      "pesq": 3.9840097427368164
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 2,
+      "si_sdr": 10.084,
+      "stoi": 0.9814,
+      "pesq": 3.9903926849365234
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 2,
+      "si_sdr": 12.002,
+      "stoi": 0.9892,
+      "pesq": 3.096007823944092
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 2,
+      "si_sdr": 12.28,
+      "stoi": 0.9984,
+      "pesq": 4.006667613983154
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 2,
+      "si_sdr": 15.1,
+      "stoi": 0.9966,
+      "pesq": 4.111378192901611
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 3,
+      "si_sdr": 10.0,
+      "stoi": 0.9997,
+      "pesq": 3.5585501194000244
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 3,
+      "si_sdr": 26.967,
+      "stoi": 0.9983,
+      "pesq": 3.9034883975982666
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 3,
+      "si_sdr": 24.416,
+      "stoi": 0.999,
+      "pesq": 3.875336170196533
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 3,
+      "si_sdr": 27.435,
+      "stoi": 0.9991,
+      "pesq": 3.875807046890259
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 3,
+      "si_sdr": 23.238,
+      "stoi": 0.9985,
+      "pesq": 3.539843797683716
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 3,
+      "si_sdr": 28.202,
+      "stoi": 0.9977,
+      "pesq": 3.6031363010406494
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 3,
+      "si_sdr": 24.225,
+      "stoi": 0.999,
+      "pesq": 3.637876033782959
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 3,
+      "si_sdr": 30.247,
+      "stoi": 0.9991,
+      "pesq": 3.8360908031463623
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 4,
+      "si_sdr": 14.993,
+      "stoi": 0.979,
+      "pesq": 4.517935276031494
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 4,
+      "si_sdr": 13.804,
+      "stoi": 0.7125,
+      "pesq": 2.8446576595306396
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 4,
+      "si_sdr": 14.054,
+      "stoi": 0.8636,
+      "pesq": 2.8941783905029297
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 4,
+      "si_sdr": 13.647,
+      "stoi": 0.7897,
+      "pesq": 3.0635416507720947
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 4,
+      "si_sdr": 15.055,
+      "stoi": 0.8744,
+      "pesq": 3.681443214416504
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 4,
+      "si_sdr": 14.698,
+      "stoi": 0.7992,
+      "pesq": 2.929753065109253
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 4,
+      "si_sdr": 17.106,
+      "stoi": 0.9718,
+      "pesq": 4.106197834014893
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 4,
+      "si_sdr": 14.881,
+      "stoi": 0.8982,
+      "pesq": 4.146564483642578
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 5,
+      "si_sdr": 20.002,
+      "stoi": 0.9982,
+      "pesq": 4.281504154205322
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 5,
+      "si_sdr": 24.743,
+      "stoi": 0.9757,
+      "pesq": 3.5845980644226074
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 5,
+      "si_sdr": 21.699,
+      "stoi": 0.9958,
+      "pesq": 4.304376125335693
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 5,
+      "si_sdr": 20.459,
+      "stoi": 0.9981,
+      "pesq": 4.329658508300781
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 5,
+      "si_sdr": 24.099,
+      "stoi": 0.9869,
+      "pesq": 4.0171732902526855
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 5,
+      "si_sdr": 21.064,
+      "stoi": 0.998,
+      "pesq": 4.343063831329346
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 5,
+      "si_sdr": 24.093,
+      "stoi": 0.9967,
+      "pesq": 4.254448413848877
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 5,
+      "si_sdr": 29.437,
+      "stoi": 0.9977,
+      "pesq": 4.47038459777832
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 6,
+      "si_sdr": -5.005,
+      "stoi": 0.9985,
+      "pesq": 3.1193881034851074
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 6,
+      "si_sdr": 20.717,
+      "stoi": 0.9977,
+      "pesq": 3.8296163082122803
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 6,
+      "si_sdr": 22.948,
+      "stoi": 0.9977,
+      "pesq": 3.537759780883789
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 6,
+      "si_sdr": 22.241,
+      "stoi": 0.9964,
+      "pesq": 3.480480432510376
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 6,
+      "si_sdr": 18.13,
+      "stoi": 0.9951,
+      "pesq": 3.2830662727355957
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 6,
+      "si_sdr": 24.338,
+      "stoi": 0.9978,
+      "pesq": 3.2446634769439697
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 6,
+      "si_sdr": 17.066,
+      "stoi": 0.9977,
+      "pesq": 2.946676254272461
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 6,
+      "si_sdr": 23.747,
+      "stoi": 0.998,
+      "pesq": 3.4792604446411133
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 7,
+      "si_sdr": 0.036,
+      "stoi": 0.9899,
+      "pesq": 3.0113837718963623
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 7,
+      "si_sdr": 18.022,
+      "stoi": 0.989,
+      "pesq": 3.301035165786743
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 7,
+      "si_sdr": 18.305,
+      "stoi": 0.9895,
+      "pesq": 3.204267978668213
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 7,
+      "si_sdr": 18.423,
+      "stoi": 0.989,
+      "pesq": 3.4372119903564453
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 7,
+      "si_sdr": 17.728,
+      "stoi": 0.9834,
+      "pesq": 3.339444398880005
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 7,
+      "si_sdr": 19.672,
+      "stoi": 0.9888,
+      "pesq": 2.935750722885132
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 7,
+      "si_sdr": 17.646,
+      "stoi": 0.9899,
+      "pesq": 2.9676671028137207
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 7,
+      "si_sdr": 19.278,
+      "stoi": 0.9901,
+      "pesq": 3.4974443912506104
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 8,
+      "si_sdr": 5.02,
+      "stoi": 0.9959,
+      "pesq": 3.792720079421997
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 8,
+      "si_sdr": 17.049,
+      "stoi": 0.9785,
+      "pesq": 4.174054145812988
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 8,
+      "si_sdr": 18.193,
+      "stoi": 0.9868,
+      "pesq": 4.104132175445557
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 8,
+      "si_sdr": 12.051,
+      "stoi": 0.9928,
+      "pesq": 4.102382183074951
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 8,
+      "si_sdr": 16.242,
+      "stoi": 0.9856,
+      "pesq": 4.1887922286987305
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 8,
+      "si_sdr": 17.73,
+      "stoi": 0.9937,
+      "pesq": 3.5295066833496094
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 8,
+      "si_sdr": 17.081,
+      "stoi": 0.9943,
+      "pesq": 3.773649215698242
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 8,
+      "si_sdr": 17.702,
+      "stoi": 0.9938,
+      "pesq": 4.101898670196533
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 9,
+      "si_sdr": 10.001,
+      "stoi": 0.9991,
+      "pesq": 3.6141297817230225
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 9,
+      "si_sdr": 27.708,
+      "stoi": 0.9976,
+      "pesq": 4.314091682434082
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 9,
+      "si_sdr": 25.554,
+      "stoi": 0.9945,
+      "pesq": 3.98577880859375
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 9,
+      "si_sdr": 26.303,
+      "stoi": 0.9986,
+      "pesq": 3.9681949615478516
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 9,
+      "si_sdr": 22.523,
+      "stoi": 0.9931,
+      "pesq": 3.779841184616089
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 9,
+      "si_sdr": 25.861,
+      "stoi": 0.9981,
+      "pesq": 4.016683578491211
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 9,
+      "si_sdr": 23.945,
+      "stoi": 0.9983,
+      "pesq": 3.7690250873565674
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 9,
+      "si_sdr": 26.101,
+      "stoi": 0.9986,
+      "pesq": 4.081564426422119
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 10,
+      "si_sdr": 15.0,
+      "stoi": 1.0,
+      "pesq": 4.538291931152344
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 10,
+      "si_sdr": 23.186,
+      "stoi": 0.9976,
+      "pesq": 4.512096405029297
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 10,
+      "si_sdr": 21.722,
+      "stoi": 0.9998,
+      "pesq": 4.5126543045043945
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 10,
+      "si_sdr": 30.508,
+      "stoi": 0.9997,
+      "pesq": 4.5559163093566895
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 10,
+      "si_sdr": 21.175,
+      "stoi": 0.9988,
+      "pesq": 4.468923091888428
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 10,
+      "si_sdr": 21.426,
+      "stoi": 0.9999,
+      "pesq": 4.4559197425842285
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 10,
+      "si_sdr": 22.819,
+      "stoi": 0.9993,
+      "pesq": 4.538079738616943
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 10,
+      "si_sdr": 34.064,
+      "stoi": 0.9998,
+      "pesq": 4.510339736938477
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 11,
+      "si_sdr": 20.003,
+      "stoi": 1.0,
+      "pesq": 4.599809646606445
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 11,
+      "si_sdr": 22.692,
+      "stoi": 0.9673,
+      "pesq": 3.6016249656677246
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 11,
+      "si_sdr": 21.295,
+      "stoi": 0.9812,
+      "pesq": 4.142333984375
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 11,
+      "si_sdr": 15.743,
+      "stoi": 0.9809,
+      "pesq": 3.580854654312134
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 11,
+      "si_sdr": 18.409,
+      "stoi": 0.9824,
+      "pesq": 4.304997444152832
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 11,
+      "si_sdr": 18.807,
+      "stoi": 0.9906,
+      "pesq": 4.050118446350098
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 11,
+      "si_sdr": 17.155,
+      "stoi": 0.999,
+      "pesq": 4.392275810241699
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 11,
+      "si_sdr": 29.043,
+      "stoi": 0.9974,
+      "pesq": 4.535947799682617
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 12,
+      "si_sdr": -4.824,
+      "stoi": 0.9666,
+      "pesq": 3.106253147125244
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 12,
+      "si_sdr": 14.48,
+      "stoi": 0.975,
+      "pesq": 3.500988006591797
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 12,
+      "si_sdr": 14.344,
+      "stoi": 0.9769,
+      "pesq": 3.3547749519348145
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 12,
+      "si_sdr": 14.472,
+      "stoi": 0.9696,
+      "pesq": 2.998990774154663
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 12,
+      "si_sdr": 13.111,
+      "stoi": 0.9645,
+      "pesq": 3.143937826156616
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 12,
+      "si_sdr": 15.904,
+      "stoi": 0.9727,
+      "pesq": 2.953216314315796
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 12,
+      "si_sdr": 13.097,
+      "stoi": 0.9663,
+      "pesq": 3.1268489360809326
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 12,
+      "si_sdr": 7.347,
+      "stoi": 0.9572,
+      "pesq": 3.0826473236083984
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 13,
+      "si_sdr": 0.001,
+      "stoi": 0.9989,
+      "pesq": 3.43052077293396
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 13,
+      "si_sdr": 27.854,
+      "stoi": 0.9982,
+      "pesq": 3.8931784629821777
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 13,
+      "si_sdr": 26.343,
+      "stoi": 0.9978,
+      "pesq": 3.6774702072143555
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 13,
+      "si_sdr": 27.165,
+      "stoi": 0.9984,
+      "pesq": 3.7192466259002686
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 13,
+      "si_sdr": 24.161,
+      "stoi": 0.9977,
+      "pesq": 3.6128711700439453
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 13,
+      "si_sdr": 28.519,
+      "stoi": 0.9984,
+      "pesq": 3.5049588680267334
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 13,
+      "si_sdr": 20.338,
+      "stoi": 0.9981,
+      "pesq": 3.4244813919067383
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 13,
+      "si_sdr": 27.939,
+      "stoi": 0.9987,
+      "pesq": 3.5227439403533936
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 14,
+      "si_sdr": 4.99,
+      "stoi": 0.9982,
+      "pesq": 3.4303276538848877
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 14,
+      "si_sdr": 22.735,
+      "stoi": 0.9969,
+      "pesq": 3.529674768447876
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 14,
+      "si_sdr": 23.106,
+      "stoi": 0.9969,
+      "pesq": 3.528927803039551
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 14,
+      "si_sdr": 24.161,
+      "stoi": 0.9968,
+      "pesq": 3.6376655101776123
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 14,
+      "si_sdr": 22.426,
+      "stoi": 0.9962,
+      "pesq": 3.461123466491699
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 14,
+      "si_sdr": 26.621,
+      "stoi": 0.9973,
+      "pesq": 3.4117531776428223
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 14,
+      "si_sdr": 22.583,
+      "stoi": 0.9973,
+      "pesq": 3.541959285736084
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 14,
+      "si_sdr": 25.908,
+      "stoi": 0.9981,
+      "pesq": 3.7481906414031982
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 15,
+      "si_sdr": 10.007,
+      "stoi": 0.9984,
+      "pesq": 3.0571916103363037
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 15,
+      "si_sdr": 23.331,
+      "stoi": 0.9977,
+      "pesq": 3.873854875564575
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 15,
+      "si_sdr": 18.273,
+      "stoi": 0.9986,
+      "pesq": 3.531195640563965
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 15,
+      "si_sdr": 26.869,
+      "stoi": 0.9976,
+      "pesq": 3.509070873260498
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 15,
+      "si_sdr": 18.576,
+      "stoi": 0.9971,
+      "pesq": 3.120143175125122
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 15,
+      "si_sdr": 24.348,
+      "stoi": 0.9983,
+      "pesq": 3.5136468410491943
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 15,
+      "si_sdr": 23.48,
+      "stoi": 0.9978,
+      "pesq": 3.192699909210205
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 15,
+      "si_sdr": 29.54,
+      "stoi": 0.997,
+      "pesq": 3.6172311305999756
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 16,
+      "si_sdr": 14.998,
+      "stoi": 0.9999,
+      "pesq": 4.253147602081299
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 16,
+      "si_sdr": 29.731,
+      "stoi": 0.9996,
+      "pesq": 4.254642963409424
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 16,
+      "si_sdr": 26.612,
+      "stoi": 0.9983,
+      "pesq": 4.255280494689941
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 16,
+      "si_sdr": 25.787,
+      "stoi": 0.9995,
+      "pesq": 4.361200332641602
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 16,
+      "si_sdr": 22.996,
+      "stoi": 0.9977,
+      "pesq": 3.912684202194214
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 16,
+      "si_sdr": 24.989,
+      "stoi": 0.9999,
+      "pesq": 4.362830638885498
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 16,
+      "si_sdr": 23.477,
+      "stoi": 0.9991,
+      "pesq": 4.247694492340088
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 16,
+      "si_sdr": 28.332,
+      "stoi": 0.9998,
+      "pesq": 4.358652591705322
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 17,
+      "si_sdr": 19.998,
+      "stoi": 0.9893,
+      "pesq": 4.410491943359375
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 17,
+      "si_sdr": 26.004,
+      "stoi": 0.9862,
+      "pesq": 4.402711868286133
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 17,
+      "si_sdr": 27.185,
+      "stoi": 0.9743,
+      "pesq": 4.121780872344971
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 17,
+      "si_sdr": 26.68,
+      "stoi": 0.9884,
+      "pesq": 4.351381778717041
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 17,
+      "si_sdr": 24.781,
+      "stoi": 0.9672,
+      "pesq": 4.392988204956055
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 17,
+      "si_sdr": 22.616,
+      "stoi": 0.9874,
+      "pesq": 4.306662559509277
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 17,
+      "si_sdr": 25.548,
+      "stoi": 0.987,
+      "pesq": 4.334257125854492
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 17,
+      "si_sdr": 20.004,
+      "stoi": 0.9892,
+      "pesq": 4.414070129394531
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 18,
+      "si_sdr": -5.055,
+      "stoi": 0.9848,
+      "pesq": 2.1962969303131104
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 18,
+      "si_sdr": 17.148,
+      "stoi": 0.9761,
+      "pesq": 3.106872797012329
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 18,
+      "si_sdr": 15.024,
+      "stoi": 0.9734,
+      "pesq": 2.5422186851501465
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 18,
+      "si_sdr": 16.625,
+      "stoi": 0.9843,
+      "pesq": 2.7639100551605225
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 18,
+      "si_sdr": 16.922,
+      "stoi": 0.9842,
+      "pesq": 2.7790822982788086
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 18,
+      "si_sdr": 18.734,
+      "stoi": 0.9854,
+      "pesq": 2.624211072921753
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 18,
+      "si_sdr": 15.845,
+      "stoi": 0.9852,
+      "pesq": 2.3808705806732178
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 18,
+      "si_sdr": 18.772,
+      "stoi": 0.9866,
+      "pesq": 3.057903528213501
+    },
+    {
+      "set": "eval48",
+      "model": "noisy",
+      "pair": 19,
+      "si_sdr": 0.001,
+      "stoi": 0.9973,
+      "pesq": 2.496363878250122
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 teacher",
+      "pair": 19,
+      "si_sdr": 23.917,
+      "stoi": 0.9965,
+      "pesq": 3.656826972961426
+    },
+    {
+      "set": "eval48",
+      "model": "E2 v2",
+      "pair": 19,
+      "si_sdr": 23.889,
+      "stoi": 0.9968,
+      "pesq": 3.418567180633545
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v2",
+      "pair": 19,
+      "si_sdr": 22.467,
+      "stoi": 0.9967,
+      "pesq": 2.979675531387329
+    },
+    {
+      "set": "eval48",
+      "model": "E7 v2",
+      "pair": 19,
+      "si_sdr": 20.884,
+      "stoi": 0.9949,
+      "pesq": 2.9502038955688477
+    },
+    {
+      "set": "eval48",
+      "model": "D v2",
+      "pair": 19,
+      "si_sdr": 24.746,
+      "stoi": 0.9972,
+      "pesq": 3.1450154781341553
+    },
+    {
+      "set": "eval48",
+      "model": "E6 v2",
+      "pair": 19,
+      "si_sdr": 19.079,
+      "stoi": 0.9969,
+      "pesq": 2.6086313724517822
+    },
+    {
+      "set": "eval48",
+      "model": "E4 v1-weights*",
+      "pair": 19,
+      "si_sdr": 23.393,
+      "stoi": 0.9968,
+      "pesq": 3.0278563499450684
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 0,
+      "si_sdr": -1.774,
+      "stoi": 0.9889,
+      "pesq": 1.327
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 1,
+      "si_sdr": 3.568,
+      "stoi": 0.9815,
+      "pesq": 1.581
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 2,
+      "si_sdr": 9.252,
+      "stoi": 0.9993,
+      "pesq": 2.376
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 3,
+      "si_sdr": 16.934,
+      "stoi": 0.986,
+      "pesq": 3.478
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 4,
+      "si_sdr": 16.81,
+      "stoi": 0.9989,
+      "pesq": 3.741
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 5,
+      "si_sdr": 22.384,
+      "stoi": 0.9997,
+      "pesq": 4.162
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 6,
+      "si_sdr": 0.442,
+      "stoi": 0.9517,
+      "pesq": 1.814
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 7,
+      "si_sdr": 4.017,
+      "stoi": 0.9819,
+      "pesq": 1.929
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 8,
+      "si_sdr": 10.69,
+      "stoi": 0.9897,
+      "pesq": 2.512
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 9,
+      "si_sdr": 12.502,
+      "stoi": 0.9958,
+      "pesq": 3.206
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 10,
+      "si_sdr": 16.605,
+      "stoi": 0.9996,
+      "pesq": 3.989
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 11,
+      "si_sdr": 21.063,
+      "stoi": 0.9999,
+      "pesq": 4.245
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 12,
+      "si_sdr": 0.279,
+      "stoi": 0.9349,
+      "pesq": 1.629
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 13,
+      "si_sdr": 3.064,
+      "stoi": 0.9801,
+      "pesq": 1.797
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 14,
+      "si_sdr": 7.717,
+      "stoi": 0.9984,
+      "pesq": 2.279
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 15,
+      "si_sdr": 11.857,
+      "stoi": 0.982,
+      "pesq": 2.492
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 16,
+      "si_sdr": 16.7,
+      "stoi": 0.998,
+      "pesq": 3.814
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 17,
+      "si_sdr": 25.153,
+      "stoi": 0.9984,
+      "pesq": 4.095
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 18,
+      "si_sdr": 0.423,
+      "stoi": 0.8866,
+      "pesq": 1.281
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 19,
+      "si_sdr": 3.283,
+      "stoi": 0.9372,
+      "pesq": 1.896
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 0,
+      "si_sdr": 8.753,
+      "stoi": 0.9987,
+      "pesq": 3.917
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 1,
+      "si_sdr": 9.397,
+      "stoi": 0.999,
+      "pesq": 4.39
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 2,
+      "si_sdr": 17.133,
+      "stoi": 0.9686,
+      "pesq": 3.623
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 3,
+      "si_sdr": 20.535,
+      "stoi": 0.9926,
+      "pesq": 4.394
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 4,
+      "si_sdr": 17.059,
+      "stoi": 0.9987,
+      "pesq": 4.488
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 5,
+      "si_sdr": 20.8,
+      "stoi": 0.9998,
+      "pesq": 4.594
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 6,
+      "si_sdr": 21.801,
+      "stoi": 0.9899,
+      "pesq": 3.594
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 7,
+      "si_sdr": 9.442,
+      "stoi": 0.974,
+      "pesq": 3.505
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 8,
+      "si_sdr": 13.602,
+      "stoi": 0.9996,
+      "pesq": 4.282
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 9,
+      "si_sdr": 21.719,
+      "stoi": 0.9969,
+      "pesq": 4.48
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 10,
+      "si_sdr": 19.274,
+      "stoi": 0.9998,
+      "pesq": 4.532
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 11,
+      "si_sdr": 22.944,
+      "stoi": 0.9999,
+      "pesq": 4.583
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 12,
+      "si_sdr": 22.824,
+      "stoi": 0.9926,
+      "pesq": 3.474
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 13,
+      "si_sdr": 12.104,
+      "stoi": 0.9965,
+      "pesq": 4.352
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 14,
+      "si_sdr": 13.121,
+      "stoi": 0.7838,
+      "pesq": 3.263
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 15,
+      "si_sdr": 19.216,
+      "stoi": 0.9993,
+      "pesq": 4.585
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 16,
+      "si_sdr": 30.593,
+      "stoi": 0.9996,
+      "pesq": 4.501
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 17,
+      "si_sdr": 24.772,
+      "stoi": 0.9999,
+      "pesq": 4.544
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 18,
+      "si_sdr": 19.629,
+      "stoi": 0.9846,
+      "pesq": 3.599
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 19,
+      "si_sdr": 19.498,
+      "stoi": 0.9923,
+      "pesq": 4.229
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 0,
+      "si_sdr": 13.379,
+      "stoi": 0.9868,
+      "pesq": 3.338
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 1,
+      "si_sdr": 6.435,
+      "stoi": 0.995,
+      "pesq": 3.846
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 2,
+      "si_sdr": 9.875,
+      "stoi": 0.9996,
+      "pesq": 4.42
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 3,
+      "si_sdr": 26.192,
+      "stoi": 0.9996,
+      "pesq": 4.01
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 4,
+      "si_sdr": 16.795,
+      "stoi": 0.9791,
+      "pesq": 4.529
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 5,
+      "si_sdr": 26.678,
+      "stoi": 0.9982,
+      "pesq": 4.398
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 6,
+      "si_sdr": 24.399,
+      "stoi": 0.9987,
+      "pesq": 3.857
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 7,
+      "si_sdr": 9.29,
+      "stoi": 0.9909,
+      "pesq": 3.409
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 8,
+      "si_sdr": 10.374,
+      "stoi": 0.9964,
+      "pesq": 3.981
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 9,
+      "si_sdr": 22.167,
+      "stoi": 0.999,
+      "pesq": 4.043
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 10,
+      "si_sdr": 17.661,
+      "stoi": 0.9999,
+      "pesq": 4.563
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 11,
+      "si_sdr": 24.107,
+      "stoi": 0.9999,
+      "pesq": 4.589
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 12,
+      "si_sdr": 18.523,
+      "stoi": 0.977,
+      "pesq": 3.502
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 13,
+      "si_sdr": 27.417,
+      "stoi": 0.999,
+      "pesq": 3.727
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 14,
+      "si_sdr": 20.633,
+      "stoi": 0.9982,
+      "pesq": 3.781
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 15,
+      "si_sdr": 27.099,
+      "stoi": 0.9986,
+      "pesq": 3.841
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 16,
+      "si_sdr": 22.802,
+      "stoi": 0.9998,
+      "pesq": 4.348
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 17,
+      "si_sdr": 22.294,
+      "stoi": 0.9894,
+      "pesq": 4.406
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 18,
+      "si_sdr": 18.937,
+      "stoi": 0.9903,
+      "pesq": 3.366
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 19,
+      "si_sdr": 25.648,
+      "stoi": 0.9981,
+      "pesq": 3.559
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 0,
+      "si_sdr": -1.774,
+      "stoi": 0.9889,
+      "pesq": 1.327
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 1,
+      "si_sdr": 3.568,
+      "stoi": 0.9815,
+      "pesq": 1.581
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 2,
+      "si_sdr": 9.252,
+      "stoi": 0.9993,
+      "pesq": 2.376
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 3,
+      "si_sdr": 16.934,
+      "stoi": 0.986,
+      "pesq": 3.478
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 4,
+      "si_sdr": 16.81,
+      "stoi": 0.9989,
+      "pesq": 3.741
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 5,
+      "si_sdr": 22.384,
+      "stoi": 0.9997,
+      "pesq": 4.162
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 6,
+      "si_sdr": 0.442,
+      "stoi": 0.9517,
+      "pesq": 1.814
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 7,
+      "si_sdr": 4.017,
+      "stoi": 0.9819,
+      "pesq": 1.929
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 8,
+      "si_sdr": 10.69,
+      "stoi": 0.9897,
+      "pesq": 2.512
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 9,
+      "si_sdr": 12.502,
+      "stoi": 0.9958,
+      "pesq": 3.206
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 10,
+      "si_sdr": 16.605,
+      "stoi": 0.9996,
+      "pesq": 3.989
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 11,
+      "si_sdr": 21.063,
+      "stoi": 0.9999,
+      "pesq": 4.245
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 12,
+      "si_sdr": 0.279,
+      "stoi": 0.9349,
+      "pesq": 1.629
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 13,
+      "si_sdr": 3.064,
+      "stoi": 0.9801,
+      "pesq": 1.797
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 14,
+      "si_sdr": 7.717,
+      "stoi": 0.9984,
+      "pesq": 2.279
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 15,
+      "si_sdr": 11.857,
+      "stoi": 0.982,
+      "pesq": 2.492
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 16,
+      "si_sdr": 16.7,
+      "stoi": 0.998,
+      "pesq": 3.814
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 17,
+      "si_sdr": 25.153,
+      "stoi": 0.9984,
+      "pesq": 4.095
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 18,
+      "si_sdr": 0.423,
+      "stoi": 0.8866,
+      "pesq": 1.281
+    },
+    {
+      "set": "eval_pairs",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 19,
+      "si_sdr": 3.283,
+      "stoi": 0.9372,
+      "pesq": 1.896
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 0,
+      "si_sdr": 8.753,
+      "stoi": 0.9987,
+      "pesq": 3.917
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 1,
+      "si_sdr": 9.397,
+      "stoi": 0.999,
+      "pesq": 4.39
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 2,
+      "si_sdr": 17.133,
+      "stoi": 0.9686,
+      "pesq": 3.623
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 3,
+      "si_sdr": 20.535,
+      "stoi": 0.9926,
+      "pesq": 4.394
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 4,
+      "si_sdr": 17.059,
+      "stoi": 0.9987,
+      "pesq": 4.488
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 5,
+      "si_sdr": 20.8,
+      "stoi": 0.9998,
+      "pesq": 4.594
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 6,
+      "si_sdr": 21.801,
+      "stoi": 0.9899,
+      "pesq": 3.594
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 7,
+      "si_sdr": 9.442,
+      "stoi": 0.974,
+      "pesq": 3.505
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 8,
+      "si_sdr": 13.602,
+      "stoi": 0.9996,
+      "pesq": 4.282
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 9,
+      "si_sdr": 21.719,
+      "stoi": 0.9969,
+      "pesq": 4.48
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 10,
+      "si_sdr": 19.274,
+      "stoi": 0.9998,
+      "pesq": 4.532
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 11,
+      "si_sdr": 22.944,
+      "stoi": 0.9999,
+      "pesq": 4.583
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 12,
+      "si_sdr": 22.824,
+      "stoi": 0.9926,
+      "pesq": 3.474
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 13,
+      "si_sdr": 12.104,
+      "stoi": 0.9965,
+      "pesq": 4.352
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 14,
+      "si_sdr": 13.121,
+      "stoi": 0.7838,
+      "pesq": 3.263
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 15,
+      "si_sdr": 19.216,
+      "stoi": 0.9993,
+      "pesq": 4.585
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 16,
+      "si_sdr": 30.593,
+      "stoi": 0.9996,
+      "pesq": 4.501
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 17,
+      "si_sdr": 24.772,
+      "stoi": 0.9999,
+      "pesq": 4.544
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 18,
+      "si_sdr": 19.629,
+      "stoi": 0.9846,
+      "pesq": 3.599
+    },
+    {
+      "set": "eval_eng",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 19,
+      "si_sdr": 19.498,
+      "stoi": 0.9923,
+      "pesq": 4.229
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 0,
+      "si_sdr": 13.379,
+      "stoi": 0.9868,
+      "pesq": 3.338
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 1,
+      "si_sdr": 6.435,
+      "stoi": 0.995,
+      "pesq": 3.846
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 2,
+      "si_sdr": 9.875,
+      "stoi": 0.9996,
+      "pesq": 4.42
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 3,
+      "si_sdr": 26.192,
+      "stoi": 0.9996,
+      "pesq": 4.01
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 4,
+      "si_sdr": 16.795,
+      "stoi": 0.9791,
+      "pesq": 4.529
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 5,
+      "si_sdr": 26.678,
+      "stoi": 0.9982,
+      "pesq": 4.398
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 6,
+      "si_sdr": 24.399,
+      "stoi": 0.9987,
+      "pesq": 3.857
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 7,
+      "si_sdr": 9.29,
+      "stoi": 0.9909,
+      "pesq": 3.409
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 8,
+      "si_sdr": 10.374,
+      "stoi": 0.9964,
+      "pesq": 3.981
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 9,
+      "si_sdr": 22.167,
+      "stoi": 0.999,
+      "pesq": 4.043
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 10,
+      "si_sdr": 17.661,
+      "stoi": 0.9999,
+      "pesq": 4.563
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 11,
+      "si_sdr": 24.107,
+      "stoi": 0.9999,
+      "pesq": 4.589
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 12,
+      "si_sdr": 18.523,
+      "stoi": 0.977,
+      "pesq": 3.502
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 13,
+      "si_sdr": 27.417,
+      "stoi": 0.999,
+      "pesq": 3.727
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 14,
+      "si_sdr": 20.633,
+      "stoi": 0.9982,
+      "pesq": 3.781
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 15,
+      "si_sdr": 27.099,
+      "stoi": 0.9986,
+      "pesq": 3.841
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 16,
+      "si_sdr": 22.802,
+      "stoi": 0.9998,
+      "pesq": 4.348
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 17,
+      "si_sdr": 22.294,
+      "stoi": 0.9894,
+      "pesq": 4.406
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 18,
+      "si_sdr": 18.937,
+      "stoi": 0.9903,
+      "pesq": 3.366
+    },
+    {
+      "set": "eval48",
+      "model": "DFN3 ft_vivos_v2",
+      "pair": 19,
+      "si_sdr": 25.648,
+      "stoi": 0.9981,
+      "pesq": 3.559
+    }
+  ]
+}

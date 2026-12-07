@@ -1,0 +1,10 @@
+{
+  "run": "dtln_teacher_default",
+  "student": "dtln",
+  "targets": "teacher",
+  "loss": "default",
+  "params_K": 1016.2,
+  "epochs_done": 30,
+  "best_eval_si_sdr": 18.717,
+  "hours_trained": 0.18
+}

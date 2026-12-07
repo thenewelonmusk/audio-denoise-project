@@ -1,0 +1,13 @@
+trial,system_key,system_label,blind_name,score
+1,e4v2,"Proposed, 1.0M",System A,4
+1,dfn3_teacher,"DFN3 (teacher)",System B,5
+1,dv2,"Proposed, 0.2M (fullband)",System C,3
+1,noisy,"Noisy input",System D,1
+2,dv2,"Proposed, 0.2M (fullband)",System A,5
+2,e4v2,"Proposed, 1.0M",System B,5
+2,noisy,"Noisy input",System C,1
+2,dfn3_teacher,"DFN3 (teacher)",System D,4
+3,dfn3_teacher,"DFN3 (teacher)",System A,4
+3,dv2,"Proposed, 0.2M (fullband)",System B,4
+3,e4v2,"Proposed, 1.0M",System C,4
+3,noisy,"Noisy input",System D,1

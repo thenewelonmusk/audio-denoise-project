@@ -1,0 +1,20 @@
+[
+  {
+    "trial": 1,
+    "pair": 0,
+    "snr": -5,
+    "dir": "trial1"
+  },
+  {
+    "trial": 2,
+    "pair": 2,
+    "snr": 5,
+    "dir": "trial2"
+  },
+  {
+    "trial": 3,
+    "pair": 4,
+    "snr": 15,
+    "dir": "trial3"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "run": "gtcrn48_teacher_default",
+  "student": "gtcrn48",
+  "targets": "teacher",
+  "loss": "default",
+  "params_K": 196.8,
+  "epochs_done": 21,
+  "best_eval_si_sdr": 20.985,
+  "hours_trained": 2.29
+}

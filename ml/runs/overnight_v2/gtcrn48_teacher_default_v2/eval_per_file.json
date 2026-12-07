@@ -1,0 +1,122 @@
+[
+  {
+    "i": 0,
+    "si_sdr_noisy": -4.935,
+    "si_sdr_enh": 16.863,
+    "rms_ratio": 0.5109
+  },
+  {
+    "i": 1,
+    "si_sdr_noisy": -0.138,
+    "si_sdr_enh": 12.582,
+    "rms_ratio": 0.4989
+  },
+  {
+    "i": 2,
+    "si_sdr_noisy": 5.092,
+    "si_sdr_enh": 12.002,
+    "rms_ratio": 0.4921
+  },
+  {
+    "i": 3,
+    "si_sdr_noisy": 10.0,
+    "si_sdr_enh": 28.202,
+    "rms_ratio": 0.518
+  },
+  {
+    "i": 4,
+    "si_sdr_noisy": 14.993,
+    "si_sdr_enh": 14.698,
+    "rms_ratio": 0.5054
+  },
+  {
+    "i": 5,
+    "si_sdr_noisy": 20.002,
+    "si_sdr_enh": 21.064,
+    "rms_ratio": 0.5168
+  },
+  {
+    "i": 6,
+    "si_sdr_noisy": -5.005,
+    "si_sdr_enh": 24.338,
+    "rms_ratio": 0.5127
+  },
+  {
+    "i": 7,
+    "si_sdr_noisy": 0.036,
+    "si_sdr_enh": 19.672,
+    "rms_ratio": 0.5121
+  },
+  {
+    "i": 8,
+    "si_sdr_noisy": 5.02,
+    "si_sdr_enh": 17.73,
+    "rms_ratio": 0.5056
+  },
+  {
+    "i": 9,
+    "si_sdr_noisy": 10.001,
+    "si_sdr_enh": 25.861,
+    "rms_ratio": 0.5137
+  },
+  {
+    "i": 10,
+    "si_sdr_noisy": 15.0,
+    "si_sdr_enh": 21.426,
+    "rms_ratio": 0.5171
+  },
+  {
+    "i": 11,
+    "si_sdr_noisy": 20.003,
+    "si_sdr_enh": 18.807,
+    "rms_ratio": 0.5058
+  },
+  {
+    "i": 12,
+    "si_sdr_noisy": -4.824,
+    "si_sdr_enh": 15.904,
+    "rms_ratio": 0.5065
+  },
+  {
+    "i": 13,
+    "si_sdr_noisy": 0.001,
+    "si_sdr_enh": 28.519,
+    "rms_ratio": 0.5145
+  },
+  {
+    "i": 14,
+    "si_sdr_noisy": 4.99,
+    "si_sdr_enh": 26.621,
+    "rms_ratio": 0.5147
+  },
+  {
+    "i": 15,
+    "si_sdr_noisy": 10.007,
+    "si_sdr_enh": 24.348,
+    "rms_ratio": 0.5155
+  },
+  {
+    "i": 16,
+    "si_sdr_noisy": 14.998,
+    "si_sdr_enh": 24.989,
+    "rms_ratio": 0.5153
+  },
+  {
+    "i": 17,
+    "si_sdr_noisy": 19.998,
+    "si_sdr_enh": 22.616,
+    "rms_ratio": 0.5159
+  },
+  {
+    "i": 18,
+    "si_sdr_noisy": -5.055,
+    "si_sdr_enh": 18.734,
+    "rms_ratio": 0.5134
+  },
+  {
+    "i": 19,
+    "si_sdr_noisy": 0.001,
+    "si_sdr_enh": 24.746,
+    "rms_ratio": 0.5149
+  }
+]

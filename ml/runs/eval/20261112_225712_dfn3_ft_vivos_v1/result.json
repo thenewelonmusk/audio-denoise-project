@@ -1,0 +1,26 @@
+{
+  "run_name": "dfn3_ft_vivos_v1",
+  "module": "adapters.dfnet",
+  "args": {
+    "model": "models/dfn3_ft_vivos_v1"
+  },
+  "dataset_hash": "7566155e0c0161ff",
+  "manifest_version": "v1",
+  "metric_version": "v0.1",
+  "metrics": {
+    "si_sdr": 17.0006,
+    "stoi": 0.9192,
+    "pesq_torch_loss": 1.599,
+    "rtf_mean": 0.0224
+  },
+  "rtf": {
+    "file_mode_mean": 0.0224
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "threads": "12",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "date": "2026-11-12T15:57:52+00:00"
+}

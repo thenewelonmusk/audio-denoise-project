@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Listening test — eval48</title>
+<style>body{font-family:system-ui;max-width:860px;margin:24px auto;padding:0 16px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:6px 8px;font-size:13px}
+audio{width:220px;height:28px}td.rate{text-align:center}.mel{width:100%;margin:12px 0}
+button{margin:8px 0;padding:8px 14px}h2{margin:28px 0 6px}</style></head><body>
+<h1>Listening test — speech enhancement (eval48)</h1>
+<p>Rate each system <b>1–5</b> (5 = noise fully removed & speech natural, 1 = unusable). Random order per pair; clean reference included at the end. Click <i>Export CSV</i> when done.</p>
+<button onclick='exportCSV()'>Export CSV</button> <span id='progress'></span>
+<table id='tbl'><tr><th>pair</th><th>system (blind)</th><th>audio</th><th>score 1–5</th></tr>
+<h2>pair09_snr-5dB</h2>
+<tr><td>pair09_snr-5dB</td><td>System A</td><td><audio controls preload='none' src='pair09/dtln_distilled_v1.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair09_snr-5dB</td><td>System B</td><td><audio controls preload='none' src='pair09/noisy.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair09_snr-5dB</td><td>System C</td><td><audio controls preload='none' src='pair09/gtcrn48_distilled_v1.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair09_snr-5dB</td><td>System D</td><td><audio controls preload='none' src='pair09/dfn3_teacher.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair09_snr-5dB</td><td>System E</td><td><audio controls preload='none' src='pair09/dtln_v1.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair09_snr-5dB</td><td><b>Clean reference</b></td><td><audio controls preload='none' src='pair09/clean.wav'></audio></td><td></td></tr>
+<img class='mel' src='pair09_snr-5dB_mel.png'>
+<h2>pair18_snr+0dB</h2>
+<tr><td>pair18_snr+0dB</td><td>System A</td><td><audio controls preload='none' src='pair18/dtln_v1.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair18_snr+0dB</td><td>System B</td><td><audio controls preload='none' src='pair18/gtcrn48_distilled_v1.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair18_snr+0dB</td><td>System C</td><td><audio controls preload='none' src='pair18/dfn3_teacher.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair18_snr+0dB</td><td>System D</td><td><audio controls preload='none' src='pair18/dtln_distilled_v1.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair18_snr+0dB</td><td>System E</td><td><audio controls preload='none' src='pair18/noisy.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair18_snr+0dB</td><td><b>Clean reference</b></td><td><audio controls preload='none' src='pair18/clean.wav'></audio></td><td></td></tr>
+<img class='mel' src='pair18_snr+0dB_mel.png'>
+<h2>pair07_snr+5dB</h2>
+<tr><td>pair07_snr+5dB</td><td>System A</td><td><audio controls preload='none' src='pair07/gtcrn48_distilled_v1.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair07_snr+5dB</td><td>System B</td><td><audio controls preload='none' src='pair07/dtln_v1.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair07_snr+5dB</td><td>System C</td><td><audio controls preload='none' src='pair07/noisy.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair07_snr+5dB</td><td>System D</td><td><audio controls preload='none' src='pair07/dfn3_teacher.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair07_snr+5dB</td><td>System E</td><td><audio controls preload='none' src='pair07/dtln_distilled_v1.wav'></audio></td><td class='rate'><input type='number' min='1' max='5' style='width:44px'></td></tr>
+<tr><td>pair07_snr+5dB</td><td><b>Clean reference</b></td><td><audio controls preload='none' src='pair07/clean.wav'></audio></td><td></td></tr>
+<img class='mel' src='pair07_snr+5dB_mel.png'>
+</table>
+<script>
+const rows = [["pair09_snr-5dB", "dtln_distilled_v1", "DTLN-distilled (E7)", "System A"], ["pair09_snr-5dB", "noisy", "Noisy input", "System B"], ["pair09_snr-5dB", "gtcrn48_distilled_v1", "GTCRN48-distilled (D)", "System C"], ["pair09_snr-5dB", "dfn3_teacher", "DFN3 teacher", "System D"], ["pair09_snr-5dB", "dtln_v1", "DTLN-scratch (E4)", "System E"], ["pair18_snr+0dB", "dtln_v1", "DTLN-scratch (E4)", "System A"], ["pair18_snr+0dB", "gtcrn48_distilled_v1", "GTCRN48-distilled (D)", "System B"], ["pair18_snr+0dB", "dfn3_teacher", "DFN3 teacher", "System C"], ["pair18_snr+0dB", "dtln_distilled_v1", "DTLN-distilled (E7)", "System D"], ["pair18_snr+0dB", "noisy", "Noisy input", "System E"], ["pair07_snr+5dB", "gtcrn48_distilled_v1", "GTCRN48-distilled (D)", "System A"], ["pair07_snr+5dB", "dtln_v1", "DTLN-scratch (E4)", "System B"], ["pair07_snr+5dB", "noisy", "Noisy input", "System C"], ["pair07_snr+5dB", "dfn3_teacher", "DFN3 teacher", "System D"], ["pair07_snr+5dB", "dtln_distilled_v1", "DTLN-distilled (E7)", "System E"]];
+function exportCSV(){
+  const inputs = document.querySelectorAll('#tbl input');
+  let csv = 'pair,system_key,system_label,blind_name,score\n';
+  let filled = 0;
+  rows.forEach((r, i) => {
+    const v = inputs[i].value;
+    if (v) filled++;
+    csv += [r[0], r[1], '"' + r[2] + '"', r[3], v].join(',') + '\n';
+  });
+  document.getElementById('progress').textContent = filled + '/' + rows.length + ' rated';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
+  a.download = 'listening_scores.csv'; a.click();
+}
+</script></body></html>

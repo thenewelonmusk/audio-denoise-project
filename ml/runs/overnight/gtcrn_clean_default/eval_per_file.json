@@ -1,0 +1,102 @@
+[
+  {
+    "i": 0,
+    "si_sdr_noisy": 19.985,
+    "si_sdr_enh": 19.987
+  },
+  {
+    "i": 1,
+    "si_sdr_noisy": 4.999,
+    "si_sdr_enh": 5.006
+  },
+  {
+    "i": 2,
+    "si_sdr_noisy": -0.022,
+    "si_sdr_enh": -0.015
+  },
+  {
+    "i": 3,
+    "si_sdr_noisy": 0.014,
+    "si_sdr_enh": 0.021
+  },
+  {
+    "i": 4,
+    "si_sdr_noisy": 20.0,
+    "si_sdr_enh": 20.005
+  },
+  {
+    "i": 5,
+    "si_sdr_noisy": -0.103,
+    "si_sdr_enh": -0.097
+  },
+  {
+    "i": 6,
+    "si_sdr_noisy": 20.025,
+    "si_sdr_enh": 20.031
+  },
+  {
+    "i": 7,
+    "si_sdr_noisy": 40.013,
+    "si_sdr_enh": 40.015
+  },
+  {
+    "i": 8,
+    "si_sdr_noisy": 20.015,
+    "si_sdr_enh": 20.021
+  },
+  {
+    "i": 9,
+    "si_sdr_noisy": 5.07,
+    "si_sdr_enh": 5.074
+  },
+  {
+    "i": 10,
+    "si_sdr_noisy": 10.023,
+    "si_sdr_enh": 10.029
+  },
+  {
+    "i": 11,
+    "si_sdr_noisy": 10.002,
+    "si_sdr_enh": 10.007
+  },
+  {
+    "i": 12,
+    "si_sdr_noisy": -5.028,
+    "si_sdr_enh": -5.023
+  },
+  {
+    "i": 13,
+    "si_sdr_noisy": 0.048,
+    "si_sdr_enh": 0.053
+  },
+  {
+    "i": 14,
+    "si_sdr_noisy": 20.019,
+    "si_sdr_enh": 20.024
+  },
+  {
+    "i": 15,
+    "si_sdr_noisy": 5.022,
+    "si_sdr_enh": 5.029
+  },
+  {
+    "i": 16,
+    "si_sdr_noisy": -4.967,
+    "si_sdr_enh": -4.962
+  },
+  {
+    "i": 17,
+    "si_sdr_noisy": 20.017,
+    "si_sdr_enh": 20.021
+  },
+  {
+    "i": 18,
+    "si_sdr_noisy": 5.008,
+    "si_sdr_enh": 5.014
+  },
+  {
+    "i": 19,
+    "si_sdr_noisy": 40.012,
+    "si_sdr_enh": 40.017
+  }
+]

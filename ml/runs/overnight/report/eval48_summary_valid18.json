@@ -1,0 +1,37 @@
+{
+  "noisy": {
+    "si_sdr": 18.32,
+    "stoi": 0.9767,
+    "pesq": 3.137
+  },
+  "dfn3_teacher": {
+    "si_sdr": 19.74,
+    "stoi": 0.9731,
+    "pesq": 3.368
+  },
+  "dtln_v1": {
+    "si_sdr": 21.6,
+    "stoi": 0.9708,
+    "pesq": 3.373
+  },
+  "gtcrn48_distilled_v1": {
+    "si_sdr": 23.32,
+    "stoi": 0.9715,
+    "pesq": 3.286
+  },
+  "gtcrn_distilled_w24_v1": {
+    "si_sdr": 19.94,
+    "stoi": 0.9717,
+    "pesq": 3.256
+  },
+  "gtcrn_distilled_v1": {
+    "si_sdr": 19.46,
+    "stoi": 0.9696,
+    "pesq": 3.282
+  },
+  "dtln_distilled_v1": {
+    "si_sdr": 18.83,
+    "stoi": 0.9718,
+    "pesq": 3.531
+  }
+}

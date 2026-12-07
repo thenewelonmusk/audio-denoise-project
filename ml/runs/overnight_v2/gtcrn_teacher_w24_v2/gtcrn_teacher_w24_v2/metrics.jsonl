@@ -1,0 +1,16 @@
+{"epoch": 0, "train_loss": -4.3463, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 18.953, "eval_rms_ratio": 0.365, "epoch_min": 4.73}
+{"epoch": 1, "train_loss": -4.9072, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 17.332, "eval_rms_ratio": 0.483, "epoch_min": 4.65}
+{"epoch": 2, "train_loss": -5.8114, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 16.428, "eval_rms_ratio": 0.455, "epoch_min": 4.65}
+{"epoch": 3, "train_loss": -6.6291, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 16.417, "eval_rms_ratio": 0.492, "epoch_min": 4.65}
+{"epoch": 4, "train_loss": -7.7592, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 13.558, "eval_rms_ratio": 0.559, "epoch_min": 4.65}
+{"epoch": 5, "train_loss": -8.3587, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 13.582, "eval_rms_ratio": 0.611, "epoch_min": 4.65}
+{"epoch": 6, "train_loss": -8.9649, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 16.784, "eval_rms_ratio": 0.604, "epoch_min": 4.65}
+{"epoch": 7, "train_loss": -9.4087, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 15.862, "eval_rms_ratio": 0.641, "epoch_min": 4.65}
+{"epoch": 8, "train_loss": -9.985, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 16.912, "eval_rms_ratio": 0.679, "epoch_min": 4.66}
+{"epoch": 9, "train_loss": -10.2272, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 19.424, "eval_rms_ratio": 0.7, "epoch_min": 4.66}
+{"epoch": 10, "train_loss": -10.5919, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 16.454, "eval_rms_ratio": 0.73, "epoch_min": 4.66}
+{"epoch": 11, "train_loss": -10.9171, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 19.961, "eval_rms_ratio": 0.754, "epoch_min": 4.66}
+{"epoch": 12, "train_loss": -11.1103, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 19.678, "eval_rms_ratio": 0.771, "epoch_min": 4.66}
+{"epoch": 13, "train_loss": -11.2954, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 18.409, "eval_rms_ratio": 0.794, "epoch_min": 4.66}
+{"epoch": 14, "train_loss": -11.5333, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 16.545, "eval_rms_ratio": 0.83, "epoch_min": 4.66}
+{"epoch": 15, "train_loss": -11.6677, "eval_si_sdr_noisy": 6.485, "eval_si_sdr_enh": 20.466, "eval_rms_ratio": 0.831, "epoch_min": 4.66}

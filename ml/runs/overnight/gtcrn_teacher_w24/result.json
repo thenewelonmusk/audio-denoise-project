@@ -1,0 +1,10 @@
+{
+  "run": "gtcrn_teacher_w24",
+  "student": "gtcrn",
+  "targets": "teacher",
+  "loss": "default",
+  "params_K": 697.8,
+  "epochs_done": 73,
+  "best_eval_si_sdr": 19.752,
+  "hours_trained": 4.56
+}

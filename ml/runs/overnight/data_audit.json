@@ -1,0 +1,49 @@
+{
+  "vivos_train": 11660,
+  "vivos_test": 760,
+  "vieneu": 9668,
+  "demand_train_clips": 400,
+  "demand_eval_clips": 150,
+  "valid_counts": {
+    "vivos_train": 11660,
+    "vieneu": 0,
+    "demand_train": 400,
+    "demand_eval": 150,
+    "esc50": 2000
+  },
+  "dropped_counts": {
+    "vieneu": 9668
+  },
+  "dropped_examples": {
+    "vieneu": [
+      "vieneu_00059.wav",
+      "vieneu_03066.wav",
+      "1vieneu_00240.wav",
+      "vieneu_00848.wav",
+      "1vieneu_00193.wav"
+    ]
+  },
+  "demand_train_hours": 1.33,
+  "demand_eval_hours": 0.5,
+  "rir_dir": null,
+  "spot_checks": [
+    {
+      "file": "VIVOSSPK27_010.wav",
+      "sr": 48000,
+      "dur_s": 12.09,
+      "silence_frac": 0.054
+    },
+    {
+      "file": "VIVOSSPK27_045.wav",
+      "sr": 48000,
+      "dur_s": 9.19,
+      "silence_frac": 0.047
+    },
+    {
+      "file": "VIVOSSPK27_231.wav",
+      "sr": 48000,
+      "dur_s": 10.22,
+      "silence_frac": 0.034
+    }
+  ]
+}

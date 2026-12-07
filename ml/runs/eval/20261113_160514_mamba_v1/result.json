@@ -1,0 +1,26 @@
+{
+  "run_name": "mamba_v1",
+  "module": "adapters.generic",
+  "args": {
+    "model_dir": "models/mamba_v1"
+  },
+  "dataset_hash": "7566155e0c0161ff",
+  "manifest_version": "v1",
+  "metric_version": "v0.1",
+  "metrics": {
+    "si_sdr": -10.072,
+    "stoi": 0.5625,
+    "pesq_torch_loss": 4.504,
+    "rtf_mean": 0.0091
+  },
+  "rtf": {
+    "file_mode_mean": 0.0091
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "threads": "12",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "date": "2026-11-13T09:05:55+00:00"
+}

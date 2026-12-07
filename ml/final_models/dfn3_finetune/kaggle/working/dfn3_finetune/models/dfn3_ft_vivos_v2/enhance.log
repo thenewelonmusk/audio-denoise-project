@@ -1,0 +1,16 @@
+2026-12-07 04:26:09 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-07 04:26:09 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-07 04:26:09 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-07 04:26:09 | INFO     | DF | Loading model settings of dfn3_ft_vivos_v2
+2026-12-07 04:26:09 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-07 04:26:11 | INFO     | DF | Found checkpoint C:\myspace\study\ai\audio-denoise-project\ml\final_models\dfn3_finetune\kaggle\working\dfn3_finetune\models\dfn3_ft_vivos_v2\checkpoints\model_8.ckpt.best with epoch 8
+2026-12-07 04:26:11 | INFO     | DF | Running on device cuda:0
+2026-12-07 04:26:11 | INFO     | DF | Model loaded
+2026-12-07 04:28:32 | INFO     | DF | Running on torch 2.8.0+cu126
+2026-12-07 04:28:32 | INFO     | DF | Running on host DESKTOP-TFNQ38J
+2026-12-07 04:28:32 | INFO     | DF | Git commit: 4a98e82, branch: app_dfn_dev
+2026-12-07 04:28:32 | INFO     | DF | Loading model settings of dfn3_ft_vivos_v2
+2026-12-07 04:28:32 | INFO     | DF | Initializing model `deepfilternet3`
+2026-12-07 04:28:34 | INFO     | DF | Found checkpoint C:\myspace\study\ai\audio-denoise-project\ml\final_models\dfn3_finetune\kaggle\working\dfn3_finetune\models\dfn3_ft_vivos_v2\checkpoints\model_8.ckpt.best with epoch 8
+2026-12-07 04:28:34 | INFO     | DF | Running on device cuda:0
+2026-12-07 04:28:34 | INFO     | DF | Model loaded

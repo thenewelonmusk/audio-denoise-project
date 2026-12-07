@@ -1,0 +1,26 @@
+{
+  "run_name": "dfn3",
+  "module": "adapters.dfnet",
+  "args": {
+    "model": "DeepFilterNet3"
+  },
+  "dataset_hash": "6be6be9c8878a733",
+  "manifest_version": "v1",
+  "metric_version": "v0.1",
+  "metrics": {
+    "si_sdr": 0.7785,
+    "stoi": 0.7098,
+    "pesq_torch_loss": 5.5682,
+    "rtf_mean": 0.1212
+  },
+  "rtf": {
+    "file_mode_mean": 0.1212
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+    "threads": "12",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "date": "2026-11-09T14:37:29+00:00"
+}

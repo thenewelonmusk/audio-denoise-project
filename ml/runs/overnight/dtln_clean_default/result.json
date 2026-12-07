@@ -1,0 +1,10 @@
+{
+  "run": "dtln_clean_default",
+  "student": "dtln",
+  "targets": "clean",
+  "loss": "default",
+  "params_K": 1016.2,
+  "epochs_done": 185,
+  "best_eval_si_sdr": 20.097,
+  "hours_trained": 5.02
+}

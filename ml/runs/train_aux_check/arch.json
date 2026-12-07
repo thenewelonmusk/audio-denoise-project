@@ -1,0 +1,5 @@
+{
+  "arch": "stft_mask_net",
+  "native_sr": 48000,
+  "config": {}
+}
