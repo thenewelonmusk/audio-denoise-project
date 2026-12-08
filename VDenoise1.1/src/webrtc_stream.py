@@ -898,7 +898,12 @@ def launch_app_with_webrtc(
     import os
 
     if not is_webrtc_available():
-        logger.warning("WebRTC dependencies missing (%s); falling back to Gradio launch.", _WEBRTC_IMPORT_ERROR)
+        msg = (
+            f"[WARNING] WebRTC bi tat vi thieu thu vien ({_WEBRTC_IMPORT_ERROR}). "
+            "Hay chay lai run.bat hoac: pip install -r requirements.txt (can aiortc, fastapi, uvicorn, gradio>=6.0)."
+        )
+        print(msg)
+        logger.warning(msg)
         demo.launch(theme=theme, css=css)
         return
 
@@ -1135,6 +1140,9 @@ def get_webrtc_mic_js_on_load() -> str:
                 }),
             });
             if (!resp.ok) {
+                if (resp.status === 404) {
+                    throw new Error('Backend WebRTC chua kich hoat (thieu aiortc/fastapi/uvicorn). Hay chay lai run.bat hoac pip install -r requirements.txt.');
+                }
                 throw new Error('HTTP ' + resp.status + ' khi kết nối /api/webrtc/offer');
             }
             const ans = await resp.json();
