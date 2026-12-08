@@ -1,5 +1,8 @@
 timestamp,input_file,engine_name,audio_duration_seconds,num_chunks,elapsed_seconds,rtf,peak_ram_mb,ram_delta_mb,within_rtf_target,within_ram_target
-2026-11-16T22:14:12,sample_vn_15s.wav,dfn3_ft_vivos_v1,15.0,1,1.85,0.123,1128.59,488.88,True,True
-2026-11-16T22:14:14,sample_stereo_44k.mp3,dfn3_ft_vivos_v1,15.0,1,1.799,0.12,1203.67,141.82,True,True
-2026-11-16T22:14:16,sample_phone_record.m4a,dfn3_ft_vivos_v1,15.0,1,1.562,0.104,1242.5,118.48,True,False
-2026-11-16T22:14:28,sample_long_150s.wav,dfn3_ft_vivos_v1,150.0,3,12.181,0.081,2713.45,1529.73,True,False
+2026-12-08T00:06:26,speech_plus_noise_48k_mono.wav,dfn3_ft_vivos_v1,15.0,1,5.612,0.374,575.43,455.64,False,True
+2026-12-08T00:06:27,speech_plus_noise_48k_mono.wav,dtln_v2,15.0,1,1.066,0.071,612.33,93.14,True,True
+2026-12-08T00:06:28,speech_plus_noise_48k_mono.wav,gtcrn_distilled_v2,15.0,1,1.339,0.089,747.59,267.02,True,True
+2026-12-08T00:06:31,speech_plus_noise_48k_mono.wav,gtcrn48_v2,15.0,1,2.369,0.158,1523.88,863.7,True,False
+2026-12-08T00:06:32,speech_plus_noise_48k_mono.wav,dfnet2,15.0,1,1.881,0.125,1567.57,104.05,True,False
+2026-12-08T00:06:33,speech_plus_noise_48k_mono.wav,mock,15.0,1,0.939,0.063,902.21,115.64,True,True
+2026-12-08T00:32:36,sample_long_150s.wav,dfn3_ft_vivos_v1,150.0,3,17.167,0.114,3537.68,1396.93,True,False
