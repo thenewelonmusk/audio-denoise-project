@@ -262,7 +262,7 @@ def format_telemetry_html(
         <div class="audio-meter-bar"><div class="audio-meter-fill" style="width: {meter_pct}%;"></div></div>
     </div>
     <div class="telemetry-card">
-        <span class="telemetry-label">Tần số Lấy mẫu & Động cơ</span>
+        <span class="telemetry-label">Tần số Lấy mẫu & Mô hình</span>
         <span class="telemetry-value">{sample_rate // 1000}<span class="telemetry-unit">kHz / {engine_name.upper()}</span></span>
     </div>
 </div>
@@ -287,7 +287,7 @@ def get_initial_telemetry_html() -> str:
         <div class="audio-meter-bar"><div class="audio-meter-fill" style="width: 0%;"></div></div>
     </div>
     <div class="telemetry-card">
-        <span class="telemetry-label">Tần số Lấy mẫu & Động cơ</span>
+        <span class="telemetry-label">Tần số Lấy mẫu & Mô hình</span>
         <span class="telemetry-value">48<span class="telemetry-unit">kHz / CHỜ TỆP</span></span>
     </div>
 </div>
@@ -482,7 +482,7 @@ def format_stream_telemetry_html(
         <div class="audio-meter-bar"><div class="audio-meter-fill" style="width: {rtf_meter_pct}%;"></div></div>
         """
         card4_html = f"""
-        <span class="telemetry-label">Phiên thu &amp; Động cơ</span>
+        <span class="telemetry-label">Phiên thu &amp; Mô hình</span>
         <span class="telemetry-value">{session_clock}</span>
         <span class="telemetry-sub">{chunk_count} khối · {engine_label}</span>
         """
@@ -504,7 +504,7 @@ def format_stream_telemetry_html(
         <div class="audio-meter-bar"><div class="audio-meter-fill" style="width: 0%;"></div></div>
         """
         card4_html = f"""
-        <span class="telemetry-label">Phiên thu &amp; Động cơ</span>
+        <span class="telemetry-label">Phiên thu &amp; Mô hình</span>
         <span class="telemetry-value">00:00.0s</span>
         <span class="telemetry-sub">{engine_label}</span>
         """
@@ -923,9 +923,9 @@ def on_engine_change(engine_name: str) -> Tuple[str, Any, str]:
         engine_name=canonical,
         status_text="STANDBY",
         status_class="status-good",
-        banner_text=f"● Động cơ hoạt động: <strong>{canonical.upper()}</strong> (Sẵn sàng nhận tín hiệu từ Microphone)",
+        banner_text=f"● Mô hình hoạt động: <strong>{canonical.upper()}</strong> (Sẵn sàng nhận tín hiệu từ Microphone)",
     )
-    gr.Info(f"Đã chuyển động cơ khử nhiễu sang: {canonical.upper()}")
+    gr.Info(f"Đã chuyển mô hình khử nhiễu sang: {canonical.upper()}")
     return info_html, new_state, stream_telemetry_html
 
 
@@ -1065,7 +1065,7 @@ def process_audio(
         try:
             engine = EngineRegistry.get_engine(resolved_engine)
         except Exception as err:
-            raise gr.Error(f"Lỗi khởi tạo động cơ khử nhiễu AI ({resolved_engine or 'mặc định'}): {err}") from err
+            raise gr.Error(f"Lỗi khởi mô hình khử nhiễu AI ({resolved_engine or 'mặc định'}): {err}") from err
 
         if getattr(engine, "supports_atten_lim_db", False):
             engine.set_atten_lim_db(_normalize_atten_lim_slider(atten_lim_db))
@@ -1133,7 +1133,7 @@ def process_audio(
         raise
     except EngineError as err:
         plt.close("all")
-        raise gr.Error(f"Động cơ khử nhiễu báo lỗi: {err}") from err
+        raise gr.Error(f"Mô hình khử nhiễu báo lỗi: {err}") from err
     except Exception as err:
         plt.close("all")
         raise gr.Error(f"Lỗi không xác định trong quá trình xử lý: {err}") from err
@@ -1557,7 +1557,7 @@ def create_app() -> gr.Blocks:
                 gr.HTML(f"""
                 <div class="daw-engine-rack-title">
                     {_SVG_SLIDERS_ICON}
-                    <span>DANH MỤC ĐỘNG CƠ KHỬ NHIỄU // AI ENGINE INVENTORY</span>
+                    <span>DANH SÁCH MÔ HÌNH KHỬ NHIỄU // AI ENGINE INVENTORY</span>
                 </div>
                 """)
                 close_rack_btn = gr.Button(
@@ -1681,7 +1681,7 @@ def create_app() -> gr.Blocks:
                     selected_engine = gr.Dropdown(
                         choices=initial_choices,
                         value=initial_engine,
-                        label="ĐỘNG CƠ KHỬ NHIỄU // MÔ HÌNH AI",
+                        label=" MÔ HÌNH KHỬ NHIỄU",
                         interactive=True,
                     )
                     atten_lim_slider = gr.Slider(
