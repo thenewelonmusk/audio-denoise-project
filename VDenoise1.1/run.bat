@@ -113,7 +113,7 @@ REM Uu tien 1: Kiem tra neu Python he thong da co san day du tat ca thu vien
 if not errorlevel 1 goto :sys_python_fully_ready
 
 REM Uu tien 2: Kiem tra neu .venv da ton tai va chay duoc tat ca thu vien (kem deepfilterlib, dpdfnet & packaging 23.x)
-if not exist ".venv\Scripts\python.exe" goto :try_venv_pip
+if not exist ".venv\Scripts\python.exe" goto :make_new_venv
 ".venv\Scripts\python.exe" -c "import gradio, aiortc, av, fastapi, uvicorn, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, onnxruntime, df, pydub, requests, appdirs, loguru, sympy, packaging, libdf, importlib.metadata as m, numpy as np; from packaging.version import Version; assert int(np.__version__.split('.')[0]) < 2 and int(gradio.__version__.split('.')[0]) >= 6 and m.version('deepfilterlib') == '0.5.6' and Version('23.0') <= Version(m.version('packaging')) < Version('24.0')" >nul 2>&1
 if not errorlevel 1 goto :venv_fully_ready
 
@@ -124,7 +124,7 @@ if not errorlevel 1 (
 )
 
 :make_new_venv
-echo [INFO] Dang khoi tao moi truong ao .venv bang Python 3.11...
+echo [INFO] Dang khoi tao moi truong ao .venv...
 if exist ".venv" rmdir /s /q .venv >nul 2>&1
 "%SYS_PYTHON%" -m venv .venv >nul 2>&1
 
@@ -135,6 +135,12 @@ if not exist ".venv\Scripts\python.exe" (
 )
 set "PY_EXEC=.venv\Scripts\python.exe"
 goto :venv_ready
+
+:sys_python_fully_ready
+set "PY_EXEC=%SYS_PYTHON%"
+echo [2/3] Dang su dung Python he thong: %PY_EXEC%
+echo [3/3] Cac thu vien da duoc cai dat day du va san sang!
+goto :launch_app
 
 :venv_fully_ready
 set "PY_EXEC=.venv\Scripts\python.exe"
