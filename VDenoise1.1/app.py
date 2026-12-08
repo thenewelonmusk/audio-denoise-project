@@ -761,6 +761,24 @@ def get_quick_sample_files() -> List[Tuple[str, str]]:
 # ==============================================================================
 
 DEFAULT_ENGINE = "dfnet2"
+ATTEN_LIM_SUPPORTED_ENGINES = {"dfn3", "dfn3_ft_vivos_v1"}
+
+
+def _normalize_atten_lim_slider(val: Optional[float]) -> Optional[float]:
+    """Convert UI Attenuation Limit slider value (0..100) to dB or None (100 = unlimited)."""
+    if val is None:
+        return None
+    f = float(val)
+    if math.isnan(f) or math.isinf(f) or f >= 100.0:
+        return None
+    return max(0.0, f)
+
+
+def engine_supports_atten_lim(engine_name: Optional[str]) -> bool:
+    """Return True if the selected engine (or alias) supports runtime attenuation limit (dB)."""
+    raw = (engine_name or DEFAULT_ENGINE).strip().lower()
+    canonical = EngineRegistry._resolve_canonical_name(raw)
+    return canonical.startswith("dpdfnet") or canonical in ATTEN_LIM_SUPPORTED_ENGINES
 
 ENGINE_METADATA: Dict[str, Dict[str, str]] = {
     "dfnet2": {
@@ -991,6 +1009,7 @@ def convert_to_wav_ffmpeg(input_path: str) -> str:
 def process_audio(
     input_path: Optional[str],
     engine_name: Optional[str] = None,
+    atten_lim_db: Optional[float] = None,
     progress: gr.Progress = gr.Progress(track_tqdm=True),
 ) -> Tuple[Optional[str], Union[str, TelemetryStats], Optional[plt.Figure], Optional[plt.Figure]]:
     """
@@ -1047,6 +1066,9 @@ def process_audio(
             engine = EngineRegistry.get_engine(resolved_engine)
         except Exception as err:
             raise gr.Error(f"Lỗi khởi tạo động cơ khử nhiễu AI ({resolved_engine or 'mặc định'}): {err}") from err
+
+        if getattr(engine, "supports_atten_lim_db", False):
+            engine.set_atten_lim_db(_normalize_atten_lim_slider(atten_lim_db))
 
         cache_dir = get_output_cache_dir()
         cache_dir.mkdir(parents=True, exist_ok=True)
@@ -1136,12 +1158,14 @@ def sync_before_preview(input_path: Optional[str]) -> Optional[str]:
 def process_audio_for_ui(
     input_path: Optional[str],
     engine_name: Optional[str] = None,
+    atten_lim_db: Optional[float] = None,
     progress: gr.Progress = gr.Progress(track_tqdm=True),
 ) -> Tuple[Optional[str], Optional[str], Union[str, TelemetryStats], Optional[plt.Figure], Optional[plt.Figure]]:
     """Run file denoising and return synchronized Before/After audio paths with stage outputs."""
     out_path, telemetry_stats, spec_before_fig, spec_after_fig = process_audio(
         input_path=input_path,
         engine_name=engine_name,
+        atten_lim_db=atten_lim_db,
         progress=progress,
     )
     return input_path, out_path, telemetry_stats, spec_before_fig, spec_after_fig
@@ -1151,6 +1175,7 @@ def process_stream_chunk(
     audio_chunk: Any,
     state: Any = None,
     engine_name: Optional[str] = None,
+    atten_lim_db: Optional[float] = None,
 ) -> Tuple[Optional[Tuple[int, np.ndarray]], Any]:
     """
     Handle real-time microphone audio chunk inference with state continuity.
@@ -1185,6 +1210,8 @@ def process_stream_chunk(
 
     resolved_engine = engine_name if engine_name else os.environ.get("DENOISE_ENGINE", None)
     engine = EngineRegistry.get_engine(resolved_engine)
+    if getattr(engine, "supports_atten_lim_db", False):
+        engine.set_atten_lim_db(_normalize_atten_lim_slider(atten_lim_db))
     cleaned_chunk, new_state = engine.process_stream_chunk(chunk, sample_rate=sr, state=state)
 
     # Return matching format: if input was integer, return int16 to avoid Gradio audio warnings
@@ -1218,6 +1245,7 @@ def process_stream_chunk_for_ui(
     engine_name: Optional[str] = None,
     stream_mode: str = "wet",
     mix_pct: float = 100.0,
+    atten_lim_db: Optional[float] = None,
 ) -> Tuple[Optional[Tuple[int, np.ndarray]], Any, Optional[Dict[str, Any]], str, str, str, str]:
     """
     UI-facing streaming handler wrapping process_stream_chunk with:
@@ -1278,6 +1306,7 @@ def process_stream_chunk_for_ui(
             (int(sr), arr),
             state=state,
             engine_name=resolved_engine,
+            atten_lim_db=atten_lim_db,
         )
         if out_tuple is None:
             return (
@@ -1655,6 +1684,17 @@ def create_app() -> gr.Blocks:
                         label="ĐỘNG CƠ KHỬ NHIỄU // MÔ HÌNH AI",
                         interactive=True,
                     )
+                    atten_lim_slider = gr.Slider(
+                        minimum=0,
+                        maximum=100,
+                        value=100,
+                        step=1,
+                        label="GIỚI HẠN SUY GIẢM (ATTENUATION LIMIT dB · 100 = TỐI ĐA)",
+                        info="Chỉ áp dụng cho DPDFNet & DeepFilterNet3. Giảm xuống 12–20 dB để giữ nền tự nhiên hơn.",
+                        visible=engine_supports_atten_lim(initial_engine),
+                        interactive=True,
+                        elem_classes=["daw-stream-mix-slider", "daw-atten-lim-slider"],
+                    )
                     engine_info_box = gr.HTML(value=get_engine_info_html(initial_engine))
 
             # ------------------------------------------------------------------
@@ -1686,22 +1726,9 @@ def create_app() -> gr.Blocks:
                             elem_classes=["daw-audio-panel", "daw-audio-file-panel", "daw-output-deck", "daw-compare-after"],
                         )
 
-                    with gr.Row(elem_classes=["daw-spec-toolbar"]):
-                        gr.HTML('<div class="daw-rail-section-label" style="margin: 0;">BIỂU ĐỒ PHỔ TẦN SỐ STFT (BEFORE / AFTER)</div>')
-                        spec_layout_toggle = gr.Radio(
-                            choices=[
-                                ("Xếp dọc", "stacked"),
-                                ("Song song 50/50", "side_by_side"),
-                            ],
-                            value="stacked",
-                            label="Bố cục phổ",
-                            container=False,
-                            scale=0,
-                            min_width=240,
-                            elem_classes=["daw-spec-layout-toggle"],
-                        )
+                    gr.HTML('<div class="daw-rail-section-label" style="margin-top: 8px; margin-bottom: 4px;">BIỂU ĐỒ PHỔ TẦN SỐ STFT (BEFORE / AFTER)</div>')
 
-                    with gr.Row(elem_classes=["daw-spectrogram-stack", "daw-spec-stacked"]) as spec_row:
+                    with gr.Row(elem_classes=["daw-spectrogram-stack", "daw-spec-stacked"]):
                         spec_before = gr.Plot(
                             label="Biểu đồ Phổ Tín hiệu Gốc (Before Spectrogram)",
                             elem_classes=["daw-spec-plot"],
@@ -1781,20 +1808,9 @@ def create_app() -> gr.Blocks:
             show_progress="hidden",
         )
 
-        spec_layout_toggle.change(
-            fn=lambda mode: gr.update(
-                elem_classes=[
-                    "daw-spectrogram-stack",
-                    "daw-spec-stacked" if mode == "stacked" else "daw-spec-side-by-side",
-                ]
-            ),
-            inputs=[spec_layout_toggle],
-            outputs=[spec_row],
-        )
-
         process_btn.click(
             fn=process_audio_for_ui,
-            inputs=[input_audio, selected_engine],
+            inputs=[input_audio, selected_engine, atten_lim_slider],
             outputs=[compare_before_audio, output_audio, telemetry_panel, spec_before, spec_after],
         )
 
@@ -1807,6 +1823,7 @@ def create_app() -> gr.Blocks:
                 selected_engine,
                 stream_mode_radio,
                 stream_mix_slider,
+                atten_lim_slider,
             ],
             outputs=[
                 live_output,
@@ -1967,6 +1984,39 @@ def create_app() -> gr.Blocks:
                 stream_signal_chain,
                 stream_stage_badge,
             ],
+            show_progress="hidden",
+        )
+
+        def _on_engine_atten_lim_sync(eng: str, atten_val: float):
+            if engine_supports_atten_lim(eng):
+                update_active_webrtc_config(atten_lim_db=_normalize_atten_lim_slider(atten_val))
+            else:
+                update_active_webrtc_config(atten_lim_db=None)
+            return gr.update(visible=engine_supports_atten_lim(eng))
+
+        def _on_atten_lim_change(eng: str, atten_val: float):
+            normalized = _normalize_atten_lim_slider(atten_val)
+            update_active_webrtc_config(atten_lim_db=normalized)
+            if engine_supports_atten_lim(eng):
+                try:
+                    canonical = EngineRegistry._resolve_canonical_name((eng or DEFAULT_ENGINE).strip().lower())
+                    # Update already-cached instance without triggering heavy model init
+                    for (key, _), inst in list(EngineRegistry._instances.items()):
+                        if key == canonical and getattr(inst, "supports_atten_lim_db", False):
+                            inst.set_atten_lim_db(normalized)
+                except Exception:
+                    pass
+
+        selected_engine.change(
+            fn=_on_engine_atten_lim_sync,
+            inputs=[selected_engine, atten_lim_slider],
+            outputs=[atten_lim_slider],
+            show_progress="hidden",
+        )
+        atten_lim_slider.change(
+            fn=_on_atten_lim_change,
+            inputs=[selected_engine, atten_lim_slider],
+            outputs=None,
             show_progress="hidden",
         )
 

@@ -86,12 +86,12 @@ REM ----------------------------------------------------------------------------
 set "PY_EXEC="
 
 REM Uu tien 1: Kiem tra neu Python he thong da co san day du tat ca thu vien
-"%SYS_PYTHON%" -c "import gradio, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, df, pydub, requests, appdirs, loguru, sympy, packaging, numpy as np; assert int(np.__version__.split('.')[0]) < 2" >nul 2>&1
+"%SYS_PYTHON%" -c "import gradio, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, onnxruntime, df, pydub, requests, appdirs, loguru, sympy, packaging, numpy as np; assert int(np.__version__.split('.')[0]) < 2" >nul 2>&1
 if not errorlevel 1 goto :sys_python_fully_ready
 
 REM Uu tien 2: Kiem tra neu .venv da ton tai va chay duoc tat ca thu vien (kem deepfilterlib & packaging 23.x)
 if not exist ".venv\Scripts\python.exe" goto :try_venv_pip
-".venv\Scripts\python.exe" -c "import gradio, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, df, pydub, requests, appdirs, loguru, sympy, packaging, libdf, importlib.metadata as m, numpy as np; from packaging.version import Version; assert int(np.__version__.split('.')[0]) < 2 and m.version('deepfilterlib') == '0.5.6' and Version('23.0') <= Version(m.version('packaging')) < Version('24.0')" >nul 2>&1
+".venv\Scripts\python.exe" -c "import gradio, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, onnxruntime, df, pydub, requests, appdirs, loguru, sympy, packaging, libdf, importlib.metadata as m, numpy as np; from packaging.version import Version; assert int(np.__version__.split('.')[0]) < 2 and m.version('deepfilterlib') == '0.5.6' and Version('23.0') <= Version(m.version('packaging')) < Version('24.0')" >nul 2>&1
 if not errorlevel 1 goto :venv_fully_ready
 
 :try_venv_pip
@@ -142,7 +142,7 @@ REM ----------------------------------------------------------------------------
 REM 3. KIEM TRA VA CAI DAT THU VIEN
 REM -----------------------------------------------------------------------------
 echo [INFO] Dang kiem tra cac thu vien can thiet...
-"%PY_EXEC%" -c "import gradio, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, df, pydub, requests, appdirs, loguru, sympy, packaging, libdf, importlib.metadata as m, numpy as np; from packaging.version import Version; assert int(np.__version__.split('.')[0]) < 2 and m.version('deepfilterlib') == '0.5.6' and Version('23.0') <= Version(m.version('packaging')) < Version('24.0')" >nul 2>&1
+"%PY_EXEC%" -c "import gradio, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, onnxruntime, df, pydub, requests, appdirs, loguru, sympy, packaging, libdf, importlib.metadata as m, numpy as np; from packaging.version import Version; assert int(np.__version__.split('.')[0]) < 2 and m.version('deepfilterlib') == '0.5.6' and Version('23.0') <= Version(m.version('packaging')) < Version('24.0')" >nul 2>&1
 if not errorlevel 1 (
     echo [3/3] Cac thu vien da duoc cai dat day du va san sang!
     goto :launch_app

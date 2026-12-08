@@ -88,6 +88,18 @@ def _level_to_dbfs(level: float, floor_db: float = -60.0) -> float:
     return max(floor_db, min(0.0, 20.0 * math.log10(level)))
 
 
+_UNSET = object()
+
+
+def _normalize_atten_lim(val: Optional[float]) -> Optional[float]:
+    if val is None:
+        return None
+    f = float(val)
+    if math.isnan(f) or math.isinf(f) or f >= 100.0:
+        return None
+    return max(0.0, f)
+
+
 # ==============================================================================
 # 1. PER-SESSION REAL-TIME DSP BUFFER & WORKER THREAD
 # ==============================================================================
@@ -104,6 +116,7 @@ class WebRTCDenoiseSession:
         engine_name: str = "dfnet2",
         stream_mode: str = "wet",
         mix_pct: float = 100.0,
+        atten_lim_db: Optional[float] = None,
         hop_samples: int = HOP_SAMPLES,
         prefill_samples: int = JITTER_PREFILL_SAMPLES,
     ) -> None:
@@ -118,6 +131,7 @@ class WebRTCDenoiseSession:
         self._engine_name: str = (engine_name or "dfnet2").strip().lower()
         self._stream_mode: str = "dry" if str(stream_mode).strip().lower() == "dry" else "wet"
         self._mix_pct: int = int(max(0, min(100, round(float(mix_pct)))))
+        self._atten_lim_db: Optional[float] = _normalize_atten_lim(atten_lim_db)
         self._connection_state: str = "new"
 
         self._engine_state: Any = None
@@ -190,8 +204,9 @@ class WebRTCDenoiseSession:
         engine_name: Optional[str] = None,
         stream_mode: Optional[str] = None,
         mix_pct: Optional[float] = None,
+        atten_lim_db: Any = _UNSET,
     ) -> None:
-        """Update AI engine, Dry/Wet bypass mode, or mix percentage live mid-stream."""
+        """Update AI engine, Dry/Wet bypass mode, mix percentage, or attenuation limit live mid-stream."""
         with self._lock:
             if engine_name is not None and str(engine_name).strip():
                 new_engine = str(engine_name).strip().lower()
@@ -203,6 +218,8 @@ class WebRTCDenoiseSession:
                 self._stream_mode = "dry" if str(stream_mode).strip().lower() == "dry" else "wet"
             if mix_pct is not None:
                 self._mix_pct = int(max(0, min(100, round(float(mix_pct)))))
+            if atten_lim_db is not _UNSET:
+                self._atten_lim_db = _normalize_atten_lim(atten_lim_db)
         self._wake.set()
 
     def reset_state(self, engine_name: Optional[str] = None) -> None:
@@ -315,6 +332,7 @@ class WebRTCDenoiseSession:
             engine_name = self._engine_name
             mode = self._stream_mode
             mix_pct = self._mix_pct
+            atten_lim_db = self._atten_lim_db
             engine_state = self._engine_state
             engine_dirty = self._engine_dirty
 
@@ -326,6 +344,8 @@ class WebRTCDenoiseSession:
             engine = EngineRegistry.get_engine(engine_name)
             if not engine.is_initialized:
                 engine.initialize()
+            if getattr(engine, "supports_atten_lim_db", False):
+                engine.set_atten_lim_db(atten_lim_db)
             if engine_dirty or engine_state is None:
                 engine_state = engine.reset_stream_state()
             wet_out, new_state = engine.process_stream_chunk(
@@ -549,6 +569,7 @@ class WebRTCManager:
             "engine_name": "dfnet2",
             "stream_mode": "wet",
             "mix_pct": 100,
+            "atten_lim_db": None,
         }
 
     def get_default_config(self) -> Dict[str, Any]:
@@ -561,6 +582,7 @@ class WebRTCManager:
         engine_name: Optional[str] = None,
         stream_mode: Optional[str] = None,
         mix_pct: Optional[float] = None,
+        atten_lim_db: Any = _UNSET,
     ) -> bool:
         with self._lock:
             if engine_name is not None and str(engine_name).strip():
@@ -571,6 +593,8 @@ class WebRTCManager:
                 )
             if mix_pct is not None:
                 self._default_config["mix_pct"] = int(max(0, min(100, round(float(mix_pct)))))
+            if atten_lim_db is not _UNSET:
+                self._default_config["atten_lim_db"] = _normalize_atten_lim(atten_lim_db)
 
             if session_id and session_id in self._sessions:
                 targets = [self._sessions[session_id]]
@@ -582,6 +606,7 @@ class WebRTCManager:
                 engine_name=engine_name,
                 stream_mode=stream_mode,
                 mix_pct=mix_pct,
+                atten_lim_db=atten_lim_db,
             )
         return len(targets) > 0
 
@@ -618,6 +643,7 @@ class WebRTCManager:
         engine_name: Optional[str] = None,
         stream_mode: Optional[str] = None,
         mix_pct: Optional[float] = None,
+        atten_lim_db: Any = _UNSET,
         replace_existing: bool = True,
     ) -> Dict[str, Any]:
         if not WEBRTC_DEPS_AVAILABLE:
@@ -642,11 +668,17 @@ class WebRTCManager:
             if mix_pct is not None
             else int(defaults["mix_pct"])
         )
+        resolved_atten_lim = (
+            _normalize_atten_lim(atten_lim_db)
+            if atten_lim_db is not _UNSET
+            else defaults.get("atten_lim_db")
+        )
 
         session = WebRTCDenoiseSession(
             engine_name=resolved_engine,
             stream_mode=resolved_mode,
             mix_pct=resolved_mix,
+            atten_lim_db=resolved_atten_lim,
         )
         pc = RTCPeerConnection()
         out_track = AudioDenoiseTrack(session)
@@ -724,12 +756,14 @@ def update_active_webrtc_config(
     engine_name: Optional[str] = None,
     stream_mode: Optional[str] = None,
     mix_pct: Optional[float] = None,
+    atten_lim_db: Any = _UNSET,
 ) -> bool:
     """Thread-safe sync hook for app.py controls to update WebRTC defaults & live sessions."""
     return webrtc_manager.update_config(
         engine_name=engine_name,
         stream_mode=stream_mode,
         mix_pct=mix_pct,
+        atten_lim_db=atten_lim_db,
     )
 
 
@@ -1143,7 +1177,43 @@ def get_webrtc_monitor_html() -> str:
         <span class="daw-webrtc-monitor-state" data-role="monitor-state">CHỜ KẾT NỐI WEBRTC</span>
     </div>
     <canvas class="daw-webrtc-scope" data-role="scope" width="640" height="72"></canvas>
-    <audio class="daw-webrtc-audio" data-role="audio" autoplay playsinline controls></audio>
+    <div class="daw-webrtc-monitor-controls">
+        <button
+            type="button"
+            class="daw-webrtc-mute-btn"
+            data-role="mute-btn"
+            aria-pressed="false"
+            title="Tắt / Mở tiếng đầu ra Monitor"
+        >
+            <svg class="daw-webrtc-mute-icon-on" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="daw-webrtc-mute-icon-off" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span data-role="mute-label">MỞ TIẾNG</span>
+        </button>
+        <div class="daw-webrtc-vol-wrap">
+            <span class="daw-webrtc-vol-label">ÂM LƯỢNG</span>
+            <input
+                type="range"
+                class="daw-webrtc-vol-slider"
+                data-role="vol-slider"
+                min="0"
+                max="100"
+                step="1"
+                value="100"
+                aria-label="Âm lượng đầu ra Monitor"
+            />
+            <span class="daw-webrtc-vol-value" data-role="vol-value">100%</span>
+        </div>
+        <button type="button" class="daw-webrtc-resume-btn" data-role="resume-btn" hidden>▶ Bật tiếng</button>
+    </div>
+    <audio class="daw-webrtc-audio" data-role="audio" autoplay playsinline></audio>
 </div>
 """
 
@@ -1156,11 +1226,104 @@ def get_webrtc_monitor_js_on_load() -> str:
     const audioEl = root.querySelector('[data-role="audio"]');
     const canvas = root.querySelector('[data-role="scope"]');
     const stateEl = root.querySelector('[data-role="monitor-state"]');
+    const muteBtn = root.querySelector('[data-role="mute-btn"]');
+    const muteLabel = root.querySelector('[data-role="mute-label"]');
+    const volSlider = root.querySelector('[data-role="vol-slider"]');
+    const volValue = root.querySelector('[data-role="vol-value"]');
+    const resumeBtn = root.querySelector('[data-role="resume-btn"]');
 
     const ctrl = window.__dawWebRTC = window.__dawWebRTC || {};
     ctrl.audioEl = audioEl;
     ctrl.scopeCanvas = canvas;
     ctrl.scopeStatusEl = stateEl;
+
+    if (typeof ctrl.monitorVolume !== 'number') ctrl.monitorVolume = 100;
+    if (typeof ctrl.monitorMuted !== 'boolean') ctrl.monitorMuted = false;
+    if (typeof ctrl.lastNonZeroVol !== 'number' || ctrl.lastNonZeroVol <= 0) ctrl.lastNonZeroVol = 100;
+
+    if (volSlider) {
+        volSlider.value = String(Math.max(0, Math.min(100, Math.round(ctrl.monitorVolume))));
+    }
+
+    function applyAudioOutput() {
+        const rawVol = volSlider ? Number(volSlider.value) : ctrl.monitorVolume;
+        const vol = Math.max(0, Math.min(100, Math.round(Number.isFinite(rawVol) ? rawVol : 100)));
+        ctrl.monitorVolume = vol;
+        const isMuted = Boolean(ctrl.monitorMuted) || vol === 0;
+
+        if (audioEl) {
+            audioEl.volume = vol / 100;
+            audioEl.muted = isMuted;
+        }
+        if (muteBtn) {
+            muteBtn.classList.toggle('is-muted', isMuted);
+            muteBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+        }
+        if (muteLabel) {
+            muteLabel.textContent = isMuted ? 'TẮT TIẾNG' : 'MỞ TIẾNG';
+        }
+        if (volValue) {
+            volValue.textContent = isMuted ? 'MUTE' : (vol + '%');
+            volValue.classList.toggle('is-muted', isMuted);
+        }
+        if (volSlider) {
+            volSlider.style.setProperty('--vol-pct', (isMuted ? 0 : vol) + '%');
+        }
+    }
+
+    if (muteBtn && !muteBtn.dataset.bound) {
+        muteBtn.dataset.bound = '1';
+        muteBtn.addEventListener('click', () => {
+            const curVol = volSlider ? Number(volSlider.value) : ctrl.monitorVolume;
+            const currentlyMuted = Boolean(ctrl.monitorMuted) || curVol === 0;
+            if (currentlyMuted) {
+                ctrl.monitorMuted = false;
+                if (volSlider && Number(volSlider.value) === 0) {
+                    const restored = ctrl.lastNonZeroVol > 0 ? ctrl.lastNonZeroVol : 100;
+                    volSlider.value = String(restored);
+                    ctrl.monitorVolume = restored;
+                }
+            } else {
+                if (curVol > 0) ctrl.lastNonZeroVol = curVol;
+                ctrl.monitorMuted = true;
+            }
+            applyAudioOutput();
+            if (audioEl && audioEl.srcObject && audioEl.paused) {
+                const p = audioEl.play();
+                if (p && typeof p.then === 'function') {
+                    p.then(() => { if (resumeBtn) resumeBtn.hidden = true; }).catch(() => {});
+                }
+            }
+        });
+    }
+
+    if (volSlider && !volSlider.dataset.bound) {
+        volSlider.dataset.bound = '1';
+        volSlider.addEventListener('input', () => {
+            const v = Math.max(0, Math.min(100, Math.round(Number(volSlider.value))));
+            ctrl.monitorVolume = v;
+            if (v > 0) {
+                ctrl.lastNonZeroVol = v;
+                ctrl.monitorMuted = false;
+            } else {
+                ctrl.monitorMuted = true;
+            }
+            applyAudioOutput();
+        });
+    }
+
+    if (resumeBtn && !resumeBtn.dataset.bound) {
+        resumeBtn.dataset.bound = '1';
+        resumeBtn.addEventListener('click', () => {
+            if (!audioEl) return;
+            const p = audioEl.play();
+            if (p && typeof p.then === 'function') {
+                p.then(() => { resumeBtn.hidden = true; }).catch(() => {});
+            } else {
+                resumeBtn.hidden = true;
+            }
+        });
+    }
 
     function drawIdle() {
         if (!canvas) return;
@@ -1245,8 +1408,15 @@ def get_webrtc_monitor_js_on_load() -> str:
     ctrl.attachRemote = (stream) => {
         if (audioEl) {
             audioEl.srcObject = stream;
+            applyAudioOutput();
             const p = audioEl.play();
-            if (p && typeof p.catch === 'function') p.catch(() => {});
+            if (p && typeof p.then === 'function') {
+                p.then(() => {
+                    if (resumeBtn) resumeBtn.hidden = true;
+                }).catch(() => {
+                    if (resumeBtn) resumeBtn.hidden = false;
+                });
+            }
         }
         if (stateEl) {
             stateEl.textContent = 'ON-AIR · CONTINUOUS RTP STREAM';
@@ -1260,6 +1430,9 @@ def get_webrtc_monitor_js_on_load() -> str:
             try { audioEl.pause(); } catch (_) {}
             audioEl.srcObject = null;
         }
+        if (resumeBtn) {
+            resumeBtn.hidden = true;
+        }
         if (stateEl) {
             stateEl.textContent = 'CHỜ KẾT NỐI WEBRTC';
             stateEl.classList.remove('is-live');
@@ -1267,6 +1440,7 @@ def get_webrtc_monitor_js_on_load() -> str:
         stopVisualizer();
     };
 
+    applyAudioOutput();
     drawIdle();
     if (ctrl.remoteStream) {
         ctrl.attachRemote(ctrl.remoteStream);
