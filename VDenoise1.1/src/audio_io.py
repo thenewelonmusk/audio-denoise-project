@@ -16,7 +16,7 @@ import math
 import tempfile
 import uuid
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import matplotlib
 matplotlib.use("Agg")
@@ -484,3 +484,98 @@ def summarize_timing(elapsed_seconds: float, audio_duration_seconds: float) -> D
         "audio_duration_seconds": round(float(audio_duration_seconds), 3),
         "rtf": round(float(rtf), 3),
     }
+
+
+# ==============================================================================
+# 8. STREAMING LOOKAHEAD-OLA CROSSFADE HELPER
+# ==============================================================================
+
+def extract_ola_stream_chunk(
+    enhanced: np.ndarray,
+    window_len: int,
+    chunk_len: int,
+    prev_tail: Optional[np.ndarray],
+    lookahead_samples: int,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """
+    Extract a click-free streaming output chunk from an enhanced sliding window
+    using lookahead exclusion and raised-cosine overlap-add (OLA) crossfading.
+
+    Args:
+        enhanced: Enhanced 1D float32 array corresponding to ``history + chunk``.
+        window_len: Exact sample length of the input sliding window before resampling.
+        chunk_len: Exact number of new samples to emit for this chunk.
+        prev_tail: Lookahead tail samples saved from the previous chunk (or empty/None).
+        lookahead_samples: Number of trailing samples to hold back as lookahead
+            (excludes STFT/DF right-edge zero-padding distortion from output).
+
+    Returns:
+        Tuple[np.ndarray, np.ndarray]:
+            - Cleaned output chunk of exact length ``chunk_len`` (float32 in [-1.0, 1.0]).
+            - Updated ``new_tail`` buffer for the next chunk.
+    """
+    if chunk_len <= 0:
+        tail = (
+            np.asarray(prev_tail, dtype=np.float32).copy()
+            if prev_tail is not None
+            else np.zeros(0, dtype=np.float32)
+        )
+        return np.zeros(0, dtype=np.float32), tail
+
+    arr = np.asarray(enhanced, dtype=np.float32).reshape(-1)
+    win_len = max(0, int(window_len))
+    if win_len > 0:
+        if arr.size > win_len:
+            arr = arr[-win_len:]
+        elif arr.size < win_len:
+            arr = np.pad(arr, (win_len - arr.size, 0), mode="constant")
+
+    tail = (
+        np.asarray(prev_tail, dtype=np.float32).reshape(-1)
+        if prev_tail is not None
+        else np.zeros(0, dtype=np.float32)
+    )
+    L = max(0, int(lookahead_samples))
+
+    if L == 0 or chunk_len <= L:
+        if arr.size >= chunk_len:
+            out = arr[-chunk_len:].copy()
+        else:
+            out = np.zeros(chunk_len, dtype=np.float32)
+            out[chunk_len - arr.size :] = arr
+        if tail.size > 0:
+            fade = min(tail.size, chunk_len)
+            w = 0.5 * (1.0 - np.cos(np.pi * np.arange(fade, dtype=np.float32) / float(fade)))
+            out[:fade] = tail[:fade] * (1.0 - w) + out[:fade] * w
+        out = np.clip(np.nan_to_num(out), -1.0, 1.0).astype(np.float32)
+        return out, np.zeros(0, dtype=np.float32)
+
+    if tail.size == 0:
+        if arr.size >= chunk_len:
+            seg = arr[-chunk_len:]
+        else:
+            seg = np.zeros(chunk_len, dtype=np.float32)
+            seg[chunk_len - arr.size :] = arr
+        out = np.concatenate([np.zeros(L, dtype=np.float32), seg[:-L]])
+        new_tail = seg[-L:].copy()
+    elif tail.size == L and arr.size >= chunk_len + L:
+        seg = arr[-(chunk_len + L) : -L].copy()
+        w = 0.5 * (1.0 - np.cos(np.pi * np.arange(L, dtype=np.float32) / float(L)))
+        seg[:L] = tail * (1.0 - w) + seg[:L] * w
+        out = seg
+        new_tail = arr[-L:].copy()
+    else:
+        if arr.size >= chunk_len:
+            seg = arr[-chunk_len:].copy()
+        else:
+            seg = np.zeros(chunk_len, dtype=np.float32)
+            seg[chunk_len - arr.size :] = arr
+        fade = min(tail.size, chunk_len)
+        if fade > 0:
+            w = 0.5 * (1.0 - np.cos(np.pi * np.arange(fade, dtype=np.float32) / float(fade)))
+            seg[:fade] = tail[:fade] * (1.0 - w) + seg[:fade] * w
+        out = seg
+        new_tail = np.zeros(0, dtype=np.float32)
+
+    out = np.clip(np.nan_to_num(out), -1.0, 1.0).astype(np.float32)
+    return out, new_tail

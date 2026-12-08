@@ -6,3 +6,6 @@ timestamp,input_file,engine_name,audio_duration_seconds,num_chunks,elapsed_secon
 2026-12-08T00:06:32,speech_plus_noise_48k_mono.wav,dfnet2,15.0,1,1.881,0.125,1567.57,104.05,True,False
 2026-12-08T00:06:33,speech_plus_noise_48k_mono.wav,mock,15.0,1,0.939,0.063,902.21,115.64,True,True
 2026-12-08T00:32:36,sample_long_150s.wav,dfn3_ft_vivos_v1,150.0,3,17.167,0.114,3537.68,1396.93,True,False
+2026-12-08T09:57:10,sample_long_150s.wav,dpdfnet2_48khz_hr,150.0,3,104.566,0.697,2205.18,1926.8,False,False
+2026-12-08T10:46:23,sample_stereo_44k.mp3,dtln_v2,15.0,1,4.088,0.273,591.86,242.35,True,True
+2026-12-08T10:46:39,sample_stereo_44k.mp3,gtcrn48_v2,15.0,1,3.06,0.204,1483.88,871.3,True,False

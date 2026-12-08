@@ -9,15 +9,48 @@ echo ===========================================================================
 echo.
 
 REM -----------------------------------------------------------------------------
-REM 1. TIM KIEM TRINH THONG DICH PYTHON (GIOI HAN 3.10 - 3.11 TUONG THICH DFNET)
+REM 1. TIM KIEM TRINH THONG DICH PYTHON (UU TIEN PYTHON 3.9 - 3.12)
 REM -----------------------------------------------------------------------------
 set "SYS_PYTHON="
 
-REM Uu tien 1: Dung Python Launcher cua Windows de goi dung ban 3.11 hoac 3.10
-for %%v in (3.11 3.10) do (
-    if not defined SYS_PYTHON (
-        py -%%v -c "import sys; sys.exit(0)" >nul 2>&1
-        if not errorlevel 1 for /f "delims=" %%i in ('py -%%v -c "import sys; print(sys.executable)" 2^>nul') do set "SYS_PYTHON=%%i"
+REM Kiem tra lenh python tren PATH (uu tien 3.9 - 3.12)
+python -c "import sys; sys.exit(0 if sys.version_info.major == 3 and 9 <= sys.version_info.minor <= 12 else 1)" >nul 2>&1
+if not errorlevel 1 for /f "delims=" %%i in ('python -c "import sys; print(sys.executable)" 2^>nul') do set "SYS_PYTHON=%%i"
+
+REM Neu chua tim thay, thu kiem tra python3 tren PATH (uu tien 3.9 - 3.12)
+if not defined SYS_PYTHON (
+    python3 -c "import sys; sys.exit(0 if sys.version_info.major == 3 and 9 <= sys.version_info.minor <= 12 else 1)" >nul 2>&1
+    if not errorlevel 1 for /f "delims=" %%i in ('python3 -c "import sys; print(sys.executable)" 2^>nul') do set "SYS_PYTHON=%%i"
+)
+
+REM Thu Windows Python Launcher (py -3.12 .. py -3.9)
+if not defined SYS_PYTHON (
+    for %%v in (3.12 3.11 3.10 3.9) do (
+        if not defined SYS_PYTHON (
+            py -%%v -c "import sys; sys.exit(0 if sys.version_info.major == 3 and 9 <= sys.version_info.minor <= 12 else 1)" >nul 2>&1
+            if not errorlevel 1 for /f "delims=" %%i in ('py -%%v -c "import sys; print(sys.executable)" 2^>nul') do set "SYS_PYTHON=%%i"
+        )
+    )
+)
+
+REM Thu tim o cac thu muc cai dat pho bien tren Windows (uu tien 3.9 - 3.12)
+if defined SYS_PYTHON goto :python_found
+
+for %%p in (
+    "C:\ProgramData\Anaconda3\python.exe"
+    "%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+    "%LOCALAPPDATA%\Programs\Python\Python311\python.exe"
+    "%LOCALAPPDATA%\Programs\Python\Python310\python.exe"
+    "C:\Python312\python.exe"
+    "C:\Python311\python.exe"
+    "C:\Python310\python.exe"
+    "C:\Program Files\Python312\python.exe"
+    "C:\Program Files\Python311\python.exe"
+    "C:\Program Files\Python310\python.exe"
+) do (
+    if not defined SYS_PYTHON if exist %%p (
+        %%p -c "import sys; sys.exit(0 if sys.version_info.major == 3 and 9 <= sys.version_info.minor <= 12 else 1)" >nul 2>&1
+        if not errorlevel 1 set "SYS_PYTHON=%%~p"
     )
 )
 
@@ -46,9 +79,23 @@ if not defined SYS_PYTHON (
 
 if defined SYS_PYTHON goto :python_found
 
-echo [LOI] Khong tim thay Python 3.10 hoac 3.11 chuan Windows tren may tinh!
-echo DeepFilterNet khong ho tro Python 3.12/3.13+.
-echo Vui long tai Python 3.11.9 (Windows 64-bit) tai: https://www.python.org/downloads/release/python-3119/
+REM Fallback: chap nhan python / python3 >= 3.9 (vi du 3.13+) kem canh bao
+python -c "import sys; sys.exit(0 if sys.version_info.major == 3 and sys.version_info.minor >= 9 else 1)" >nul 2>&1
+if not errorlevel 1 for /f "delims=" %%i in ('python -c "import sys; print(sys.executable)" 2^>nul') do set "SYS_PYTHON=%%i"
+
+if not defined SYS_PYTHON (
+    python3 -c "import sys; sys.exit(0 if sys.version_info.major == 3 and sys.version_info.minor >= 9 else 1)" >nul 2>&1
+    if not errorlevel 1 for /f "delims=" %%i in ('python3 -c "import sys; print(sys.executable)" 2^>nul') do set "SYS_PYTHON=%%i"
+)
+
+if defined SYS_PYTHON (
+    echo [CANH BAO] Khong tim thay Python 3.9-3.12. Dang dung phien ban khac; khuyen nghi cai Python 3.10-3.12 neu gap loi wheel.
+    goto :python_found
+)
+
+echo [LOI] Khong tim thay trinh thong dich Python 3.9 tro len tren may tinh!
+echo Vui long tai va cai dat Python 3.10 - 3.12 tai: https://www.python.org/downloads/
+echo (Luu y: Nho tich chon vao muc 'Add Python to PATH' khi cai dat).
 echo.
 pause
 exit /b 1
@@ -61,8 +108,13 @@ REM 2. XAC DINH MOI TRUONG THUC THI PHU HOP (.venv)
 REM -----------------------------------------------------------------------------
 set "PY_EXEC="
 
-if not exist ".venv\Scripts\python.exe" goto :make_new_venv
-".venv\Scripts\python.exe" -c "import gradio, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, df" >nul 2>&1
+REM Uu tien 1: Kiem tra neu Python he thong da co san day du tat ca thu vien
+"%SYS_PYTHON%" -c "import gradio, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, df, pydub, requests, appdirs, loguru, sympy, packaging, dpdfnet, psutil, numpy as np; assert int(np.__version__.split('.')[0]) < 2" >nul 2>&1
+if not errorlevel 1 goto :sys_python_fully_ready
+
+REM Uu tien 2: Kiem tra neu .venv da ton tai va chay duoc tat ca thu vien (kem deepfilterlib, dpdfnet & packaging 23.x)
+if not exist ".venv\Scripts\python.exe" goto :try_venv_pip
+".venv\Scripts\python.exe" -c "import gradio, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, df, pydub, requests, appdirs, loguru, sympy, packaging, libdf, dpdfnet, psutil, importlib.metadata as m, numpy as np; from packaging.version import Version; assert int(np.__version__.split('.')[0]) < 2 and m.version('deepfilterlib') == '0.5.6' and Version('23.0') <= Version(m.version('packaging')) < Version('24.0')" >nul 2>&1
 if not errorlevel 1 goto :venv_fully_ready
 
 ".venv\Scripts\python.exe" -c "import sys, pip, ssl" >nul 2>&1
@@ -97,7 +149,7 @@ REM ----------------------------------------------------------------------------
 REM 3. KIEM TRA VA CAI DAT THU VIEN
 REM -----------------------------------------------------------------------------
 echo [INFO] Dang kiem tra cac thu vien can thiet...
-"%PY_EXEC%" -c "import gradio, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, df" >nul 2>&1
+"%PY_EXEC%" -c "import gradio, soundfile, scipy, matplotlib, imageio_ffmpeg, torch, torchaudio, df, pydub, requests, appdirs, loguru, sympy, packaging, libdf, dpdfnet, psutil, importlib.metadata as m, numpy as np; from packaging.version import Version; assert int(np.__version__.split('.')[0]) < 2 and m.version('deepfilterlib') == '0.5.6' and Version('23.0') <= Version(m.version('packaging')) < Version('24.0')" >nul 2>&1
 if not errorlevel 1 (
     echo [3/3] Cac thu vien da duoc cai dat day du va san sang!
     goto :launch_app
@@ -108,11 +160,28 @@ echo ===========================================================================
 echo [CAI DAT] Phat hien thieu thu vien, dang tien hanh cai dat tu dong...
 echo ==============================================================================
 echo.
-echo [1/3] Dang cap nhat cong cu pip...
+echo [1/4] Dang cap nhat cong cu pip...
 "%PY_EXEC%" -m pip install --upgrade pip --disable-pip-version-check --timeout 30
 
-echo [2/3] Dang cai dat cac goi tu requirements.txt...
-"%PY_EXEC%" -m pip install "numpy<2.0" "packaging<24.0"
+echo [2/4] Dang cai dat deepfilterlib 0.5.6...
+"%PY_EXEC%" -c "import importlib.metadata as m, libdf; assert m.version('deepfilterlib') == '0.5.6'" >nul 2>&1
+if not errorlevel 1 goto :step_requirements
+
+"%PY_EXEC%" -m pip install --only-binary=:all: --no-deps deepfilterlib==0.5.6 >nul 2>&1
+if not errorlevel 1 goto :step_requirements
+
+echo [INFO] Khong co wheel PyPI cho phien ban Python nay, dang cai goi tuong thich cuc bo...
+"%PY_EXEC%" -m pip install --no-build-isolation --no-deps "%~dp0compat\deepfilterlib_shim"
+if errorlevel 1 (
+    echo.
+    echo [LOI] Khong the cai dat goi tuong thich deepfilterlib!
+    echo.
+    pause
+    exit /b 1
+)
+
+:step_requirements
+echo [3/4] Dang cai dat cac goi tu requirements.txt...
 "%PY_EXEC%" -m pip install -r requirements.txt
 if errorlevel 1 (
     echo.
@@ -121,8 +190,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [3/3] Dang cai dat goi deepfilternet 0.5.6 va deepfilterlib 0.5.6...
-"%PY_EXEC%" -m pip install deepfilterlib==0.5.6
+echo [4/4] Dang cai dat goi deepfilternet 0.5.6...
 "%PY_EXEC%" -m pip install --no-deps deepfilternet==0.5.6
 if errorlevel 1 (
     echo.

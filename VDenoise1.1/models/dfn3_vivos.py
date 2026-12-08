@@ -36,6 +36,7 @@ import numpy as np
 import scipy.signal as signal
 import soundfile as sf
 
+from src.audio_io import extract_ola_stream_chunk
 from src.engine_interface import (
     AudioDenoiseEngine,
     EngineInitializationError,
@@ -60,6 +61,7 @@ DEFAULT_MODEL_REL_PATH = Path("final_models") / "dfn3_ft_vivos_v1"
 class DFN3VivosStreamState:
     """Session state for streaming: rolling input history at the caller's sample rate."""
     history: np.ndarray = field(default_factory=lambda: np.zeros(0, dtype=np.float32))
+    prev_tail: np.ndarray = field(default_factory=lambda: np.zeros(0, dtype=np.float32))
     sample_rate: int = MODEL_SR
     chunk_count: int = 0
     total_samples: int = 0
@@ -68,6 +70,7 @@ class DFN3VivosStreamState:
 
     def reset(self) -> None:
         self.history = np.zeros(0, dtype=np.float32)
+        self.prev_tail = np.zeros(0, dtype=np.float32)
         self.chunk_count = 0
         self.total_samples = 0
         self.total_elapsed_ms = 0.0
@@ -139,7 +142,7 @@ class DFN3VivosEngine(AudioDenoiseEngine):
     def __init__(
         self,
         model_base_dir: Optional[Union[str, Path]] = None,
-        context_seconds: float = 1.0,
+        context_seconds: float = 0.4,
         post_filter: bool = False,
         atten_lim_db: Optional[float] = None,
         **kwargs: Any,
@@ -442,12 +445,14 @@ class DFN3VivosEngine(AudioDenoiseEngine):
             ) from exc
 
         n = chunk_clean.size
-        if enhanced.size >= n:
-            out_chunk = enhanced[-n:]
-        else:
-            out_chunk = np.zeros(n, dtype=np.float32)
-            out_chunk[-enhanced.size:] = enhanced
-        out_chunk = np.clip(np.nan_to_num(out_chunk), -1.0, 1.0).astype(np.float32)
+        lookahead_samples = int(0.010 * sample_rate)
+        out_chunk, state.prev_tail = extract_ola_stream_chunk(
+            enhanced=enhanced,
+            window_len=window.size,
+            chunk_len=n,
+            prev_tail=state.prev_tail,
+            lookahead_samples=lookahead_samples,
+        )
 
         # Roll the (raw, un-enhanced) input history forward.
         max_hist = int(self.context_seconds * sample_rate)

@@ -1475,6 +1475,177 @@ button.daw-sample-chip-btn:hover {
     padding: 10px 18px !important;
 }
 
+/* WebRTC Low-Latency Streaming Console & Oscilloscope Deck */
+.daw-webrtc-card {
+    background: #0d0e11;
+    border: 1px solid #27272a;
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.daw-webrtc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.daw-webrtc-pill {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid #3f3f46;
+    background: #141518;
+    color: #a1a1aa;
+    white-space: nowrap;
+}
+.daw-webrtc-pill.is-live {
+    background: #064e3b;
+    border-color: #10b981;
+    color: #6ee7b7;
+}
+.daw-webrtc-pill.is-connecting {
+    background: #451a03;
+    border-color: #d97706;
+    color: #fcd34d;
+}
+.daw-webrtc-pill.is-error {
+    background: #450a0a;
+    border-color: #dc2626;
+    color: #fca5a5;
+}
+.daw-webrtc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.daw-webrtc-label {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #a1a1aa;
+}
+.daw-webrtc-select {
+    width: 100%;
+    background: #141518;
+    color: #e4e4e7;
+    border: 1px solid #27272a;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+}
+.daw-webrtc-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 2px 0;
+}
+.daw-webrtc-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 10.5px;
+    color: #d4d4d8;
+    cursor: pointer;
+}
+.daw-webrtc-check input[type="checkbox"] {
+    accent-color: #10b981;
+    cursor: pointer;
+}
+.daw-webrtc-btn {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 5px;
+    border: 1px solid #059669;
+    background: #064e3b;
+    color: #ecfdf5;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+.daw-webrtc-btn:hover:not(:disabled) {
+    background: #047857;
+    border-color: #10b981;
+}
+.daw-webrtc-btn.is-live {
+    background: #7f1d1d;
+    border-color: #ef4444;
+    color: #fef2f2;
+}
+.daw-webrtc-btn.is-live:hover:not(:disabled) {
+    background: #991b1b;
+}
+.daw-webrtc-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+.daw-webrtc-subnote {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 10px;
+    color: #71717a;
+}
+.daw-webrtc-monitor-card {
+    background: #090a0c;
+    border: 1px solid #27272a;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.daw-webrtc-monitor-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.daw-webrtc-monitor-title {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #a1a1aa;
+}
+.daw-webrtc-monitor-state {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: #71717a;
+}
+.daw-webrtc-monitor-state.is-live {
+    color: #34d399;
+}
+.daw-webrtc-scope {
+    width: 100%;
+    height: 72px;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid #1f2126;
+    background: #090a0c;
+}
+.daw-webrtc-audio {
+    width: 100%;
+    height: 36px;
+    border-radius: 4px;
+}
+.daw-fallback-accordion {
+    margin-top: 8px !important;
+    background: #0d0e11 !important;
+    border: 1px solid #27272a !important;
+    border-radius: 6px !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         transition: none !important;

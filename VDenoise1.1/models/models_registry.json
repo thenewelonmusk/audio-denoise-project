@@ -89,5 +89,18 @@
     "sample_rate": "16 kHz (Resample 48 kHz)",
     "status": "Hoạt động (Active / Local)",
     "description": "Mô hình GTCRN Tiny chưng cất v2 (~800 KB, 56 băng ERB, 16kHz native) từ ml/models/gtcrn_distilled_v2, tối ưu tốc độ suy luận thời gian thực trên CPU."
+  },
+  "dpdfnet_engine.py": {
+    "engine_id": "dpdfnet2_48khz_hr",
+    "class_name": "DPDFNetEngine",
+    "display_name": "DPDFNet2 48kHz HR (ONNX Real-Time)",
+    "aliases": [
+      "dpdfnet",
+      "dpdfnet2"
+    ],
+    "type": "Mạng Nơ-ron Dual-Path RNN + DeepFilterNet2 (ONNX CPU 48kHz)",
+    "sample_rate": "48 kHz (Khuyên dùng)",
+    "status": "Hoạt động (Active / ONNX)",
+    "description": "Mô hình DPDFNet2 48kHz HR (2.58M tham số, ~10 MB ONNX) kết hợp Dual-Path RNN và DeepFilterNet2, chạy trực tiếp trên CPU với độ trễ thấp (~10ms hop)."
   }
 }
