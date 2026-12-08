@@ -1900,7 +1900,34 @@ def create_app() -> gr.Blocks:
                         ),
                         True,
                     )
-                return gr.skip(), gr.skip(), gr.skip(), gr.skip(), True
+                conn_state = str(snap.get("connection_state", "connecting")).upper()
+                last_err = snap.get("last_error")
+                if last_err:
+                    wait_banner = f"⚠ WEBRTC ({canonical.upper()} · {conn_state}): {last_err}"
+                    wait_status = "LỖI DSP"
+                    wait_cls = "status-alert"
+                else:
+                    wait_banner = (
+                        f"● WEBRTC ({canonical.upper()} · {conn_state}): "
+                        "Đang nạp mô hình & chờ khung âm thanh đầu tiên từ Microphone..."
+                    )
+                    wait_status = "ĐANG NẠP" if conn_state == "CONNECTED" else "KẾT NỐI..."
+                    wait_cls = "status-warn"
+                return (
+                    format_stream_telemetry_html(
+                        engine_name=canonical,
+                        status_text=wait_status,
+                        status_class=wait_cls,
+                        banner_text=wait_banner,
+                        metrics=None,
+                        stream_mode=clean_mode,
+                        mix_pct=mix_val,
+                    ),
+                    gr.skip(),
+                    gr.skip(),
+                    gr.skip(),
+                    True,
+                )
 
             if was_live:
                 return (

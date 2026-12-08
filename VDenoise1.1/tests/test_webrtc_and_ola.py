@@ -23,10 +23,13 @@ from src.audio_io import extract_ola_stream_chunk
 from src.engine_interface import EngineRegistry
 from src.theme import get_daw_theme
 from src.webrtc_stream import (
+    DTLS_MAX_DATAGRAM_BYTES,
     FRAME_SAMPLES,
     HOP_SAMPLES,
     WEBRTC_SR,
     WebRTCDenoiseSession,
+    WebRTCManager,
+    _split_dtls_datagrams,
     create_fastapi_app,
     get_webrtc_monitor_html,
     get_webrtc_monitor_js_on_load,
@@ -298,3 +301,128 @@ class TestWebRTCMonitorControls:
         assert ".daw-webrtc-monitor-controls" in css
         assert ".daw-webrtc-mute-btn" in css
         assert ".daw-webrtc-vol-slider" in css
+
+
+# ==============================================================================
+# 6. WEBRTC DTLS BIO FRAMING & FULL END-TO-END BIDIRECTIONAL LOOPBACK
+# ==============================================================================
+
+class TestWebRTCDtlsAndEndToEndMedia:
+    """Regression tests for OpenSSL 3.5+/4.x >1500-byte DTLS ClientHello and live RTP audio."""
+
+    def test_split_dtls_datagrams_preserves_record_boundaries(self) -> None:
+        # Simulate OpenSSL 4.x 7-record ClientHello (6 x 256B + 1 x 120B = 1656B > 1500B)
+        records = []
+        for idx, payload_len in enumerate([243, 243, 243, 243, 243, 243, 107]):
+            header = bytes([22, 0xFE, 0xFD, 0, 0, 0, 0, 0, 0, 0, idx]) + payload_len.to_bytes(2, "big")
+            records.append(header + bytes([idx & 0xFF]) * payload_len)
+        raw = b"".join(records)
+        assert len(raw) == 1656
+
+        datagrams = _split_dtls_datagrams(raw, max_datagram=DTLS_MAX_DATAGRAM_BYTES)
+        assert len(datagrams) == 2
+        assert b"".join(datagrams) == raw
+        for dgram in datagrams:
+            assert len(dgram) <= DTLS_MAX_DATAGRAM_BYTES
+            # Every datagram must contain only complete DTLS records
+            pos = 0
+            while pos < len(dgram):
+                rlen = int.from_bytes(dgram[pos + 11 : pos + 13], "big")
+                pos += 13 + rlen
+            assert pos == len(dgram)
+
+    def test_end_to_end_webrtc_dtls_and_bidirectional_audio_loopback(self) -> None:
+        if not is_webrtc_available():
+            pytest.skip("aiortc/PyAV not installed")
+
+        from fractions import Fraction
+        import av
+        from aiortc import MediaStreamTrack, RTCConfiguration, RTCPeerConnection, RTCSessionDescription
+
+        class _SineAudioTrack(MediaStreamTrack):
+            kind = "audio"
+
+            def __init__(self) -> None:
+                super().__init__()
+                self._pts = 0
+                self._t0 = None
+
+            async def recv(self):
+                if self._t0 is None:
+                    self._t0 = time.monotonic()
+                else:
+                    wait = self._t0 + (self._pts / float(WEBRTC_SR)) - time.monotonic()
+                    if wait > 0:
+                        await asyncio.sleep(wait)
+                t = (np.arange(FRAME_SAMPLES, dtype=np.float32) + self._pts) / float(WEBRTC_SR)
+                pcm = (0.4 * np.sin(2.0 * np.pi * 440.0 * t) * 32767.0).astype(np.int16)
+                frame = av.AudioFrame.from_ndarray(pcm[None, :], format="s16", layout="mono")
+                frame.sample_rate = WEBRTC_SR
+                frame.pts = self._pts
+                frame.time_base = Fraction(1, WEBRTC_SR)
+                self._pts += FRAME_SAMPLES
+                return frame
+
+        async def _run_loopback() -> tuple[dict, int]:
+            mgr = WebRTCManager()
+            client_pc = RTCPeerConnection(configuration=RTCConfiguration(iceServers=[]))
+            rx_count = 0
+            rx_task = None
+
+            @client_pc.on("track")
+            def _on_track(track):
+                nonlocal rx_task
+
+                async def _reader():
+                    nonlocal rx_count
+                    try:
+                        while rx_count < 15:
+                            await track.recv()
+                            rx_count += 1
+                    except Exception:
+                        pass
+
+                rx_task = asyncio.ensure_future(_reader())
+
+            client_pc.addTrack(_SineAudioTrack())
+            try:
+                offer = await client_pc.createOffer()
+                await client_pc.setLocalDescription(offer)
+                ans = await mgr.handle_offer(
+                    sdp=client_pc.localDescription.sdp,
+                    sdp_type=client_pc.localDescription.type,
+                    engine_name="mock",
+                    stream_mode="wet",
+                    mix_pct=100,
+                )
+                await client_pc.setRemoteDescription(
+                    RTCSessionDescription(sdp=ans["sdp"], type=ans["type"])
+                )
+
+                deadline = time.monotonic() + 6.0
+                snap = None
+                while time.monotonic() < deadline:
+                    snap = mgr.get_snapshot(ans["session_id"])
+                    if (
+                        snap
+                        and snap["connection_state"] == "connected"
+                        and snap["metrics"]["chunk_count"] >= 3
+                        and rx_count >= 10
+                    ):
+                        break
+                    await asyncio.sleep(0.05)
+                assert snap is not None
+                return snap, rx_count
+            finally:
+                if rx_task is not None and not rx_task.done():
+                    rx_task.cancel()
+                await client_pc.close()
+                await mgr.close_all()
+
+        snap, rx_count = asyncio.run(_run_loopback())
+        assert snap["connection_state"] == "connected"
+        assert snap["frames_received"] >= 10
+        assert snap["metrics"]["chunk_count"] >= 3
+        assert snap["metrics"]["in_rms_dbfs"] > -30.0
+        assert snap["metrics"]["out_rms_dbfs"] > -40.0
+        assert rx_count >= 10

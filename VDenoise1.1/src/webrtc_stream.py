@@ -22,6 +22,7 @@ from contextlib import asynccontextmanager
 from fractions import Fraction
 import logging
 import math
+import os
 import socket
 import threading
 import time
@@ -36,7 +37,13 @@ from src.engine_interface import EngineRegistry
 
 try:
     import av
-    from aiortc import MediaStreamTrack, RTCPeerConnection, RTCSessionDescription
+    from aiortc import (
+        MediaStreamTrack,
+        RTCConfiguration,
+        RTCIceServer,
+        RTCPeerConnection,
+        RTCSessionDescription,
+    )
     from aiortc.mediastreams import MediaStreamError
 
     WEBRTC_DEPS_AVAILABLE = True
@@ -44,6 +51,8 @@ try:
 except Exception as exc:  # pragma: no cover - environment fallback
     av = None  # type: ignore[assignment]
     MediaStreamTrack = object  # type: ignore[assignment,misc]
+    RTCConfiguration = None  # type: ignore[assignment]
+    RTCIceServer = None  # type: ignore[assignment]
     RTCPeerConnection = None  # type: ignore[assignment]
     RTCSessionDescription = None  # type: ignore[assignment]
     MediaStreamError = Exception  # type: ignore[assignment,misc]
@@ -75,6 +84,140 @@ JITTER_PREFILL_SAMPLES = 4800  # 100 ms initial playout buffer to prevent startu
 MAX_INPUT_SAMPLES = 19200    # 400 ms max input backlog (drop older excess if CPU stalls)
 MAX_OUTPUT_SAMPLES = 24000   # 500 ms max playout backlog to cap end-to-end latency
 UNDERRUN_FADE_SAMPLES = 64   # Smooth ramp-to-zero on buffer underrun to avoid clicks
+DTLS_MAX_DATAGRAM_BYTES = 1200
+
+
+def _split_dtls_datagrams(raw: bytes, max_datagram: int = DTLS_MAX_DATAGRAM_BYTES) -> List[bytes]:
+    """
+    Split raw DTLS bytes drained from OpenSSL's memory BIO along 13-byte DTLS
+    record boundaries into UDP datagrams <= ``max_datagram`` bytes.
+
+    Why this is required:
+    OpenSSL 3.5+/4.x (bundled in modern ``cryptography``/``pyOpenSSL`` wheels)
+    emits >1500-byte fragmented DTLS ClientHello/ServerHello flights (e.g.
+    7x256-byte records = 1656 bytes with ML-KEM hybrid keyshares). ``aiortc``'s
+    default ``_write_ssl()`` performs a single ``bio_read(1500)``, slicing a
+    DTLS record in half and stranding the trailing bytes in the BIO so the DTLS
+    handshake times out forever while ICE reports connected.
+    """
+    if not raw:
+        return []
+
+    records: List[bytes] = []
+    pos = 0
+    n = len(raw)
+    while pos + 13 <= n:
+        content_type = raw[pos]
+        if not (20 <= content_type <= 63):
+            break
+        rec_len = int.from_bytes(raw[pos + 11 : pos + 13], "big")
+        rec_end = pos + 13 + rec_len
+        if rec_end > n:
+            break
+        records.append(raw[pos:rec_end])
+        pos = rec_end
+
+    if pos < n:
+        records.append(raw[pos:])
+
+    datagrams: List[bytes] = []
+    cur = bytearray()
+    for rec in records:
+        if cur and len(cur) + len(rec) > max_datagram:
+            datagrams.append(bytes(cur))
+            cur = bytearray()
+        cur.extend(rec)
+    if cur:
+        datagrams.append(bytes(cur))
+    return datagrams
+
+
+def _apply_aiortc_compat_patches() -> None:
+    """Apply idempotent runtime compatibility fixes to aiortc DTLS and aioice ICE."""
+    if not WEBRTC_DEPS_AVAILABLE:
+        return
+
+    # 1. Fix aiortc RTCDtlsTransport._write_ssl() truncation on OpenSSL 3.5+/4.x
+    try:
+        from OpenSSL import SSL
+        from aiortc.rtcdtlstransport import RTCDtlsTransport
+
+        if not getattr(RTCDtlsTransport, "_vd_dtls_bio_patched", False):
+            async def _patched_write_ssl(self: Any) -> None:
+                chunks: List[bytes] = []
+                while True:
+                    try:
+                        part = self._ssl.bio_read(4096)
+                    except SSL.Error:
+                        break
+                    if not part:
+                        break
+                    chunks.append(part)
+                if not chunks:
+                    return
+                raw = b"".join(chunks)
+                for dgram in _split_dtls_datagrams(raw, max_datagram=DTLS_MAX_DATAGRAM_BYTES):
+                    await self.transport._send(dgram)
+                    if hasattr(self, "_RTCDtlsTransport__tx_bytes"):
+                        self._RTCDtlsTransport__tx_bytes += len(dgram)
+                    if hasattr(self, "_RTCDtlsTransport__tx_packets"):
+                        self._RTCDtlsTransport__tx_packets += 1
+
+            RTCDtlsTransport._write_ssl = _patched_write_ssl  # type: ignore[method-assign]
+            RTCDtlsTransport._vd_dtls_bio_patched = True  # type: ignore[attr-defined]
+    except Exception as exc:  # pragma: no cover - defensive
+        logger.warning("Could not apply aiortc DTLS BIO compatibility patch: %s", exc)
+
+    # 2. Ensure aioice prioritizes reachable IPv4 addresses, drops unbindable APIPA
+    #    (169.254.x.x), and includes 127.0.0.1 fallback for offline/firewalled localhost.
+    try:
+        import aioice.ice as _aioice_ice
+
+        if not getattr(_aioice_ice, "_vd_host_addrs_patched", False):
+            _orig_get_host_addresses = _aioice_ice.get_host_addresses
+
+            def _patched_get_host_addresses(use_ipv4: bool, use_ipv6: bool) -> List[str]:
+                raw_addrs = _orig_get_host_addresses(use_ipv4=use_ipv4, use_ipv6=use_ipv6)
+                ipv4: List[str] = []
+                ipv6: List[str] = []
+                seen = set()
+                for addr in raw_addrs:
+                    if not isinstance(addr, str) or addr in seen:
+                        continue
+                    if ":" in addr:
+                        if use_ipv6:
+                            ipv6.append(addr)
+                            seen.add(addr)
+                    else:
+                        if use_ipv4 and not addr.startswith("169.254."):
+                            ipv4.append(addr)
+                            seen.add(addr)
+                if use_ipv4 and "127.0.0.1" not in seen:
+                    ipv4.append("127.0.0.1")
+                return ipv4 + ipv6
+
+            _aioice_ice.get_host_addresses = _patched_get_host_addresses  # type: ignore[assignment]
+            _aioice_ice._vd_host_addrs_patched = True  # type: ignore[attr-defined]
+    except Exception as exc:  # pragma: no cover - defensive
+        logger.warning("Could not apply aioice host address compatibility patch: %s", exc)
+
+
+_apply_aiortc_compat_patches()
+
+
+def _build_server_rtc_configuration() -> Any:
+    """
+    Build server RTCPeerConnection configuration.
+    Defaults to no external STUN servers (matching the browser client) so local/LAN
+    sessions connect immediately even when offline or behind strict firewalls.
+    Set WEBRTC_STUN_SERVER (comma-separated URLs) to enable STUN for WAN setups.
+    """
+    ice_servers: List[Any] = []
+    stun_env = os.environ.get("WEBRTC_STUN_SERVER", "").strip()
+    if stun_env and RTCIceServer is not None:
+        for url in [u.strip() for u in stun_env.split(",") if u.strip()]:
+            ice_servers.append(RTCIceServer(urls=url))
+    return RTCConfiguration(iceServers=ice_servers) if RTCConfiguration is not None else None
 
 
 def is_webrtc_available() -> bool:
@@ -133,6 +276,8 @@ class WebRTCDenoiseSession:
         self._mix_pct: int = int(max(0, min(100, round(float(mix_pct)))))
         self._atten_lim_db: Optional[float] = _normalize_atten_lim(atten_lim_db)
         self._connection_state: str = "new"
+        self._frames_received: int = 0
+        self._last_error: Optional[str] = None
 
         self._engine_state: Any = None
         self._engine_dirty: bool = True
@@ -199,6 +344,14 @@ class WebRTCDenoiseSession:
         with self._lock:
             self._connection_state = str(state)
 
+    def set_last_error(self, message: Optional[str]) -> None:
+        with self._lock:
+            self._last_error = str(message) if message else None
+
+    def record_frame_received(self) -> None:
+        with self._lock:
+            self._frames_received += 1
+
     def update_config(
         self,
         engine_name: Optional[str] = None,
@@ -236,6 +389,8 @@ class WebRTCDenoiseSession:
             self._prefilled = self.prefill_samples == 0
             self._last_sample = 0.0
             self._underruns = 0
+            self._frames_received = 0
+            self._last_error = None
             self._metrics = self._empty_metrics()
 
     def push_input(self, samples: np.ndarray) -> None:
@@ -406,6 +561,7 @@ class WebRTCDenoiseSession:
                 ema_lat = (a * latency_ms) + ((1.0 - a) * float(prev["ema_latency_ms"]))
                 ema_rtf = (a * last_rtf) + ((1.0 - a) * float(prev["ema_rtf"]))
 
+            self._last_error = None
             self._metrics = {
                 "chunk_count": chunk_count,
                 "total_samples": int(prev["total_samples"]) + int(raw.size),
@@ -439,6 +595,7 @@ class WebRTCDenoiseSession:
             if not eng.is_initialized:
                 eng.initialize()
         except Exception as exc:
+            self.set_last_error(f"Engine init error ({init_engine_name}): {exc}")
             logger.warning("WebRTC worker engine pre-init warning (%s): %s", self.session_id, exc)
 
         while not self._stop.is_set():
@@ -448,6 +605,7 @@ class WebRTCDenoiseSession:
                     self._wake.wait(timeout=0.05)
                     self._wake.clear()
             except Exception as exc:
+                self.set_last_error(f"DSP worker error: {exc}")
                 logger.exception("WebRTC DSP worker error (%s): %s", self.session_id, exc)
                 time.sleep(0.02)
 
@@ -458,6 +616,8 @@ class WebRTCDenoiseSession:
                 "active": self._connection_state not in ("closed", "failed") and not self._stop.is_set(),
                 "session_id": self.session_id,
                 "connection_state": self._connection_state,
+                "frames_received": self._frames_received,
+                "last_error": self._last_error,
                 "engine_name": self._engine_name,
                 "stream_mode": self._stream_mode,
                 "mix_pct": self._mix_pct,
@@ -501,6 +661,7 @@ class AudioDenoiseTrack(MediaStreamTrack):  # type: ignore[misc]
         try:
             while True:
                 frame = await track.recv()
+                self.session.record_frame_received()
                 if self._resampler is None:
                     continue
                 for resampled in self._resampler.resample(frame):
@@ -517,7 +678,8 @@ class AudioDenoiseTrack(MediaStreamTrack):  # type: ignore[misc]
         except MediaStreamError:
             pass
         except Exception as exc:
-            logger.debug("WebRTC ingest loop ended (%s): %s", self.session.session_id, exc)
+            self.session.set_last_error(f"Audio ingest error: {exc}")
+            logger.warning("WebRTC ingest loop ended (%s): %s", self.session.session_id, exc)
 
     async def recv(self) -> Any:
         if not WEBRTC_DEPS_AVAILABLE:
@@ -680,7 +842,7 @@ class WebRTCManager:
             mix_pct=resolved_mix,
             atten_lim_db=resolved_atten_lim,
         )
-        pc = RTCPeerConnection()
+        pc = RTCPeerConnection(configuration=_build_server_rtc_configuration())
         out_track = AudioDenoiseTrack(session)
         # Add outbound audio track BEFORE createAnswer() so negotiated SDP is sendrecv.
         pc.addTrack(out_track)
@@ -1057,7 +1219,11 @@ def get_webrtc_mic_js_on_load() -> str:
         });
     }
 
-    async function stopStream() {
+    async function stopStream(preserveError) {
+        if (ctrl.connectTimer) {
+            clearTimeout(ctrl.connectTimer);
+            ctrl.connectTimer = null;
+        }
         const sid = ctrl.sessionId;
         ctrl.active = false;
         ctrl.sessionId = null;
@@ -1080,7 +1246,9 @@ def get_webrtc_mic_js_on_load() -> str:
                 });
             } catch (_) {}
         }
-        setUIState('standby', '48 kHz Opus · Jitter Buffer 100ms · Độ trễ thấp liên tục');
+        if (!preserveError) {
+            setUIState('standby', '48 kHz Opus · Jitter Buffer 100ms · Độ trễ thấp liên tục');
+        }
     }
 
     async function startStream() {
@@ -1101,12 +1269,23 @@ def get_webrtc_mic_js_on_load() -> str:
             if (selectEl && selectEl.value) {
                 audioConstraints.deviceId = { exact: selectEl.value };
             }
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints, video: false });
+            let stream;
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints, video: false });
+            } catch (micErr) {
+                if (audioConstraints.deviceId && (micErr.name === 'OverconstrainedError' || micErr.name === 'NotFoundError')) {
+                    delete audioConstraints.deviceId;
+                    stream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraints, video: false });
+                } else {
+                    throw micErr;
+                }
+            }
             ctrl.localStream = stream;
             await refreshDevices();
 
             const pc = new RTCPeerConnection({ iceServers: [] });
             ctrl.pc = pc;
+            let resolvedEngine = 'AI';
 
             pc.ontrack = (ev) => {
                 const remote = (ev.streams && ev.streams[0]) ? ev.streams[0] : new MediaStream([ev.track]);
@@ -1116,12 +1295,34 @@ def get_webrtc_mic_js_on_load() -> str:
                 }
             };
 
+            function markConnected() {
+                if (ctrl.connectTimer) {
+                    clearTimeout(ctrl.connectTimer);
+                    ctrl.connectTimer = null;
+                }
+                setUIState('live', 'WebRTC đã kết nối (' + resolvedEngine + ' · 48 kHz liên tục).');
+            }
+
             pc.onconnectionstatechange = () => {
                 const st = pc.connectionState;
                 if (st === 'connected') {
-                    setUIState('live', 'Đang truyền phát WebRTC 48 kHz liên tục (Không giật).');
-                } else if (st === 'failed' || st === 'closed') {
-                    if (ctrl.active) stopStream();
+                    markConnected();
+                } else if (st === 'failed') {
+                    const iceSt = pc.iceConnectionState || 'unknown';
+                    stopStream(true).then(() => {
+                        setUIState('error', 'Kết nối WebRTC thất bại (state=failed, ice=' + iceSt + '). Kiểm tra Firewall/UDP hoặc dùng chế độ HTTP Chunk.');
+                    });
+                } else if (st === 'closed') {
+                    if (ctrl.active) stopStream(false);
+                }
+            };
+
+            pc.oniceconnectionstatechange = () => {
+                const iceSt = pc.iceConnectionState;
+                if (iceSt === 'failed') {
+                    stopStream(true).then(() => {
+                        setUIState('error', 'ICE/UDP thất bại (ice=failed). Kiểm tra Firewall/VPN hoặc dùng chế độ dự phòng HTTP Chunk.');
+                    });
                 }
             };
 
@@ -1129,7 +1330,7 @@ def get_webrtc_mic_js_on_load() -> str:
 
             const offer = await pc.createOffer();
             await pc.setLocalDescription(offer);
-            await waitForIceComplete(pc, 1500);
+            await waitForIceComplete(pc, 2500);
 
             const resp = await fetch('/api/webrtc/offer', {
                 method: 'POST',
@@ -1146,13 +1347,28 @@ def get_webrtc_mic_js_on_load() -> str:
                 throw new Error('HTTP ' + resp.status + ' khi kết nối /api/webrtc/offer');
             }
             const ans = await resp.json();
+            resolvedEngine = (ans.engine_name || 'AI').toUpperCase();
             ctrl.sessionId = ans.session_id;
             ctrl.active = true;
             await pc.setRemoteDescription(new RTCSessionDescription({ sdp: ans.sdp, type: ans.type }));
-            setUIState('live', 'WebRTC đã kết nối (' + (ans.engine_name || 'AI').toUpperCase() + ' · 48 kHz).');
+
+            if (pc.connectionState === 'connected') {
+                markConnected();
+            } else {
+                setUIState('connecting', 'Đang hoàn tất bắt tay ICE/DTLS (' + resolvedEngine + ' · 48 kHz)...');
+                ctrl.connectTimer = setTimeout(() => {
+                    if (ctrl.pc === pc && pc.connectionState !== 'connected') {
+                        const cs = pc.connectionState || 'unknown';
+                        const is = pc.iceConnectionState || 'unknown';
+                        stopStream(true).then(() => {
+                            setUIState('error', 'Hết thời gian kết nối WebRTC (conn=' + cs + ', ice=' + is + '). Hãy thử lại hoặc dùng HTTP Chunk.');
+                        });
+                    }
+                }, 12000);
+            }
         } catch (err) {
             console.error('WebRTC start error:', err);
-            await stopStream();
+            await stopStream(true);
             setUIState('error', 'Lỗi WebRTC: ' + (err && err.message ? err.message : String(err)));
         }
     }
