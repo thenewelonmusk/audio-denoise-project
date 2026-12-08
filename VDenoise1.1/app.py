@@ -781,6 +781,7 @@ def engine_supports_atten_lim(engine_name: Optional[str]) -> bool:
     canonical = EngineRegistry._resolve_canonical_name(raw)
     return canonical.startswith("dpdfnet") or canonical in ATTEN_LIM_SUPPORTED_ENGINES
 
+
 ENGINE_METADATA: Dict[str, Dict[str, str]] = {
     "dfnet2": {
         "name": "DeepFilterNet2 (DFNET2)",
@@ -1007,6 +1008,14 @@ def convert_to_wav_ffmpeg(input_path: str) -> str:
     return str(out_wav_path)
 
 
+def _measure_rss_mb() -> float:
+    """Measure current process Resident Set Size (RSS) in MB without crashing if psutil is absent."""
+    try:
+        import psutil  # type: ignore
+        return round(psutil.Process(os.getpid()).memory_info().rss / (1024.0 * 1024.0), 2)
+    except Exception:
+        return 0.0
+
 
 def process_audio(
     input_path: Optional[str],
@@ -1015,12 +1024,15 @@ def process_audio(
     progress: gr.Progress = gr.Progress(track_tqdm=True),
 ) -> Tuple[Optional[str], Union[str, TelemetryStats], Optional[plt.Figure], Optional[plt.Figure]]:
     """
-    Contract CT-05: Orchestrate file-mode audio denoising pipeline via src.pipeline.run_pipeline (CT-04).
+    Contract CT-05: Orchestrate file-mode audio denoising pipeline and telemetry reporting.
     """
     if not input_path:
         raise gr.Error("Vui lòng tải lên tệp âm thanh hợp lệ (WAV, MP3, M4A, FLAC, OGG) trước khi bắt đầu xử lý.")
 
     resolved_engine = engine_name if engine_name else os.environ.get("DENOISE_ENGINE", None)
+    start_time = time.perf_counter()
+    converted_wav_path: Optional[str] = None
+    prep_wav_path: Optional[str] = None
 
     try:
         path_obj = Path(input_path)
@@ -1048,11 +1060,10 @@ def process_audio(
 
         prep_wav_path = prep_info["path"]
         audio_mono = prep_info["audio_array_mono"]
-        duration = prep_info["duration_seconds"]
-        sr = prep_info["sample_rate"]
+        duration = float(prep_info["duration_seconds"])
+        sr = int(prep_info["sample_rate"])
         spec_before_fig = prep_info["spec_fig"]
 
-        resolved_engine = engine_name if engine_name else os.environ.get("DENOISE_ENGINE", None)
         try:
             engine = EngineRegistry.get_engine(resolved_engine)
         except Exception as err:
@@ -1068,12 +1079,13 @@ def process_audio(
         if duration > 60.0:
             progress(0.2, desc="Tệp dài > 60s: Đang phân đoạn và khử nhiễu từng khối (RAM)...")
             chunks = chunk_audio(audio_mono, sr=sr, max_chunk_seconds=60.0, overlap_seconds=0.5)
+            num_chunks = len(chunks)
             clean_chunks = []
             for idx, chunk in enumerate(chunks):
-                frac = 0.2 + 0.6 * ((idx + 1) / len(chunks))
-                progress(frac, desc=f"Đang xử lý phân đoạn {idx + 1}/{len(chunks)}...")
+                frac = 0.2 + 0.6 * ((idx + 1) / num_chunks)
+                progress(frac, desc=f"Đang xử lý phân đoạn {idx + 1}/{num_chunks}...")
                 clean_chunks.append(engine.process_array(chunk, sample_rate=sr))
-            
+
             progress(0.85, desc="Tái cấu trúc âm thanh Overlap-Add (OLA)...")
             cleaned_audio = reconstruct_audio_ola(
                 clean_chunks,
@@ -1083,6 +1095,7 @@ def process_audio(
             )
             save_audio_wav(str(output_path), cleaned_audio, sample_rate=sr)
         else:
+            num_chunks = 1
             progress(0.3, desc="Đang chạy mô hình khử nhiễu âm thanh...")
             engine.process_file(prep_wav_path, str(output_path))
             cleaned_audio, _ = sf.read(str(output_path), dtype="float32")
@@ -1090,6 +1103,7 @@ def process_audio(
         progress(0.9, desc="Đang kết xuất biểu đồ phổ Spectrogram...")
         elapsed = time.perf_counter() - start_time
         timing_stats = summarize_timing(elapsed, duration)
+        peak_ram_mb = _measure_rss_mb()
 
         # After Scientific STFT Spectrogram
         spec_after_fig = generate_spectrogram(
@@ -1098,20 +1112,19 @@ def process_audio(
             title="",
         )
 
-        sr = res["sample_rate"]
-        actual_engine = res["engine_name"]
-        stats_markdown = format_telemetry_html(res, sr, actual_engine)
+        actual_engine = engine.name
+        stats_markdown = format_telemetry_html(timing_stats, sr, actual_engine)
 
         stats_dict = {
-            "audio_duration_sec": res["audio_duration_seconds"],
-            "processing_time_sec": res["elapsed_seconds"],
-            "rtf": res["rtf"],
-            "peak_ram_mb": res["peak_ram_mb"],
-            "num_chunks": res["num_chunks"],
+            "audio_duration_sec": timing_stats["audio_duration_seconds"],
+            "processing_time_sec": timing_stats["elapsed_seconds"],
+            "rtf": timing_stats["rtf"],
+            "peak_ram_mb": peak_ram_mb,
+            "num_chunks": num_chunks,
             "sample_rate": sr,
-            "channels": res["channels"],
-            "elapsed_seconds": res["elapsed_seconds"],
-            "audio_duration_seconds": res["audio_duration_seconds"],
+            "channels": 1,
+            "elapsed_seconds": timing_stats["elapsed_seconds"],
+            "audio_duration_seconds": timing_stats["audio_duration_seconds"],
             "engine_name": actual_engine,
         }
         telemetry_stats = TelemetryStats(stats_markdown, stats_dict)
@@ -1119,7 +1132,7 @@ def process_audio(
         # Free all figures from matplotlib global Gcf accumulation
         plt.close("all")
 
-        return res["output_path"], telemetry_stats, res["spec_before"], res["spec_after"]
+        return str(output_path), telemetry_stats, spec_before_fig, spec_after_fig
 
     except gr.Error:
         plt.close("all")
@@ -1132,7 +1145,18 @@ def process_audio(
         raise gr.Error(f"Động cơ khử nhiễu báo lỗi: {err}") from err
     except Exception as err:
         plt.close("all")
-        raise gr.Error(f"Lỗi không xác định trong quá trình xử lý: {err}") from err 
+        raise gr.Error(f"Lỗi không xác định trong quá trình xử lý: {err}") from err
+    finally:
+        for tmp_path in (converted_wav_path, prep_wav_path):
+            if tmp_path and tmp_path != input_path:
+                try:
+                    p = Path(tmp_path)
+                    if p.exists() and p.is_file() and (
+                        FFMPEG_CACHE_DIR_NAME in p.parts or PREP_CACHE_DIR_NAME in p.parts
+                    ):
+                        p.unlink(missing_ok=True)
+                except OSError:
+                    pass
 
 
 def sync_before_preview(input_path: Optional[str]) -> Optional[str]:
