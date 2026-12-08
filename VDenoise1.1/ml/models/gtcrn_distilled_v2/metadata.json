@@ -1,0 +1,14 @@
+{
+  "name": "gtcrn_distilled_v2",
+  "version": "0.1.0",
+  "arch": "gtcrn_tiny",
+  "native_sr": 16000,
+  "channels": 1,
+  "config": {
+    "width": 12
+  },
+  "license": "internal",
+  "created": "2026-12-07T06:13:03+00:00",
+  "training_run": "C:\\myspace\\study\\ai\\audio-denoise-project\\ml\\runs\\overnight_v2\\gtcrn_teacher_default_v2",
+  "notes": "V2 run with penalty-only loss (audit fix); best ckpt from metrics.jsonl"
+}
