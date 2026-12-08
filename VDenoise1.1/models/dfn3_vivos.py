@@ -191,6 +191,28 @@ class DFN3VivosEngine(AudioDenoiseEngine):
         # Other rates are resampled internally, so these are all accepted.
         return [8000, 16000, 22050, 32000, 44100, 48000]
 
+    @property
+    def supports_atten_lim_db(self) -> bool:
+        return True
+
+    def get_atten_lim_db(self) -> Optional[float]:
+        with self._infer_lock:
+            return self.atten_lim_db
+
+    def set_atten_lim_db(self, atten_lim_db: Optional[float]) -> None:
+        if atten_lim_db is None:
+            normalized: Optional[float] = None
+        else:
+            val = float(atten_lim_db)
+            if math.isnan(val) or val < 0.0:
+                raise EngineValidationError(
+                    f"Invalid atten_lim_db={atten_lim_db}: must be non-negative.",
+                    engine_name=self.name,
+                )
+            normalized = None if (math.isinf(val) or val >= 100.0) else val
+        with self._infer_lock:
+            self.atten_lim_db = normalized
+
     # ---- lifecycle ----------------------------------------------------------
 
     def initialize(self, **kwargs: Any) -> None:

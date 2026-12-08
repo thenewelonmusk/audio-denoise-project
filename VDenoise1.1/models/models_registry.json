@@ -90,17 +90,102 @@
     "status": "Hoạt động (Active / Local)",
     "description": "Mô hình GTCRN Tiny chưng cất v2 (~800 KB, 56 băng ERB, 16kHz native) từ ml/models/gtcrn_distilled_v2, tối ưu tốc độ suy luận thời gian thực trên CPU."
   },
-  "dpdfnet_engine.py": {
-    "engine_id": "dpdfnet2_48khz_hr",
-    "class_name": "DPDFNetEngine",
-    "display_name": "DPDFNet2 48kHz HR (ONNX Real-Time)",
+  "dpdfnet_baseline.py": {
+    "engine_id": "dpdfnet_baseline",
+    "class_name": "DPDFNetBaselineEngine",
+    "display_name": "DPDFNet Baseline (DFN2-Style 16kHz)",
     "aliases": [
-      "dpdfnet",
-      "dpdfnet2"
+      "dpdf_baseline"
     ],
-    "type": "Mạng Nơ-ron Dual-Path RNN + DeepFilterNet2 (ONNX CPU 48kHz)",
-    "sample_rate": "48 kHz (Khuyên dùng)",
+    "type": "Mạng DeepFilterNet2 Nhân Quả ONNX (16kHz Native · 2.31M)",
+    "sample_rate": "16 kHz (Resample 48 kHz)",
     "status": "Hoạt động (Active / ONNX)",
-    "description": "Mô hình DPDFNet2 48kHz HR (2.58M tham số, ~10 MB ONNX) kết hợp Dual-Path RNN và DeepFilterNet2, chạy trực tiếp trên CPU với độ trễ thấp (~10ms hop)."
+    "description": "Mô hình nền tảng DPDFNet Baseline của Ceva-IP (2.31M tham số, 0.36G MACs, 16kHz native, tệp baseline.onnx). Nhẹ và nhanh nhất họ DPDFNet trên CPU."
+  },
+  "dpdfnet2.py": {
+    "engine_id": "dpdfnet2",
+    "class_name": "DPDFNet2Engine",
+    "display_name": "DPDFNet-2 (Balanced 16kHz)",
+    "aliases": [
+      "dpdf2",
+      "dpdfnet"
+    ],
+    "type": "Mạng Dual-Path DeepFilterNet2 ONNX (16kHz Native · 2.49M)",
+    "sample_rate": "16 kHz (Resample 48 kHz)",
+    "status": "Hoạt động (Active / ONNX)",
+    "description": "Mô hình DPDFNet-2 (2 khối DPRNN, 2.49M tham số, 1.35G MACs, 16kHz native) của Ceva-IP. Cân bằng tốt giữa tốc độ suy luận CPU theo thời gian thực và chất lượng khử nhiễu."
+  },
+  "dpdfnet4.py": {
+    "engine_id": "dpdfnet4",
+    "class_name": "DPDFNet4Engine",
+    "display_name": "DPDFNet-4 (High Quality 16kHz)",
+    "aliases": [
+      "dpdf4"
+    ],
+    "type": "Mạng Dual-Path DeepFilterNet2 ONNX (16kHz Native · 2.84M)",
+    "sample_rate": "16 kHz (Resample 48 kHz)",
+    "status": "Hoạt động (Active / ONNX)",
+    "description": "Mô hình DPDFNet-4 (4 khối DPRNN, 2.84M tham số, 2.36G MACs, 16kHz native) của Ceva-IP. Khả năng lọc tạp âm môi trường phức tạp vượt trội cho hội thoại 16kHz."
+  },
+  "dpdfnet8.py": {
+    "engine_id": "dpdfnet8",
+    "class_name": "DPDFNet8Engine",
+    "display_name": "DPDFNet-8 (Max Quality 16kHz)",
+    "aliases": [
+      "dpdf8"
+    ],
+    "type": "Mạng Dual-Path DeepFilterNet2 ONNX (16kHz Native · 3.54M)",
+    "sample_rate": "16 kHz (Resample 48 kHz)",
+    "status": "Hoạt động (Active / ONNX)",
+    "description": "Mô hình DPDFNet-8 (8 khối DPRNN, 3.54M tham số, 4.37G MACs, 16kHz native) của Ceva-IP. Chất lượng khử nhiễu băng rộng 16kHz cao nhất, xử lý tốt môi trường SNR rất thấp."
+  },
+  "dpdfnet2_8khz.py": {
+    "engine_id": "dpdfnet2_8khz",
+    "class_name": "DPDFNet2_8kHzEngine",
+    "display_name": "DPDFNet-2 (8kHz Narrowband)",
+    "aliases": [
+      "dpdf2_8k"
+    ],
+    "type": "Mạng Dual-Path DeepFilterNet2 ONNX (8kHz Narrowband · 2.51M)",
+    "sample_rate": "8 kHz (Resample 48 kHz)",
+    "status": "Hoạt động (Active / ONNX)",
+    "description": "Mô hình DPDFNet-2 băng hẹp 8kHz (2 khối DPRNN, 2.51M tham số, 1.29G MACs) của Ceva-IP. Tối ưu cho tín hiệu điện thoại, tổng đài và âm thanh băng thông thấp."
+  },
+  "dpdfnet8_8khz.py": {
+    "engine_id": "dpdfnet8_8khz",
+    "class_name": "DPDFNet8_8kHzEngine",
+    "display_name": "DPDFNet-8 (8kHz Narrowband Max)",
+    "aliases": [
+      "dpdf8_8k"
+    ],
+    "type": "Mạng Dual-Path DeepFilterNet2 ONNX (8kHz Narrowband · 3.56M)",
+    "sample_rate": "8 kHz (Resample 48 kHz)",
+    "status": "Hoạt động (Active / ONNX)",
+    "description": "Mô hình DPDFNet-8 băng hẹp 8kHz (8 khối DPRNN, 3.56M tham số, 3.99G MACs) của Ceva-IP. Đạt chất lượng phục hồi giọng nói băng hẹp tối đa cho bản ghi 8kHz."
+  },
+  "dpdfnet2_48khz_hr.py": {
+    "engine_id": "dpdfnet2_48khz_hr",
+    "class_name": "DPDFNet2_48kHzHREngine",
+    "display_name": "DPDFNet-2 48kHz HR (Full-Band Realtime)",
+    "aliases": [
+      "dpdf2_48k",
+      "dpdfnet_48k"
+    ],
+    "type": "Mạng Dual-Path DeepFilterNet2 HR ONNX (Full-Band 48kHz · 2.58M)",
+    "sample_rate": "48 kHz HR (Khuyên dùng)",
+    "status": "Hoạt động (Active / ONNX)",
+    "description": "Mô hình DPDFNet-2 phân giải cao toàn dải 48kHz (2 khối DPRNN, 2.58M tham số, 2.42G MACs). Xử lý trực tiếp ở 48kHz với phổ biên độ đầy đủ, tối ưu cho WebRTC thời gian thực và thu âm chất lượng cao."
+  },
+  "dpdfnet8_48khz_hr.py": {
+    "engine_id": "dpdfnet8_48khz_hr",
+    "class_name": "DPDFNet8_48kHzHREngine",
+    "display_name": "DPDFNet-8 48kHz HR (Full-Band Max Quality)",
+    "aliases": [
+      "dpdf8_48k"
+    ],
+    "type": "Mạng Dual-Path DeepFilterNet2 HR ONNX (Full-Band 48kHz · 3.63M)",
+    "sample_rate": "48 kHz HR (Khuyên dùng)",
+    "status": "Hoạt động (Active / ONNX)",
+    "description": "Mô hình DPDFNet-8 phân giải cao toàn dải 48kHz (8 khối DPRNN, 3.63M tham số, 7.17G MACs). Chất lượng khử nhiễu toàn dải cao nhất họ DPDFNet, loại bỏ tạp âm tần số cao trên 4.8kHz."
   }
 }

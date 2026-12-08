@@ -187,6 +187,19 @@ class AudioDenoiseEngine(abc.ABC):
         """Indicates whether initialize() has completed successfully."""
         return self._is_initialized
 
+    @property
+    def supports_atten_lim_db(self) -> bool:
+        """Indicates whether the engine supports a runtime attenuation limit (dB)."""
+        return False
+
+    def get_atten_lim_db(self) -> Optional[float]:
+        """Return the current attenuation limit in dB (None = unlimited)."""
+        return None
+
+    def set_atten_lim_db(self, atten_lim_db: Optional[float]) -> None:
+        """Update the runtime attenuation limit in dB (no-op if unsupported)."""
+        return None
+
     def initialize(self, **kwargs: Any) -> None:
         """
         Initialize the engine (allocate buffers, warm up models, verify dependencies).
